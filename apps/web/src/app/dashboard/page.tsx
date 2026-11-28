@@ -158,7 +158,7 @@ function StudentDashboardContent() {
     }
     return 'cylinder';
   });
-  const [isCalculatorOpen, setIsCalculatorOpen] = useState(true);
+  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
 
   useEffect(() => {
     const tab = searchParams.get('tab');
@@ -360,13 +360,11 @@ function StudentDashboardContent() {
   useEffect(() => {
     updateIndicator();
     const rafId = requestAnimationFrame(updateIndicator);
-    const timer1 = setTimeout(updateIndicator, 50);
-    const timer2 = setTimeout(updateIndicator, 320);
+    const timer = setTimeout(updateIndicator, 310);
     window.addEventListener('resize', updateIndicator);
     return () => {
       cancelAnimationFrame(rafId);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
+      clearTimeout(timer);
       window.removeEventListener('resize', updateIndicator);
     };
   }, [
@@ -839,13 +837,13 @@ function StudentDashboardContent() {
 
                     {/* Nested Sub-sections with Tree Line */}
                     <div
-                      className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                      className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
                         isCalculatorOpen
-                          ? 'grid-rows-[1fr] opacity-100'
-                          : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                          ? 'max-h-[190px] opacity-100'
+                          : 'max-h-0 opacity-0 pointer-events-none'
                       }`}
                     >
-                      <div className="min-h-0 overflow-hidden flex flex-col pt-1">
+                      <div className="flex flex-col pt-1">
                         {CALCULATOR_SUB_SECTIONS.map((sub, idx) => {
                           const isSubActive =
                             activeTab === 'calculator' && activeCalculatorSection === sub.id;
@@ -1206,13 +1204,13 @@ function StudentDashboardContent() {
 
                 {/* Nested Dropdown Sub-sections with Tree Line */}
                 <div
-                  className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                  className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
                     isCalculatorOpen
-                      ? 'grid-rows-[1fr] opacity-100'
-                      : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                      ? 'max-h-[190px] opacity-100'
+                      : 'max-h-0 opacity-0 pointer-events-none'
                   }`}
                 >
-                  <div className="min-h-0 overflow-hidden flex flex-col pt-1">
+                  <div className="flex flex-col pt-1">
                     {CALCULATOR_SUB_SECTIONS.map((sub, idx) => {
                       const isSubActive =
                         activeTab === 'calculator' && activeCalculatorSection === sub.id;
@@ -1434,16 +1432,39 @@ function StudentDashboardContent() {
 
                 {/* Courses Loading Skeleton */}
                 {(coursesLoading || authLoading) && courses.length === 0 ? (
-                  <div className="w-full md:w-fit max-w-full bg-white/5 border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
-                    <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/10 rounded-lg shrink-0 self-start" />
-                    <div className="flex-1 flex flex-col justify-start gap-3.5">
-                      <div className="space-y-2">
-                        <div className="h-6 w-3/5 bg-white/10 rounded" />
-                        <div className="h-4 w-4/5 bg-white/5 rounded" />
+                  <div className="relative w-full md:w-fit max-w-full bg-[#151619] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+                    {/* Desktop Status Badge Placeholder: Top right-most corner */}
+                    <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/10 rounded-md shrink-0" />
+
+                    {/* Course Thumbnail Skeleton */}
+                    <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/10 border border-white/[0.08] rounded-lg shrink-0 self-start" />
+
+                    {/* Course Content Details Skeleton */}
+                    <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
+                      <div>
+                        {/* Course Title Skeleton with mobile status badge and desktop right padding */}
+                        <div className="flex items-start justify-between gap-3 md:pr-20">
+                          <div className="h-6 w-44 sm:w-52 bg-white/15 rounded-md" />
+                          <div className="md:hidden h-5 w-16 bg-white/10 rounded-md shrink-0" />
+                        </div>
+
+                        {/* Description Skeleton: matches the 529px natural single-line description width */}
+                        <div className="h-4 w-full bg-white/5 rounded-md mt-1.5 sm:mt-2" />
                       </div>
-                      <div className="space-y-3">
-                        <div className="h-4 w-44 bg-white/5 rounded" />
-                        <div className="h-10 w-48 bg-white/10 rounded" />
+
+                      {/* Progress Bar & Action Buttons Skeleton */}
+                      <div className="flex flex-col gap-3">
+                        {/* Sleek Progress Bar Track */}
+                        <div className="w-full flex items-center gap-2">
+                          <div className="h-3 w-7 bg-white/10 rounded shrink-0" />
+                          <div className="flex-1 h-1 sm:h-1.5 bg-white/10 rounded-full" />
+                        </div>
+
+                        {/* Action Buttons Skeleton */}
+                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                          <div className="h-9 sm:h-10 w-36 bg-white/20 rounded-lg" />
+                          <div className="h-9 sm:h-10 w-32 bg-white/5 border border-white/[0.08] rounded-lg" />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2209,19 +2230,45 @@ function DashboardShellSkeleton() {
       <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden relative">
         <div className="flex-1 overflow-y-auto custom-scrollbar px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-8 md:px-9 md:pt-7 md:pb-9 space-y-6">
           <div className="space-y-2 animate-pulse">
-            <div className="h-7 w-40 bg-white/10 rounded-md" />
-            <div className="h-4 w-64 bg-white/5 rounded-md" />
+            <div className="h-6 w-44 bg-white/10 rounded-md" />
+            <div className="h-3.5 w-60 bg-white/5 rounded-md" />
           </div>
-          <div className="w-full max-w-4xl bg-white/5 border border-white/[0.08] rounded-xl p-5 flex flex-col md:flex-row gap-5 animate-pulse">
-            <div className="w-full md:w-[320px] lg:w-[360px] aspect-[16/10] bg-white/10 rounded-lg shrink-0" />
-            <div className="flex-1 flex flex-col justify-between py-1 space-y-3">
-              <div className="space-y-2.5">
-                <div className="h-6 w-3/5 bg-white/10 rounded" />
-                <div className="h-4 w-full bg-white/5 rounded" />
-                <div className="h-4 w-4/5 bg-white/5 rounded" />
+
+          {/* Unified Course Card Skeleton matching modern layout */}
+          <div className="relative w-full md:w-fit max-w-full bg-[#151619] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+            {/* Desktop Status Badge Placeholder: Top right-most corner */}
+            <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/10 rounded-md shrink-0" />
+
+            {/* Course Thumbnail Skeleton */}
+            <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/10 border border-white/[0.08] rounded-lg shrink-0 self-start" />
+
+            {/* Course Content Details Skeleton */}
+            <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
+              <div>
+                {/* Course Title Skeleton with mobile status badge and desktop right padding */}
+                <div className="flex items-start justify-between gap-3 md:pr-20">
+                  <div className="h-6 w-44 sm:w-52 bg-white/15 rounded-md" />
+                  <div className="md:hidden h-5 w-16 bg-white/10 rounded-md shrink-0" />
+                </div>
+
+                {/* Description Skeleton: matches the 529px natural single-line description width */}
+                <div className="h-4 w-full bg-white/5 rounded-md mt-1.5 sm:mt-2" />
               </div>
-              <div className="h-4 w-44 bg-white/5 rounded" />
-              <div className="h-10 w-48 bg-white/10 rounded" />
+
+              {/* Progress Bar & Action Buttons Skeleton */}
+              <div className="flex flex-col gap-3">
+                {/* Sleek Progress Bar Track */}
+                <div className="w-full flex items-center gap-2">
+                  <div className="h-3 w-7 bg-white/10 rounded shrink-0" />
+                  <div className="flex-1 h-1 sm:h-1.5 bg-white/10 rounded-full" />
+                </div>
+
+                {/* Action Buttons Skeleton */}
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <div className="h-9 sm:h-10 w-36 bg-white/20 rounded-lg" />
+                  <div className="h-9 sm:h-10 w-32 bg-white/5 border border-white/[0.08] rounded-lg" />
+                </div>
+              </div>
             </div>
           </div>
         </div>

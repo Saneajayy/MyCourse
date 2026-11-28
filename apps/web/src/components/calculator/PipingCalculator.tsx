@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Sigma, Copy, RotateCcw, Check, ChevronDown, X, Pipette, FlaskConical } from 'lucide-react';
+import { Sigma, Check, ChevronDown, X, Pipette, FlaskConical } from 'lucide-react';
 
 export type PipingSubSection = 'using-kinematic' | 'using-absolute';
 
@@ -732,19 +732,17 @@ export function PipingCalculator() {
         <button
           type="button"
           onClick={handleCopy}
-          className="h-10 sm:h-11 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-xs sm:text-[13px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 rounded-lg shadow-sm select-none"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none shadow-sm cursor-pointer"
         >
-          <Copy className="w-4 h-4" />
-          <span>{copySuccess ? 'Copied!' : 'Copy'}</span>
+          <span>{copySuccess ? 'Copied!' : 'Copy'} &rarr;</span>
         </button>
 
         <button
           type="button"
           onClick={handleReset}
-          className="h-10 sm:h-11 bg-[#1f2023] hover:bg-[#27282c] active:bg-[#2e3035] text-white font-medium text-xs sm:text-[13px] border border-white/[0.08] hover:border-white/[0.14] transition-colors cursor-pointer flex items-center justify-center gap-1.5 rounded-lg shadow-none select-none"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1f2023] hover:bg-white/[0.08] active:bg-white/[0.12] text-[#c2c4cc] hover:text-white border border-white/[0.08] font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
         >
-          <RotateCcw className="w-4 h-4 text-white/70" />
-          <span>Reset</span>
+          <span>Reset &rarr;</span>
         </button>
       </div>
 

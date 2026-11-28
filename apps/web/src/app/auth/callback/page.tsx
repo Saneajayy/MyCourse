@@ -67,18 +67,38 @@ function DashboardSkeleton() {
           </div>
 
           {/* Course Card Skeleton matching modern layout */}
-          <div className="w-full md:w-fit max-w-full bg-[#151619] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse">
-            <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/10 rounded-lg shrink-0" />
-            <div className="flex-1 flex flex-col justify-between py-0.5 space-y-4 min-w-[280px] sm:min-w-[340px]">
-              <div className="space-y-2">
-                <div className="h-5 w-48 bg-white/15 rounded" />
-                <div className="h-3.5 w-full max-w-md bg-white/5 rounded" />
+          <div className="relative w-full md:w-fit max-w-full bg-[#151619] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+            {/* Desktop Status Badge Placeholder: Top right-most corner */}
+            <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/10 rounded-md shrink-0" />
+
+            {/* Course Thumbnail Skeleton */}
+            <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/10 border border-white/[0.08] rounded-lg shrink-0 self-start" />
+
+            {/* Course Content Details Skeleton */}
+            <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
+              <div>
+                {/* Course Title Skeleton with mobile status badge and desktop right padding */}
+                <div className="flex items-start justify-between gap-3 md:pr-20">
+                  <div className="h-6 w-44 sm:w-52 bg-white/15 rounded-md" />
+                  <div className="md:hidden h-5 w-16 bg-white/10 rounded-md shrink-0" />
+                </div>
+
+                {/* Description Skeleton: matches the 529px natural single-line description width */}
+                <div className="h-4 w-full bg-white/5 rounded-md mt-1.5 sm:mt-2" />
               </div>
-              <div className="space-y-3">
-                <div className="h-2 w-full max-w-xs bg-white/10 rounded-full" />
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-32 bg-white/15 rounded-lg" />
-                  <div className="h-9 w-28 bg-white/5 rounded-lg border border-white/5" />
+
+              {/* Progress Bar & Action Buttons Skeleton */}
+              <div className="flex flex-col gap-3">
+                {/* Sleek Progress Bar Track */}
+                <div className="w-full flex items-center gap-2">
+                  <div className="h-3 w-7 bg-white/10 rounded shrink-0" />
+                  <div className="flex-1 h-1 sm:h-1.5 bg-white/10 rounded-full" />
+                </div>
+
+                {/* Action Buttons Skeleton */}
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <div className="h-9 sm:h-10 w-36 bg-white/20 rounded-lg" />
+                  <div className="h-9 sm:h-10 w-32 bg-white/5 border border-white/[0.08] rounded-lg" />
                 </div>
               </div>
             </div>
@@ -89,9 +109,7 @@ function DashboardSkeleton() {
       {/* Floating Status Pill */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#16171a]/90 backdrop-blur-md border border-white/10 shadow-2xl select-none">
         <Loader2 className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
-        <span className="text-xs font-medium text-white tracking-wide">
-          Signing in with Google...
-        </span>
+        <span className="text-xs font-medium text-white tracking-wide">Signing in with Google</span>
       </div>
     </div>
   );

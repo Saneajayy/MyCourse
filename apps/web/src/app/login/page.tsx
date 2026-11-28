@@ -222,7 +222,7 @@ function LoginForm() {
               {isLoading && (
                 <Loader2 className="w-4 h-4 animate-spin text-black" aria-hidden="true" />
               )}
-              <span>{isLoading ? 'Signing in...' : 'Sign In \u2192'}</span>
+              <span>{isLoading ? 'Signing in' : 'Sign In \u2192'}</span>
             </button>
           </div>
         </form>
