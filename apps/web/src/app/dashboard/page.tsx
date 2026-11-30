@@ -4,7 +4,7 @@ import React, { useEffect, useState, useCallback, useMemo, useRef, Suspense } fr
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/auth-context';
-import { apiClient, ApiError } from '../../lib/api-client';
+import { apiClient, ApiError, getAccessToken } from '../../lib/api-client';
 import { formatDisplayOrderId } from '../../lib/order';
 import { siteConfig } from '../../config/site';
 import { useToast } from '../../components/ui';
@@ -396,6 +396,42 @@ function StudentDashboardContent() {
   // Orders state
   const [orders, setOrders] = useState<OrderHistoryItem[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<string | null>(null);
+
+  const handleDownloadInvoice = async (invoiceId: string, invoiceNumber?: string) => {
+    try {
+      setDownloadingInvoiceId(invoiceId);
+      const token = getAccessToken();
+      const invoiceUrl = `${siteConfig.urls.api}/api/v1/invoices/${invoiceId}/download${token ? `?token=${encodeURIComponent(token)}` : ''}`;
+
+      const res = await fetch(invoiceUrl, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        credentials: 'include',
+      });
+
+      if (!res.ok) {
+        window.open(invoiceUrl, '_blank');
+        return;
+      }
+
+      const blob = await res.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `Invoice-${(invoiceNumber || 'Receipt').replace(/[\/\\]/g, '_')}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      console.error('Invoice download failed:', err);
+      const token = getAccessToken();
+      const fallbackUrl = `${siteConfig.urls.api}/api/v1/invoices/${invoiceId}/download${token ? `?token=${encodeURIComponent(token)}` : ''}`;
+      window.open(fallbackUrl, '_blank');
+    } finally {
+      setDownloadingInvoiceId(null);
+    }
+  };
 
   // Auth guard
   useEffect(() => {
@@ -2147,15 +2183,28 @@ function StudentDashboardContent() {
                             {/* Actions: Download Invoice & Access Course */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 w-full">
                               {ord.invoice ? (
-                                <a
-                                  href={`${siteConfig.urls.api}/api/v1/invoices/${ord.invoice.id}/download`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="h-9 sm:h-10 px-3 bg-[#1f2023] hover:bg-[#27282c] text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-xs sm:text-[13px] rounded-lg transition-colors inline-flex items-center justify-center gap-2 select-none"
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleDownloadInvoice(
+                                      ord.invoice!.id,
+                                      ord.invoice!.invoiceNumber,
+                                    )
+                                  }
+                                  disabled={downloadingInvoiceId === ord.invoice.id}
+                                  className="h-9 sm:h-10 px-3 bg-[#1f2023] hover:bg-[#27282c] active:bg-[#2e3035] text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-xs sm:text-[13px] rounded-lg transition-colors inline-flex items-center justify-center gap-2 select-none cursor-pointer disabled:opacity-60"
                                 >
-                                  <Download className="w-3.5 h-3.5 text-white/70 shrink-0" />
-                                  <span className="truncate">Download Invoice</span>
-                                </a>
+                                  {downloadingInvoiceId === ord.invoice.id ? (
+                                    <Loader2 className="w-3.5 h-3.5 text-white/70 animate-spin shrink-0" />
+                                  ) : (
+                                    <Download className="w-3.5 h-3.5 text-white/70 shrink-0" />
+                                  )}
+                                  <span className="truncate">
+                                    {downloadingInvoiceId === ord.invoice.id
+                                      ? 'Downloading...'
+                                      : 'Download Invoice'}
+                                  </span>
+                                </button>
                               ) : (
                                 <div className="h-9 sm:h-10 px-3 bg-white/[0.02] text-[#80828d] border border-white/[0.05] font-medium text-xs rounded-lg inline-flex items-center justify-center text-center w-full select-none">
                                   <span className="truncate">Generating Invoice...</span>
