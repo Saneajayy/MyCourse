@@ -276,7 +276,11 @@ export class InvoiceService {
       doc
         .fontSize(10)
         .font('Helvetica')
-        .text(business.businessAddress || '', 50, 75);
+        .text(
+          business.businessAddress || 'B22 Kasturi Vatika, Rudrapur, 263153, Uttarakhand',
+          50,
+          75,
+        );
       if (taxConfig.gstin) {
         doc.text(`GSTIN: ${taxConfig.gstin}`, 50, 90);
       }
