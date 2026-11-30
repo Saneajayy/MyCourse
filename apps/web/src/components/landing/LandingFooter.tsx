@@ -89,9 +89,6 @@ export function LandingFooter({ showQuickLinks = true }: LandingFooterProps) {
                   aria-label="Footer Quick Links"
                   className="flex flex-col space-y-2 sm:space-y-2.5 text-sm sm:text-base font-medium text-white/75"
                 >
-                  <Link href="/#syllabus" className="hover:text-white transition-colors">
-                    Syllabus
-                  </Link>
                   <Link href="/#reviews" className="hover:text-white transition-colors">
                     Reviews
                   </Link>

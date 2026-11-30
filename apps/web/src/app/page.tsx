@@ -2,7 +2,6 @@ import React from 'react';
 import { siteConfig } from '../config/site';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { HeroSection } from '../components/landing/HeroSection';
-import { SyllabusSection } from '../components/landing/SyllabusSection';
 import { OutcomesSection } from '../components/landing/OutcomesSection';
 import { CertificateSection } from '../components/landing/CertificateSection';
 import { InstructorSection } from '../components/landing/InstructorSection';
@@ -39,7 +38,6 @@ export default async function HomePage() {
   const originalPriceFormatted = course?.compareAtPricePaise
     ? `₹${(course.compareAtPricePaise / 100).toLocaleString('en-IN')}`
     : '₹9,999';
-  const sections = course?.sections || [];
 
   // Course JSON-LD Schema for SEO
   const courseSchema = {
@@ -87,9 +85,6 @@ export default async function HomePage() {
 
       {/* Hero Section matching the screenshot */}
       <HeroSection courseSlug="hydraulic-system-basics" />
-
-      {/* Course Syllabus & Overview Section */}
-      <SyllabusSection courseSlug="hydraulic-system-basics" sections={sections} />
 
       {/* Course Outcomes & Practical Skills */}
       <OutcomesSection />

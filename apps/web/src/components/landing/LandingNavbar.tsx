@@ -6,7 +6,6 @@ import { useAuth } from '../../context/auth-context';
 import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Syllabus', href: '/#syllabus' },
   { label: 'Reviews', href: '/#reviews' },
   { label: 'Instructor', href: '/#instructor' },
   { label: 'Pricing', href: '/#pricing' },
