@@ -1,13 +1,16 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/auth-context';
 import { useToast, ToastTab } from '../../components/ui';
 import { siteConfig } from '../../config/site';
-import { Eye, EyeOff, Loader2, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
+
+const INPUT_CLASS =
+  'w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]';
 
 function RegisterForm() {
   const router = useRouter();
@@ -74,33 +77,30 @@ function RegisterForm() {
   };
 
   return (
-    <div className="relative w-full">
-      {/* Error Alert outside the card - floats softly above without shifting card position */}
+    <div className="relative w-full max-w-[420px] text-left">
+      {/* Floating Error ToastTab above the form — outside space-y-6 so zero layout shift */}
       <ToastTab
         message={errorMsg}
         onDismiss={() => setErrorMsg(null)}
-        className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 z-20"
+        className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 z-20"
       />
 
-      <div className="relative w-full bg-[#151619] border border-white/[0.08] hover:border-white/[0.14] rounded-xl p-5 sm:p-7 select-none overflow-hidden space-y-4 transition-all text-left">
+      <div className="w-full space-y-6">
         {/* Header */}
-        <div className="space-y-1 text-center">
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Create Your Student Account
+        <div className="text-center">
+          <h1 className="text-[28px] sm:text-[34px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
+            Create your account.
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-            Start learning hydraulic engineering today
-          </p>
         </div>
 
-        {/* 1. Continue with Google Button */}
+        {/* 1. Continue with Google */}
         <a
           href={`${siteConfig.urls.api}/api/v1/auth/google`}
           onClick={handleGoogleAuth}
-          className="w-full h-11 rounded-lg border border-white/[0.08] hover:border-white/[0.14] bg-[#1b1c20] hover:bg-[#22242a] text-white font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+          className="w-full h-11 rounded-[5px] border border-white/15 hover:border-white/25 bg-[#222327] hover:bg-[#2A2B30] active:bg-[#2F3036] text-white font-medium text-[14.5px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
         >
           {isGoogleLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#337df6]" />
+            <Loader2 className="w-4 h-4 animate-spin text-white" />
           ) : (
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -121,22 +121,24 @@ function RegisterForm() {
               />
             </svg>
           )}
-          <span>{isGoogleLoading ? 'Connecting to Google...' : 'Continue with Google'}</span>
+          <span>{isGoogleLoading ? 'Connecting to Google' : 'Continue with Google'}</span>
         </a>
 
-        {/* 2. Visual "OR" Divider */}
-        <div className="relative my-3 flex items-center justify-center">
-          <div className="w-full border-t border-white/[0.08]" />
-          <span className="absolute bg-[#151619] px-2 text-[10px] font-mono uppercase tracking-wider text-[#80828d]">
-            OR
+        {/* 2. Hairline OR Divider */}
+        <div className="relative flex items-center justify-center">
+          <div className="w-full border-t border-white/15" />
+          <span className="absolute bg-[#18181B] px-3 text-[11px] uppercase tracking-[0.06em] text-[#71717A]">
+            or
           </span>
         </div>
 
-        {/* Register Form */}
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Full Name */}
-          <div className="space-y-1.5 text-left">
-            <label htmlFor="register-name" className="text-xs font-medium text-white block">
+        {/* 3. Register Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              htmlFor="register-name"
+              className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+            >
               Full Name
             </label>
             <input
@@ -147,13 +149,15 @@ function RegisterForm() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
+              className={INPUT_CLASS}
             />
           </div>
 
-          {/* Email Address */}
-          <div className="space-y-1.5 text-left">
-            <label htmlFor="register-email" className="text-xs font-medium text-white block">
+          <div>
+            <label
+              htmlFor="register-email"
+              className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+            >
               Email Address
             </label>
             <input
@@ -164,31 +168,33 @@ function RegisterForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
+              className={INPUT_CLASS}
             />
           </div>
 
-          {/* Password */}
-          <div className="space-y-1.5 text-left">
-            <label htmlFor="register-password" className="text-xs font-medium text-white block">
-              Password (min 10 chars)
+          <div>
+            <label
+              htmlFor="register-password"
+              className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+            >
+              Password
             </label>
             <div className="relative">
               <input
                 id="register-password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
-                placeholder="••••••••••"
+                placeholder="Create a password"
                 required
                 minLength={10}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-10 px-3 pr-10 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
+                className={`${INPUT_CLASS} pr-10`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors p-1 focus:outline-none"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-white transition-colors p-1 focus:outline-none cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -200,140 +206,117 @@ function RegisterForm() {
             </div>
           </div>
 
-          {/* Submit Button */}
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-xs sm:text-sm rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="w-full h-11 rounded-[5px] bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
             >
-              {isLoading && (
-                <Loader2 className="w-4 h-4 animate-spin text-black" aria-hidden="true" />
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0A]" aria-hidden="true" />
+                  <span>Creating account</span>
+                </>
+              ) : (
+                <>
+                  <span>Create account</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                </>
               )}
-              <span>{isLoading ? 'Creating Account...' : 'Create Account \u2192'}</span>
             </button>
           </div>
         </form>
 
-        {/* Already have an account? Sign in */}
-        <div className="pt-1 text-center text-xs text-[#c2c4cc]">
+        {/* Sign In Link */}
+        <div className="text-[14px] text-[#A1A1AA] text-center">
           Already have an account?{' '}
           <Link
             href={redirectUrl ? `/login?redirect=${encodeURIComponent(redirectUrl)}` : '/login'}
-            className="font-semibold text-white underline hover:text-white/80 transition-colors ml-1"
+            className="inline-flex items-center gap-1 text-white font-medium hover:opacity-80 transition-opacity ml-1"
           >
-            Sign in &rarr;
+            <span className="underline underline-offset-[3px] decoration-white/60">Sign in</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
           </Link>
         </div>
-
-        {/* Horizontal Divider */}
-        <div className="-mx-5 sm:-mx-7 border-t border-white/[0.06] pt-4" />
-
-        {/* Footer Disclaimer */}
-        <p className="text-center text-[11px] text-[#80828d] leading-normal">
-          By creating an account, you agree to our{' '}
-          <Link href="/terms" className="underline hover:text-white transition-colors">
-            Terms of Service
-          </Link>{' '}
-          and{' '}
-          <Link href="/privacy" className="underline hover:text-white transition-colors">
-            Privacy Policy
-          </Link>
-          .
-        </p>
       </div>
     </div>
   );
 }
 
 export default function RegisterPage() {
-  useEffect(() => {
-    document.documentElement.style.backgroundColor = '#000000';
-    document.body.style.backgroundColor = '#000000';
-    return () => {
-      document.documentElement.style.backgroundColor = '';
-      document.body.style.backgroundColor = '';
-    };
-  }, []);
-
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-reddit selection:bg-white selection:text-black z-10 flex flex-col lg:flex-row gap-2.5 sm:gap-3">
-      {/* ============================================================== */}
-      {/* LEFT CARD (Desktop Only): Signature Fractal Glass Graphic     */}
-      {/* ============================================================== */}
-      <div className="hidden lg:relative lg:flex lg:flex-col lg:w-1/2 h-full bg-[#101012] border border-white/[0.08] rounded-xl overflow-hidden select-none p-6 sm:p-8 shrink-0">
-        {/* Full-Bleed Fractal Glass Graphic */}
+    <div className="min-h-screen w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
+      {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none">
         <Image
           src="/fractal-glass-5.jpg"
-          alt="HydroBasics Industrial Hydraulic Engineer"
+          alt=""
           fill
           priority
           sizes="50vw"
-          className="object-cover object-center select-none"
-        />
-        {/* Top Vignette Gradient Overlay */}
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none"
-          aria-hidden="true"
+          className="object-cover"
         />
 
-        {/* Top Header Row over Image */}
-        <div className="relative z-10 w-full flex items-center justify-between">
-          <Link href="/" className="flex flex-col select-none group" title="HYDRO BASICS Home">
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+        {/* Subtle Top Gradient for Crisp White Logo Legibility */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-transparent"
+        />
+
+        {/* Top-Left White Brand Logo in Reddit Sans */}
+        <div className="relative z-10">
+          <Link
+            href="/"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            aria-label="HYDRO BASICS Home"
+          >
+            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
               HYDRO
             </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
               BASICS
             </span>
           </Link>
         </div>
       </div>
 
-      {/* ============================================================== */}
-      {/* RIGHT CARD: Register Form                                      */}
-      {/* ============================================================== */}
-      <div className="w-full flex-1 min-h-0 lg:w-1/2 lg:h-full bg-[#101012] border border-white/[0.08] rounded-xl flex flex-col overflow-hidden relative">
-        {/* Top Header Bar */}
-        <div className="px-5 py-3.5 flex items-center justify-between shrink-0">
+      {/* Right Split Panel: Charcoal Dark Sign-Up Form */}
+      <div className="min-h-screen flex flex-col bg-[#18181B] font-reddit">
+        {/* Top Navigation Row (Mobile Logo + Back to Home) */}
+        <div className="px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between select-none">
           <Link
             href="/"
-            className="lg:hidden flex flex-col select-none group"
-            title="HYDRO BASICS Home"
+            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            aria-label="HYDRO BASICS Home"
           >
-            <span className="font-extrabold text-[15px] text-white leading-[1.05] tracking-wider uppercase">
+            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
               HYDRO
             </span>
-            <span className="font-extrabold text-[15px] text-white leading-[1.05] tracking-wider uppercase">
+            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
               BASICS
             </span>
           </Link>
+
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider text-[#c2c4cc]/70 hover:text-white transition-colors ml-auto"
-            title="Back to Home"
+            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors ml-auto"
           >
-            <ArrowLeft className="w-3 h-3" />
-            <span>Home</span>
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Back to home</span>
           </Link>
         </div>
 
-        {/* Thin Stroke Separation Line */}
-        <div className="border-b border-white/[0.08] w-full shrink-0" />
-
-        {/* Form Container */}
-        <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar px-4 py-8 sm:px-6 sm:py-10 lg:p-8 flex flex-col items-center">
-          <div className="w-full max-w-[420px] sm:max-w-[450px] space-y-4 my-auto">
-            <Suspense
-              fallback={
-                <div className="p-8 text-center text-xs font-mono text-[#c2c4cc]">
-                  Loading registration...
-                </div>
-              }
-            >
-              <RegisterForm />
-            </Suspense>
-          </div>
+        {/* Centered Form Container */}
+        <div className="flex-1 px-6 pb-12 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-center">
+          <Suspense
+            fallback={
+              <div className="uppercase text-[12px] tracking-[0.05em] text-[#A1A1AA]">
+                Loading registration...
+              </div>
+            }
+          >
+            <RegisterForm />
+          </Suspense>
         </div>
       </div>
     </div>

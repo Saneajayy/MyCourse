@@ -62,11 +62,11 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0A0A0A] font-geom selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-16 md:pt-[68px]">
+    <div className="min-h-screen bg-white text-[#0A0A0A] font-sans selection:bg-black/10 selection:text-[#0A0A0A] overflow-x-hidden pt-16 md:pt-[68px]">
       <LandingNavbar />
 
       {/* Header Band Inside Landing Page Swiss Rail */}
-      <header className="w-full border-b border-black/20">
+      <header className="w-full border-b border-black/20 font-geom">
         <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 px-6 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-center">
           <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[12.5px] tracking-[0.06em]">
             Engineering Support Desk
@@ -78,7 +78,7 @@ export default function ContactPage() {
       </header>
 
       {/* Main Split Contact Band Matching Landing Page Architecture */}
-      <main className="w-full border-b border-black/20">
+      <main className="w-full border-b border-black/20 font-geom">
         <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Column: Structured Contact Channels Separated by Crisp Hairlines */}
@@ -288,7 +288,7 @@ export default function ContactPage() {
                       {isLoading ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin text-white" />
-                          <span>Sending message...</span>
+                          <span>Sending message</span>
                         </>
                       ) : (
                         <>

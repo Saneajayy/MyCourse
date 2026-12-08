@@ -11,7 +11,7 @@ interface HeroSectionProps {
 
 export function HeroSection(_props: HeroSectionProps = {}) {
   return (
-    <section className="relative w-full bg-white text-[#0A0A0A] pt-12 sm:pt-16 md:pt-20 pb-0 select-none">
+    <section className="relative w-full bg-white text-[#0A0A0A] pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 md:pb-16 select-none">
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
         {/* Glean-style uppercase monospace eyebrow above main headline */}
         <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[13px] md:text-[13.5px] leading-relaxed sm:leading-snug tracking-[0.05em] sm:tracking-[0.06em]">

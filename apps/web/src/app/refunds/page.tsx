@@ -27,11 +27,11 @@ const PILL_CLASS =
 
 export default function RefundPage() {
   return (
-    <div className="min-h-screen bg-white text-[#0A0A0A] font-geom selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-16 md:pt-[68px]">
+    <div className="min-h-screen bg-white text-[#0A0A0A] font-sans selection:bg-black/10 selection:text-[#0A0A0A] overflow-x-hidden pt-16 md:pt-[68px]">
       <LandingNavbar />
 
       {/* Header Band Inside Landing Page Swiss Rail */}
-      <header className="w-full border-b border-black/20">
+      <header className="w-full border-b border-black/20 font-geom">
         <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 px-6 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-center">
           <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[12.5px] tracking-[0.06em]">
             Last Updated January 1, 2026
@@ -43,7 +43,7 @@ export default function RefundPage() {
       </header>
 
       {/* Main Content Band with Full Landing Page Width & Crisp Separation Lines */}
-      <main className="w-full border-b border-black/20">
+      <main className="w-full border-b border-black/20 font-geom">
         <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 divide-y divide-black/20 text-left">
           {/* 1 */}
           <section className={SECTION_CLASS}>

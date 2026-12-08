@@ -36,13 +36,13 @@ export function LandingNavbar() {
             {/* Stacked Brand Logo in #0033FF */}
             <Link
               href="/"
-              className="flex flex-col justify-center -space-y-0.5 leading-[0.92] text-[#0033FF] hover:opacity-90 transition-opacity shrink-0"
+              className="font-reddit flex flex-col justify-center -space-y-0.5 leading-[0.92] text-[#0033FF] hover:opacity-90 transition-opacity shrink-0"
               aria-label="HYDRO BASICS Home"
             >
-              <span className="font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-reddit font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
                 HYDRO
               </span>
-              <span className="font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-reddit font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
                 BASICS
               </span>
             </Link>

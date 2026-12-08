@@ -320,7 +320,10 @@ body {
 }
 
 .font-geom,
-.font-geom *:not(.font-reddit):not(.font-geist-mono):not(.font-shalimar) {
+.font-geom
+  *:not(.font-reddit):not(.font-reddit *):not(.font-geist-mono):not(.font-geist-mono *):not(
+    .font-shalimar
+  ):not(.font-shalimar *) {
   font-family: 'Geom', sans-serif !important;
 }
 
@@ -411,6 +414,26 @@ select:-webkit-autofill:active {
   box-shadow: 0 0 0 1000px #1b1c20 inset !important;
   -webkit-text-fill-color: #ffffff !important;
   caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Chrome & Safari Autofill Light Theme Overrides for White Inputs */
+input.bg-white:-webkit-autofill,
+input.bg-white:-webkit-autofill:hover,
+input.bg-white:-webkit-autofill:focus,
+input.bg-white:-webkit-autofill:active,
+textarea.bg-white:-webkit-autofill,
+textarea.bg-white:-webkit-autofill:hover,
+textarea.bg-white:-webkit-autofill:focus,
+textarea.bg-white:-webkit-autofill:active,
+select.bg-white:-webkit-autofill,
+select.bg-white:-webkit-autofill:hover,
+select.bg-white:-webkit-autofill:focus,
+select.bg-white:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  caret-color: #0a0a0a !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
