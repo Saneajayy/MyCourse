@@ -53,13 +53,9 @@ export function HeroSection(_props: HeroSectionProps = {}) {
         </div>
       </div>
 
-      {/* Full-Bleed Edge-to-Edge Halftone Hero Image (/login.jpg) Sitting Flush on Outcomes Top Line */}
-      <div className="mt-10 sm:mt-12 md:mt-14 w-full">
-        <HalftoneImage
-          canvasWidth={1680}
-          canvasHeight={700}
-          className="w-full aspect-[16/10] sm:aspect-[2.25/1] lg:aspect-[2.4/1] max-h-[680px]"
-        />
+      {/* Halftone Dot Effect Hero Image (/login.jpg) — aligned 1:1 with Outcomes border rails */}
+      <div className="mt-10 sm:mt-12 md:mt-14 w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto">
+        <HalftoneImage />
       </div>
     </section>
   );

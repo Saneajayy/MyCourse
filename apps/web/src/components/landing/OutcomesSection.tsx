@@ -61,8 +61,8 @@ export function OutcomesSection() {
       <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
         <div className="grid grid-cols-1 lg:grid-cols-[30%_70%]">
           {/* Left Column: Intro Copy & Action Link */}
-          <div className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-center justify-center">
-            <div className="w-fit max-w-full text-center lg:text-left">
+          <div className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-start lg:items-center justify-center">
+            <div className="w-fit max-w-full text-left">
               <p className="text-[#6B7280] text-[16px] sm:text-[17px] font-normal tracking-[-0.01em] leading-snug">
                 What you&apos;ll learn ?
               </p>

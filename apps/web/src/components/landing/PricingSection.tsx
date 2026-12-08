@@ -75,8 +75,8 @@ export function PricingSection({ priceFormatted = '₹4,999' }: PricingSectionPr
       <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
         <div className="grid grid-cols-1 lg:grid-cols-[32%_68%]">
           {/* Left Column: Offer Summary, Dynamic Price & Checkout CTA */}
-          <div className="px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-center justify-center">
-            <div className="w-fit max-w-full text-center lg:text-left">
+          <div className="px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-start lg:items-center justify-center">
+            <div className="w-fit max-w-full text-left">
               <h2 className="text-[28px] sm:text-[32px] lg:text-[36px] xl:text-[40px] font-medium leading-[1.15] tracking-[-0.02em]">
                 <span className="block text-[#0A0A0A]">One course.</span>
                 <span className="block text-[#0A0A0A]">One payment.</span>
