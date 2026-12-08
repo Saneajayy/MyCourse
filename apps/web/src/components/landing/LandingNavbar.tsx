@@ -29,7 +29,7 @@ export function LandingNavbar() {
       <div className="w-full bg-white border-b border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
         <nav
           aria-label="Main Navigation"
-          className="max-w-[1180px] mx-auto h-16 md:h-[68px] px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-6"
+          className="max-w-[1180px] mx-auto h-16 md:h-[68px] px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-3 sm:gap-6"
         >
           {/* Left Side: Brand Logo + Navigation Links */}
           <div className="flex items-center gap-8 lg:gap-12 xl:gap-14">
@@ -39,10 +39,10 @@ export function LandingNavbar() {
               className="flex flex-col justify-center -space-y-0.5 leading-[0.92] text-[#0033FF] hover:opacity-90 transition-opacity shrink-0"
               aria-label="HYDRO BASICS Home"
             >
-              <span className="font-extrabold text-[19px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
                 HYDRO
               </span>
-              <span className="font-extrabold text-[19px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-extrabold text-[17.5px] sm:text-[21px] tracking-[0.01em] uppercase leading-[0.92]">
                 BASICS
               </span>
             </Link>
@@ -72,42 +72,65 @@ export function LandingNavbar() {
           </div>
 
           {/* Right Side: Sign in & Enroll now Buttons + Mobile Menu Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             {/* Desktop Action Buttons */}
             <div className="hidden sm:flex items-center gap-3">
               {isAuthenticated ? (
                 <Link
                   href="/dashboard"
-                  className="h-10 px-5 rounded-md bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#111111] border border-[#D4D4D8] font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center transition-colors whitespace-nowrap"
+                  className="nav-btn-shine relative overflow-hidden h-10 px-5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
-                  My Courses
+                  <span className="relative z-10">My Courses</span>
+                  <ArrowRight className="relative z-10 w-4 h-4 shrink-0" strokeWidth={1.75} />
                 </Link>
               ) : (
-                <Link
-                  href="/login"
-                  className="h-10 px-5 rounded-md bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#111111] border border-[#D4D4D8] font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center transition-colors whitespace-nowrap"
-                >
-                  Sign in
-                </Link>
-              )}
+                <>
+                  <Link
+                    href="/login"
+                    className="h-10 px-5 rounded-md bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#111111] border border-[#D4D4D8] font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center transition-colors whitespace-nowrap"
+                  >
+                    Sign in
+                  </Link>
 
-              <Link
-                href="/#pricing"
-                className="nav-btn-shine relative overflow-hidden h-10 px-5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
-              >
-                <span className="relative z-10">Enroll now</span>
-                <ArrowRight className="relative z-10 w-4 h-4 shrink-0" strokeWidth={1.75} />
-              </Link>
+                  <Link
+                    href="/#pricing"
+                    className="nav-btn-shine relative overflow-hidden h-10 px-5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[14px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  >
+                    <span className="relative z-10">Enroll now</span>
+                    <ArrowRight className="relative z-10 w-4 h-4 shrink-0" strokeWidth={1.75} />
+                  </Link>
+                </>
+              )}
             </div>
 
-            {/* Compact Mobile CTA */}
-            <Link
-              href="/#pricing"
-              className="nav-btn-shine relative overflow-hidden sm:hidden h-9 px-3.5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-[13px] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
-            >
-              <span className="relative z-10">Enroll now</span>
-              <ArrowRight className="relative z-10 w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-            </Link>
+            {/* Compact Mobile CTAs */}
+            <div className="flex sm:hidden items-center gap-1.5">
+              {isAuthenticated ? (
+                <Link
+                  href="/dashboard"
+                  className="nav-btn-shine relative overflow-hidden h-9 px-3.5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-[13px] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  <span className="relative z-10">My Courses</span>
+                  <ArrowRight className="relative z-10 w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="h-8 px-2.5 rounded-md bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#111111] border border-[#D4D4D8] font-medium text-[12.5px] inline-flex items-center justify-center transition-colors whitespace-nowrap"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    href="/#pricing"
+                    className="nav-btn-shine relative overflow-hidden h-8 px-2.5 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-[12.5px] inline-flex items-center justify-center gap-1 transition-colors whitespace-nowrap"
+                  >
+                    <span className="relative z-10">Enroll now</span>
+                    <ArrowRight className="relative z-10 w-3 h-3 shrink-0" strokeWidth={1.75} />
+                  </Link>
+                </>
+              )}
+            </div>
 
             {/* Mobile Menu Toggle Button */}
             <button
@@ -176,27 +199,30 @@ export function LandingNavbar() {
                     <Link
                       href="/dashboard"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="w-full h-10 rounded-md bg-white hover:bg-neutral-50 text-[#111111] border border-[#D4D4D8] font-medium text-sm inline-flex items-center justify-center transition-colors"
+                      className="w-full h-10 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
                     >
-                      My Courses
+                      <span>My Courses</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                     </Link>
                   ) : (
-                    <Link
-                      href="/login"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="w-full h-10 rounded-md bg-white hover:bg-neutral-50 text-[#111111] border border-[#D4D4D8] font-medium text-sm inline-flex items-center justify-center transition-colors"
-                    >
-                      Sign in
-                    </Link>
+                    <>
+                      <Link
+                        href="/login"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="w-full h-10 rounded-md bg-white hover:bg-neutral-50 text-[#111111] border border-[#D4D4D8] font-medium text-sm inline-flex items-center justify-center transition-colors"
+                      >
+                        Sign in
+                      </Link>
+                      <Link
+                        href="/#pricing"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="w-full h-10 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <span>Enroll now</span>
+                        <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                      </Link>
+                    </>
                   )}
-                  <Link
-                    href="/#pricing"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full h-10 rounded-md bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <span>Enroll now</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-                  </Link>
                 </div>
               </div>
             </div>

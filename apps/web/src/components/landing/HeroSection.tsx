@@ -11,7 +11,7 @@ interface HeroSectionProps {
 
 export function HeroSection(_props: HeroSectionProps = {}) {
   return (
-    <section className="relative w-full bg-white text-[#0A0A0A] pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-20 md:pb-24 select-none">
+    <section className="relative w-full bg-white text-[#0A0A0A] pt-12 sm:pt-16 md:pt-20 pb-0 select-none">
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
         {/* Glean-style uppercase monospace eyebrow above main headline */}
         <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[13px] md:text-[13.5px] leading-relaxed sm:leading-snug tracking-[0.05em] sm:tracking-[0.06em]">
@@ -53,9 +53,13 @@ export function HeroSection(_props: HeroSectionProps = {}) {
         </div>
       </div>
 
-      {/* Halftone Dot Effect Hero Image (/login.jpg) — aligned 1:1 with Outcomes section width */}
-      <div className="mt-10 sm:mt-12 md:mt-14 w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto">
-        <HalftoneImage />
+      {/* Full-Bleed Edge-to-Edge Halftone Hero Image (/login.jpg) Sitting Flush on Outcomes Top Line */}
+      <div className="mt-10 sm:mt-12 md:mt-14 w-full">
+        <HalftoneImage
+          canvasWidth={1680}
+          canvasHeight={700}
+          className="w-full aspect-[16/10] sm:aspect-[2.25/1] lg:aspect-[2.4/1] max-h-[680px]"
+        />
       </div>
     </section>
   );

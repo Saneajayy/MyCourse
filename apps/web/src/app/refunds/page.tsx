@@ -1,168 +1,112 @@
-'use client';
-
-import React, { useEffect } from 'react';
+import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { siteConfig } from '../../config/site';
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { LandingNavbar } from '../../components/landing/LandingNavbar';
+import { LandingFooter } from '../../components/landing/LandingFooter';
+
+export const metadata: Metadata = {
+  title: 'Refund Policy | Hydro Basics',
+  description:
+    '7-day money-back guarantee, eligibility criteria, settlement timelines, and refund request procedure for Hydro Basics courses.',
+};
+
+const PARAGRAPH_CLASS =
+  'text-[14.5px] sm:text-[15.5px] text-[#3F3F46] font-normal leading-[1.75] text-justify [text-align-last:left] [text-justify:inter-word]';
+
+const LIST_CLASS =
+  'list-disc pl-5 space-y-2 text-[14.5px] sm:text-[15.5px] text-[#3F3F46] font-normal leading-[1.75] text-justify [text-align-last:left] [text-justify:inter-word]';
+
+const HEADING_CLASS =
+  'text-[20px] sm:text-[22px] lg:text-[24px] font-medium text-[#0A0A0A] tracking-[-0.015em] leading-[1.3]';
+
+const SECTION_CLASS = 'px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-11 space-y-3.5';
+
+const PILL_CLASS =
+  'font-geist-mono inline-block text-[12px] sm:text-[12.5px] text-[#18181B] font-medium tracking-[-0.01em] bg-[#F4F4F5] border border-black/10 px-1.5 py-[1px] rounded-[4px] leading-[1.4] align-baseline';
 
 export default function RefundPage() {
-  useEffect(() => {
-    document.documentElement.style.backgroundColor = '#000000';
-    document.body.style.backgroundColor = '#000000';
-    return () => {
-      document.documentElement.style.backgroundColor = '';
-      document.body.style.backgroundColor = '';
-    };
-  }, []);
-
-  const currentYear = new Date().getFullYear();
-
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-reddit selection:bg-white selection:text-black z-10 flex flex-col lg:flex-row gap-2.5 sm:gap-3">
-      {/* ============================================================== */}
-      {/* LEFT CARD (Desktop Only): Signature Fractal Glass Graphic     */}
-      {/* ============================================================== */}
-      <div className="hidden lg:relative lg:flex lg:flex-col lg:justify-between lg:w-1/2 h-full bg-[#101012] border border-white/[0.08] rounded-xl overflow-hidden select-none p-6 sm:p-8 shrink-0">
-        <Image
-          src="/fractal-glass-5.jpg"
-          alt="HydroBasics Industrial Hydraulic Engineer"
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover object-center select-none"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
+    <div className="min-h-screen bg-white text-[#0A0A0A] font-geom selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-16 md:pt-[68px]">
+      <LandingNavbar />
 
-        {/* Top Header Row over Image */}
-        <div className="relative z-10 w-full flex items-center justify-between">
-          <Link href="/" className="flex flex-col select-none group" title="HYDRO BASICS Home">
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
-              HYDRO
-            </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
-              BASICS
-            </span>
-          </Link>
+      {/* Header Band Inside Landing Page Swiss Rail */}
+      <header className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 px-6 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-center">
+          <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[12.5px] tracking-[0.06em]">
+            Last Updated January 1, 2026
+          </p>
+          <h1 className="mt-3 text-[#0A0A0A] uppercase font-medium tracking-[-0.025em] leading-[1.08] text-[32px] sm:text-[44px] md:text-[54px]">
+            REFUND POLICY
+          </h1>
         </div>
-      </div>
+      </header>
 
-      {/* ============================================================== */}
-      {/* RIGHT CARD: Full Scrollable Refund Policy (Starts Top-Left)   */}
-      {/* ============================================================== */}
-      <div className="w-full flex-1 min-h-0 lg:w-1/2 lg:h-full bg-[#101012] border border-white/[0.08] rounded-xl flex flex-col overflow-hidden relative select-text">
-        {/* Top Header Bar: Heading on left, Back link on right, lines touch outer ends */}
-        <div className="px-6 sm:px-8 lg:px-10 py-4 sm:py-5 border-b border-white/[0.08] flex items-center justify-between shrink-0 select-none bg-[#101012]">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="lg:hidden flex flex-col select-none group"
-              title="HYDRO BASICS Home"
-            >
-              <span className="font-extrabold text-[14px] text-white leading-[1.05] tracking-wider uppercase">
-                HYDRO
-              </span>
-              <span className="font-extrabold text-[14px] text-white leading-[1.05] tracking-wider uppercase">
-                BASICS
-              </span>
-            </Link>
-            <span className="lg:hidden text-white/30 font-mono text-xs">/</span>
-            <h1 className="text-sm sm:text-base font-bold text-white tracking-tight">
-              Cancellation &amp; Refund Policy
-            </h1>
-          </div>
-
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider text-[#c2c4cc]/80 hover:text-white transition-colors ml-auto"
-            title="Back to Course"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Course</span>
-          </Link>
-        </div>
-
-        {/* Scrollable Document Body: Starts immediately from Section 01 */}
-        <div className="flex-1 overflow-y-auto px-6 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-7 scroll-smooth text-left">
-          {/* Section 1 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">01.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                7-Day Money-Back Guarantee
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-              Every student who enrolls in a Hydro Basics course is entitled to evaluate the
-              curriculum risk-free for seven (7) calendar days starting from the timestamp of
-              payment confirmation. If you conclude that the course does not meet your technical
-              expectations, you may submit a formal cancellation request for a 100% full tuition
-              refund.
+      {/* Main Content Band with Full Landing Page Width & Crisp Separation Lines */}
+      <main className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 divide-y divide-black/20 text-left">
+          {/* 1 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>1. 7-Day Money-Back Guarantee</h2>
+            <p className={PARAGRAPH_CLASS}>
+              Every student who enrolls in a {siteConfig.brandName} course is entitled to evaluate
+              the curriculum risk-free for{' '}
+              <strong className="font-medium text-[#0A0A0A]">seven (7) calendar days</strong>{' '}
+              starting from the timestamp of payment confirmation. If you conclude that the course
+              does not meet your technical expectations, you may submit a formal cancellation
+              request for a 100% full tuition refund.
             </p>
           </section>
 
-          {/* Section 2 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">02.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Eligibility Criteria &amp; Progress Threshold
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 2 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>2. Eligibility Criteria &amp; Progress Threshold</h2>
+            <p className={PARAGRAPH_CLASS}>
               To prevent curriculum scraping and intellectual property exploitation, refund requests
               must satisfy each of the following objective criteria at the moment of application:
             </p>
-            <div className="space-y-2 text-xs">
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  <strong className="text-white">Curriculum Consumption:</strong> You must have
-                  completed less than <strong>20%</strong> of the total video lecture lessons in the
-                  enrolled course (as monitored by our automated lesson heartbeat system).
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  <strong className="text-white">Time Window:</strong> Your refund notice must be
-                  received within <strong>7 calendar days (168 hours)</strong> from the exact
-                  transaction timestamp recorded on your tax invoice.
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  <strong className="text-white">No Certificate Issued:</strong> No completion
-                  credentials or verified engineering certificates may have been unlocked or
-                  generated for your account.
-                </p>
-              </div>
-            </div>
+            <ul className={LIST_CLASS}>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">Curriculum Consumption:</strong> You
+                must have completed less than <span className={PILL_CLASS}>20%</span> of the total
+                video lecture lessons in the enrolled course, as monitored by our automated lesson
+                heartbeat system.
+              </li>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">Time Window:</strong> Your refund
+                notice must be received within{' '}
+                <span className={PILL_CLASS}>7 calendar days (168 hours)</span> from the exact
+                transaction timestamp recorded on your tax invoice.
+              </li>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">No Certificate Issued:</strong> No
+                completion credentials or verified engineering certificates may have been unlocked
+                or generated for your account.
+              </li>
+            </ul>
           </section>
 
-          {/* Section 3 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">03.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Non-Refundable Circumstances
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 3 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>3. Non-Refundable Circumstances</h2>
+            <p className={PARAGRAPH_CLASS}>
               Refunds will not be approved under any of the following circumstances:
             </p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed pl-1">
+            <ul className={LIST_CLASS}>
               <li>
                 Requests submitted after the expiration of the 7-calendar-day evaluation window.
               </li>
               <li>Accounts that have watched 20% or more of the course video curriculum.</li>
               <li>
-                Accounts found in violation of our Terms of Service (e.g., credential sharing,
-                ripping video streams, tampering with DRM watermarks).
+                Accounts found in violation of our{' '}
+                <Link
+                  href="/terms"
+                  className="text-[#0033FF] underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity"
+                >
+                  Terms &amp; Conditions
+                </Link>{' '}
+                (such as credential sharing, ripping video streams, or tampering with DRM
+                watermarks).
               </li>
               <li>
                 Custom corporate plant training cohorts or bulk enterprise invoices executed under
@@ -171,74 +115,48 @@ export default function RefundPage() {
             </ul>
           </section>
 
-          {/* Section 4 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">04.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Direct Settlement &amp; Processing Timelines
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-              Once your refund request is verified by our administration desk:
+          {/* 4 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>4. Direct Settlement &amp; Processing Timelines</h2>
+            <p className={PARAGRAPH_CLASS}>
+              Once your refund request is verified by our administration desk, reimbursement is
+              transmitted via <strong className="font-medium text-[#0A0A0A]">Razorpay</strong>{' '}
+              directly back to your original source of payment (UPI VPA, Credit Card, Debit Card, or
+              Net Banking account).
             </p>
-            <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 leading-relaxed space-y-1">
-              <div className="font-semibold text-white">
-                Original Payment Method Reversal (5–7 Business Days)
-              </div>
-              <p>
-                The reimbursement is transmitted via Razorpay directly back to the original source
-                of payment (UPI VPA, Credit Card, Debit Card, or Net Banking account). Depending on
-                your bank&apos;s clearing cycles, the credit will appear on your statement within 5
-                to 7 Indian banking days.
-              </p>
-            </div>
+            <p className={PARAGRAPH_CLASS}>
+              Depending on your bank&apos;s clearing cycles, the credit will appear on your
+              statement within <span className={PILL_CLASS}>5–7 business days</span>.
+            </p>
           </section>
 
-          {/* Section 5 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">05.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                How to Submit a Refund Request
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-              To request a cancellation and refund within the 7-day window, send an email with your
-              Order ID from your registered address to{' '}
-              <code className="font-mono text-[11px] sm:text-xs px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-white font-medium">
+          {/* 5 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>5. How to Submit a Refund Request</h2>
+            <p className={PARAGRAPH_CLASS}>
+              To request a cancellation and refund within the 7-day window, send an email with your{' '}
+              <span className={PILL_CLASS}>Order ID</span> from your registered email address to{' '}
+              <a
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="text-[#0033FF] underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity"
+              >
                 {siteConfig.supportEmail}
-              </code>{' '}
+              </a>{' '}
               or submit a request through our{' '}
-              <Link href="/contact" className="text-white underline hover:text-white/80">
-                Contact Desk
-              </Link>
-              . Our administration team processes eligible claims within 24 business hours.
+              <Link
+                href="/contact"
+                className="text-[#0033FF] underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity"
+              >
+                Contact Support
+              </Link>{' '}
+              desk. Our administration team processes eligible claims within{' '}
+              <span className={PILL_CLASS}>24 business hours</span>.
             </p>
           </section>
         </div>
+      </main>
 
-        {/* Bottom Legal Navigation Bar: lines touch outer ends */}
-        <div className="px-6 sm:px-8 lg:px-10 py-4 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs select-none shrink-0 bg-[#101012]">
-          <nav aria-label="Footer Legal Links" className="flex items-center gap-4 text-xs">
-            <Link href="/terms" className="text-[#80828d] hover:text-white transition-colors">
-              Terms
-            </Link>
-            <Link href="/privacy" className="text-[#80828d] hover:text-white transition-colors">
-              Privacy
-            </Link>
-            <Link href="/refunds" className="text-white font-semibold">
-              Refunds
-            </Link>
-            <Link href="/contact" className="text-[#80828d] hover:text-white transition-colors">
-              Contact
-            </Link>
-          </nav>
-          <p className="text-[11px] text-[#5d5f6a]">
-            &copy; {currentYear} Hydro Basics. All rights reserved.
-          </p>
-        </div>
-      </div>
+      <LandingFooter />
     </div>
   );
 }

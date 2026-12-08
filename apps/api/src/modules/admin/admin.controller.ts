@@ -799,7 +799,7 @@ export class AdminController {
 
       const businessProfile = settingsMap['business_profile'] || {
         businessName: 'Hydro Basics',
-        businessAddress: 'B22 Kasturi Vatika, Rudrapur, 263153, Uttarakhand',
+        businessAddress: 'Rudrapur, 263153, Uttarakhand',
         supportEmail: 'support@hydrobasics.com',
       };
 

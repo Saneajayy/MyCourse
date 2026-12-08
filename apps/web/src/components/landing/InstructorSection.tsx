@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../../config/site';
@@ -50,6 +50,38 @@ function MicroDotGridIcon() {
 }
 
 export function InstructorSection() {
+  const highlightsRef = useRef<HTMLDivElement | null>(null);
+  const [areHighlightsVisible, setAreHighlightsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = highlightsRef.current;
+    if (!el) return;
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setAreHighlightsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setAreHighlightsVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.25,
+        rootMargin: '0px 0px -40px 0px',
+      },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="instructor"
@@ -71,10 +103,23 @@ export function InstructorSection() {
               confidence.
             </p>
 
-            {/* 3 Crisp Hairline-Divided Credential Rows */}
-            <div className="mt-6 sm:mt-7 max-w-[600px] border-t border-b border-black/20 divide-y divide-black/15">
-              {INSTRUCTOR_HIGHLIGHTS.map((item) => (
-                <div key={item.title} className="py-3.5 sm:py-4 flex flex-col">
+            {/* 3 Crisp Hairline-Divided Credential Rows (Staggered One-Time Scroll Reveal) */}
+            <div ref={highlightsRef} className="mt-6 sm:mt-7 max-w-[600px]">
+              {INSTRUCTOR_HIGHLIGHTS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  style={{
+                    transitionDelay: areHighlightsVisible ? `${idx * 140}ms` : '0ms',
+                    transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                  className={`py-3.5 sm:py-4 flex flex-col border-t ${
+                    idx === 0 ? 'border-black/20' : 'border-black/15'
+                  } ${
+                    idx === INSTRUCTOR_HIGHLIGHTS.length - 1 ? 'border-b border-b-black/20' : ''
+                  } transition-all duration-700 will-change-transform ${
+                    areHighlightsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                  }`}
+                >
                   <div className="flex items-center gap-3.5">
                     <MicroDotGridIcon />
                     <h3 className="text-[#0A0A0A] text-[16.5px] sm:text-[18px] font-medium tracking-[-0.015em] leading-snug">

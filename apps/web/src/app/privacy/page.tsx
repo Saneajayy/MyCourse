@@ -1,156 +1,97 @@
-'use client';
-
-import React, { useEffect } from 'react';
+import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
+import { siteConfig } from '../../config/site';
+import { LandingNavbar } from '../../components/landing/LandingNavbar';
+import { LandingFooter } from '../../components/landing/LandingFooter';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy | Hydro Basics',
+  description:
+    'How Hydro Basics collects, protects, and retains student data in compliance with RBI payment security standards and the DPDP Act, 2023.',
+};
+
+const PARAGRAPH_CLASS =
+  'text-[14.5px] sm:text-[15.5px] text-[#3F3F46] font-normal leading-[1.75] text-justify [text-align-last:left] [text-justify:inter-word]';
+
+const LIST_CLASS =
+  'list-disc pl-5 space-y-2 text-[14.5px] sm:text-[15.5px] text-[#3F3F46] font-normal leading-[1.75] text-justify [text-align-last:left] [text-justify:inter-word]';
+
+const HEADING_CLASS =
+  'text-[20px] sm:text-[22px] lg:text-[24px] font-medium text-[#0A0A0A] tracking-[-0.015em] leading-[1.3]';
+
+const SECTION_CLASS = 'px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-11 space-y-3.5';
+
+const PILL_CLASS =
+  'font-geist-mono inline-block text-[12px] sm:text-[12.5px] text-[#18181B] font-medium tracking-[-0.01em] bg-[#F4F4F5] border border-black/10 px-1.5 py-[1px] rounded-[4px] leading-[1.4] align-baseline';
 
 export default function PrivacyPage() {
-  useEffect(() => {
-    document.documentElement.style.backgroundColor = '#000000';
-    document.body.style.backgroundColor = '#000000';
-    return () => {
-      document.documentElement.style.backgroundColor = '';
-      document.body.style.backgroundColor = '';
-    };
-  }, []);
-
-  const currentYear = new Date().getFullYear();
-
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-reddit selection:bg-white selection:text-black z-10 flex flex-col lg:flex-row gap-2.5 sm:gap-3">
-      {/* ============================================================== */}
-      {/* LEFT CARD (Desktop Only): Signature Fractal Glass Graphic     */}
-      {/* ============================================================== */}
-      <div className="hidden lg:relative lg:flex lg:flex-col lg:justify-between lg:w-1/2 h-full bg-[#101012] border border-white/[0.08] rounded-xl overflow-hidden select-none p-6 sm:p-8 shrink-0">
-        <Image
-          src="/fractal-glass-5.jpg"
-          alt="HydroBasics Industrial Hydraulic Engineer"
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover object-center select-none"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
+    <div className="min-h-screen bg-white text-[#0A0A0A] font-geom selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-16 md:pt-[68px]">
+      <LandingNavbar />
 
-        {/* Top Header Row over Image */}
-        <div className="relative z-10 w-full flex items-center justify-between">
-          <Link href="/" className="flex flex-col select-none group" title="HYDRO BASICS Home">
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
-              HYDRO
-            </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
-              BASICS
-            </span>
-          </Link>
+      {/* Header Band Inside Landing Page Swiss Rail */}
+      <header className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 px-6 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-center">
+          <p className="font-geist-mono uppercase text-[#52525B] font-medium text-[11.5px] sm:text-[12.5px] tracking-[0.06em]">
+            Last Updated January 1, 2026
+          </p>
+          <h1 className="mt-3 text-[#0A0A0A] uppercase font-medium tracking-[-0.025em] leading-[1.08] text-[32px] sm:text-[44px] md:text-[54px]">
+            PRIVACY POLICY
+          </h1>
         </div>
-      </div>
+      </header>
 
-      {/* ============================================================== */}
-      {/* RIGHT CARD: Full Scrollable Privacy Policy (Starts Top-Left)  */}
-      {/* ============================================================== */}
-      <div className="w-full flex-1 min-h-0 lg:w-1/2 lg:h-full bg-[#101012] border border-white/[0.08] rounded-xl flex flex-col overflow-hidden relative select-text">
-        {/* Top Header Bar: Heading on left, Back link on right, lines touch outer ends */}
-        <div className="px-6 sm:px-8 lg:px-10 py-4 sm:py-5 border-b border-white/[0.08] flex items-center justify-between shrink-0 select-none bg-[#101012]">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="lg:hidden flex flex-col select-none group"
-              title="HYDRO BASICS Home"
-            >
-              <span className="font-extrabold text-[14px] text-white leading-[1.05] tracking-wider uppercase">
-                HYDRO
-              </span>
-              <span className="font-extrabold text-[14px] text-white leading-[1.05] tracking-wider uppercase">
-                BASICS
-              </span>
-            </Link>
-            <span className="lg:hidden text-white/30 font-mono text-xs">/</span>
-            <h1 className="text-sm sm:text-base font-bold text-white tracking-tight">
-              Privacy Policy
-            </h1>
-          </div>
-
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-mono tracking-wider text-[#c2c4cc]/80 hover:text-white transition-colors ml-auto"
-            title="Back to Course"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Course</span>
-          </Link>
-        </div>
-
-        {/* Scrollable Document Body: Starts immediately from Section 01 */}
-        <div className="flex-1 overflow-y-auto px-6 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-7 scroll-smooth text-left">
-          {/* Section 1 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">01.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Information We Collect
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+      {/* Main Content Band with Full Landing Page Width & Crisp Separation Lines */}
+      <main className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 divide-y divide-black/20 text-left">
+          {/* 1 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>1. Information We Collect</h2>
+            <p className={PARAGRAPH_CLASS}>
               We collect only the minimum personal data strictly necessary to authenticate course
               access, fulfill taxation compliance, and ensure platform security:
             </p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed pl-1">
+            <ul className={LIST_CLASS}>
               <li>
-                <strong className="text-white">Identity &amp; Contact:</strong> Full legal name,
-                verified email address, and mobile phone number for authentication and OTP
-                verification.
+                <strong className="font-medium text-[#0A0A0A]">Identity &amp; Contact:</strong> Full
+                legal name, verified email address, and mobile phone number for authentication and
+                OTP verification.
               </li>
               <li>
-                <strong className="text-white">Commercial &amp; Invoicing:</strong> Optional Goods
-                &amp; Services Tax Identification Number (GSTIN) and registered company name for
-                business tax credit.
+                <strong className="font-medium text-[#0A0A0A]">Commercial &amp; Invoicing:</strong>{' '}
+                Optional Goods &amp; Services Tax Identification Number (GSTIN) and registered
+                company name for business tax credit.
               </li>
               <li>
-                <strong className="text-white">Technical &amp; Telemetry:</strong> Anonymized
-                browser agent, IP address, playback timestamps, and completed lesson progress for
-                session resumption and anti-piracy validation.
+                <strong className="font-medium text-[#0A0A0A]">Technical &amp; Telemetry:</strong>{' '}
+                Anonymized browser agent, IP address, playback timestamps, and completed lesson
+                progress for session resumption and anti-piracy validation.
               </li>
             </ul>
           </section>
 
-          {/* Section 2 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">02.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Payment Security &amp; RBI Compliance
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 2 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>2. Payment Security &amp; RBI Compliance</h2>
+            <p className={PARAGRAPH_CLASS}>
               All payment transactions are handled exclusively through RBI-authorized payment
-              aggregator <strong>Razorpay</strong>, operating under strict{' '}
-              <strong>PCI-DSS Level 1</strong> compliance.
+              aggregator <strong className="font-medium text-[#0A0A0A]">Razorpay</strong>, operating
+              under strict <span className={PILL_CLASS}>PCI-DSS Level 1</span> compliance.
             </p>
-            <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 leading-relaxed space-y-1">
-              <div className="font-semibold text-white">Zero Financial Credential Storage</div>
-              <p>
-                Hydro Basics never stores, logs, or views your credit/debit card numbers, CVVs,
-                expiration dates, bank net banking passwords, or UPI PINs. All sensitive
-                tokenization occurs within Razorpay&apos;s isolated vault.
-              </p>
-            </div>
+            <p className={PARAGRAPH_CLASS}>
+              Hydro Basics never stores, logs, or views your credit or debit card numbers, CVVs,
+              expiration dates, net banking passwords, or UPI PINs. All sensitive tokenization
+              occurs within Razorpay&apos;s isolated vault.
+            </p>
           </section>
 
-          {/* Section 3 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">03.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Zero Third-Party Data Selling
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 3 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>3. Zero Third-Party Data Selling</h2>
+            <p className={PARAGRAPH_CLASS}>
               We uphold a strict zero-compromise policy:{' '}
-              <strong>
+              <strong className="font-medium text-[#0A0A0A]">
                 we do not sell, rent, monetize, or trade your personal information or contact
                 details
               </strong>{' '}
@@ -159,49 +100,37 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* Section 4 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">04.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Session Protection, Cookies &amp; Token Security
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 4 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>4. Session Protection, Cookies &amp; Token Security</h2>
+            <p className={PARAGRAPH_CLASS}>
               Our authentication architecture protects your account against Cross-Site Scripting
-              (XSS) and Session Hijacking:
+              (XSS) and session hijacking:
             </p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed pl-1">
+            <ul className={LIST_CLASS}>
               <li>
-                <strong className="text-white">Volatile Memory Tokens:</strong> Short-lived JWT
-                access tokens reside in client memory and are never persisted in accessible browser
-                local storage.
+                <strong className="font-medium text-[#0A0A0A]">Volatile Memory Tokens:</strong>{' '}
+                Short-lived JWT access tokens reside in client memory and are never persisted in
+                accessible browser local storage.
               </li>
               <li>
-                <strong className="text-white">HttpOnly Cookies:</strong> Session refresh tokens are
-                transmitted with{' '}
-                <code className="font-mono text-[11px] sm:text-xs px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-white font-medium">
-                  HttpOnly; Secure; SameSite=Strict
-                </code>{' '}
-                attributes, rendering them inaccessible to malicious client scripts.
+                <strong className="font-medium text-[#0A0A0A]">HttpOnly Cookies:</strong> Session
+                refresh tokens are transmitted with{' '}
+                <span className={PILL_CLASS}>HttpOnly; Secure; SameSite=Strict</span> attributes,
+                rendering them inaccessible to malicious client scripts.
               </li>
               <li>
-                <strong className="text-white">No Tracking Cookies:</strong> We do not deploy
-                third-party advertising pixels, behavioral retargeting trackers, or invasive
-                cross-site beacons.
+                <strong className="font-medium text-[#0A0A0A]">No Tracking Cookies:</strong> We do
+                not deploy third-party advertising pixels, behavioral retargeting trackers, or
+                invasive cross-site beacons.
               </li>
             </ul>
           </section>
 
-          {/* Section 5 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">05.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Anti-Piracy Watermarking Telemetry
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
+          {/* 5 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>5. Anti-Piracy Watermarking Telemetry</h2>
+            <p className={PARAGRAPH_CLASS}>
               During video playback, our platform logs heartbeat telemetry (lesson position,
               playback state, and dynamic DRM token authorization). A semi-transparent overlay
               displays your registered Student ID to deter illegal screen recording. This processing
@@ -210,89 +139,74 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* Section 6 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">06.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Your Rights Under the DPDP Act, 2023
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-              As a student enrolled with Hydro Basics, Indian privacy legislation grants you clear
-              rights regarding your personal data:
+          {/* 6 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>6. Your Rights Under the DPDP Act, 2023</h2>
+            <p className={PARAGRAPH_CLASS}>
+              As a student enrolled with {siteConfig.brandName}, Indian privacy legislation grants
+              you clear rights regarding your personal data:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] space-y-1">
-                <span className="font-semibold text-white block">
-                  Right to Access &amp; Summary
-                </span>
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  Request a full summary of your processed data and enrolled curriculum history.
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] space-y-1">
-                <span className="font-semibold text-white block">
-                  Right to Correction &amp; Update
-                </span>
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  Update your phone number, name spelling, or billing address in your dashboard.
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] space-y-1">
-                <span className="font-semibold text-white block">Right to Erasure</span>
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  Request deletion of your account and personal records (subject to statutory GST
-                  tax retention).
-                </p>
-              </div>
-              <div className="p-3.5 rounded-lg bg-[#151619] border border-white/[0.08] space-y-1">
-                <span className="font-semibold text-white block">Right to Grievance Redressal</span>
-                <p className="text-[#c2c4cc] leading-relaxed">
-                  Lodge questions directly with our designated Data Protection Officer.
-                </p>
-              </div>
-            </div>
+            <ul className={LIST_CLASS}>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">
+                  Right to Access &amp; Summary:
+                </strong>{' '}
+                Request a full summary of your processed data and enrolled curriculum history.
+              </li>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">
+                  Right to Correction &amp; Update:
+                </strong>{' '}
+                Update your phone number, name spelling, or billing address directly in your
+                dashboard.
+              </li>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">Right to Erasure:</strong> Request
+                deletion of your account and personal records, subject to statutory GST tax
+                retention requirements.
+              </li>
+              <li>
+                <strong className="font-medium text-[#0A0A0A]">
+                  Right to Grievance Redressal:
+                </strong>{' '}
+                Lodge privacy questions or data requests directly with our designated Data
+                Protection Officer via our{' '}
+                <Link
+                  href="/contact"
+                  className="text-[#0033FF] underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity"
+                >
+                  Contact Support
+                </Link>{' '}
+                desk.
+              </li>
+            </ul>
           </section>
 
-          {/* Section 7 */}
-          <section className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-white/50">07.</span>
-              <h2 className="text-sm sm:text-base font-semibold text-white tracking-tight">
-                Data Retention Standards
-              </h2>
-            </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed">
-              We retain account data for the duration of your 365-day access license plus any period
-              necessary to maintain certificate verification authenticity. Transaction invoices and
-              GST tax records are retained for seven (7) years in compliance with Section 36 of the
-              Central Goods and Services Tax Act, 2017.
+          {/* 7 */}
+          <section className={SECTION_CLASS}>
+            <h2 className={HEADING_CLASS}>7. Data Retention Standards</h2>
+            <p className={PARAGRAPH_CLASS}>
+              We retain account data for the duration of your{' '}
+              <strong className="font-medium text-[#0A0A0A]">365-day access license</strong> plus
+              any period necessary to maintain certificate verification authenticity. Transaction
+              invoices and GST tax records are retained for seven (7) years in compliance with
+              Section 36 of the Central Goods and Services Tax Act, 2017.
+            </p>
+            <p className={PARAGRAPH_CLASS}>
+              For privacy inquiries or data requests, email us at{' '}
+              <a
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="text-[#0033FF] underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity"
+              >
+                {siteConfig.supportEmail}
+              </a>
+              .
             </p>
           </section>
         </div>
+      </main>
 
-        {/* Bottom Legal Navigation Bar: lines touch outer ends */}
-        <div className="px-6 sm:px-8 lg:px-10 py-4 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs select-none shrink-0 bg-[#101012]">
-          <nav aria-label="Footer Legal Links" className="flex items-center gap-4 text-xs">
-            <Link href="/terms" className="text-[#80828d] hover:text-white transition-colors">
-              Terms
-            </Link>
-            <Link href="/privacy" className="text-white font-semibold">
-              Privacy
-            </Link>
-            <Link href="/refunds" className="text-[#80828d] hover:text-white transition-colors">
-              Refunds
-            </Link>
-            <Link href="/contact" className="text-[#80828d] hover:text-white transition-colors">
-              Contact
-            </Link>
-          </nav>
-          <p className="text-[11px] text-[#5d5f6a]">
-            &copy; {currentYear} Hydro Basics. All rights reserved.
-          </p>
-        </div>
-      </div>
+      <LandingFooter />
     </div>
   );
 }

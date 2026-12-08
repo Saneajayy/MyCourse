@@ -144,7 +144,7 @@ export function ReviewsSection() {
         </h2>
 
         {/* Fractal Glass Framed Continuous Vertical Auto-Scrolling Reviews */}
-        <div className="mt-8 sm:mt-10 lg:mt-12 relative w-full h-[770px] md:h-[500px] bg-white rounded-[4px] overflow-hidden p-3.5 sm:p-4 md:p-[18px]">
+        <div className="mt-8 sm:mt-10 lg:mt-12 relative w-full h-[520px] sm:h-[470px] md:h-[500px] bg-white rounded-[4px] overflow-hidden p-3.5 sm:p-4 md:p-[18px]">
           <Image
             src="/fractal-glass-5.jpg"
             alt=""
@@ -185,7 +185,7 @@ export function ReviewsSection() {
               </div>
             </div>
 
-            {/* Mobile (< md): Single Vertical Auto-Scroll Column showing 3 cards at once */}
+            {/* Mobile (< md): Single Vertical Auto-Scroll Column showing 2 cards at once */}
             <div className="md:hidden h-full overflow-hidden">
               <div className="animate-reviews-mobile flex flex-col">
                 {[...ALL_REVIEWS, ...ALL_REVIEWS].map((review, i) => (

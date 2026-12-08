@@ -36,14 +36,10 @@ export const siteConfig = {
   },
 
   contact: {
-    address:
-      process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-      'B22 Kasturi Vatika, Rudrapur, 263153, Uttarakhand',
+    address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || 'Rudrapur, 263153, Uttarakhand',
     hours: 'Monday – Friday, 9:00 AM – 6:00 PM IST',
     phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+91 97582 62351',
-    jurisdiction:
-      process.env.NEXT_PUBLIC_LEGAL_JURISDICTION ||
-      'B22 Kasturi Vatika, Rudrapur, 263153, Uttarakhand',
+    jurisdiction: process.env.NEXT_PUBLIC_LEGAL_JURISDICTION || 'Rudrapur, 263153, Uttarakhand',
   },
 
   urls: {
