@@ -25,47 +25,6 @@ export function LandingNavbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 w-full font-reddit select-none">
-      {/* Top Sale Notice Strip */}
-      <div
-        className="relative w-full min-h-[46px] sm:min-h-[48px] py-2.5 px-4 flex items-center justify-center overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(90deg, #011B83 0%, #011A7D 20%, #011771 34%, #011158 50%, #011771 66%, #011A7D 80%, #011B83 100%)',
-        }}
-      >
-        {/* Three rows of crisp pinpoint dots fading smoothly toward the center (hidden on mobile) */}
-        <div
-          aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[36px]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(235, 242, 255, 0.8) 0.65px, transparent 0.75px)',
-            backgroundSize: '26px 12px',
-            backgroundPosition: 'center top',
-            WebkitMaskImage:
-              'linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 18%, rgba(0,0,0,0.28) 32%, rgba(0,0,0,0) 41%, rgba(0,0,0,0) 59%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0.85) 82%, rgba(0,0,0,1) 100%)',
-            maskImage:
-              'linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 18%, rgba(0,0,0,0.28) 32%, rgba(0,0,0,0) 41%, rgba(0,0,0,0) 59%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0.85) 82%, rgba(0,0,0,1) 100%)',
-          }}
-        />
-
-        {/* Sale Notice Copy */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-[11px] sm:text-[12.5px] leading-none">
-          <span className="text-white/95 font-medium uppercase tracking-[0.04em]">
-            THE NEW YEAR SALE IS LIVE.
-          </span>
-          <Link
-            href="/#pricing"
-            className="inline-flex items-center gap-1.5 text-[#D4FF00] hover:opacity-85 transition-opacity font-medium tracking-[0.01em]"
-          >
-            <span className="underline underline-offset-[3px] decoration-[#D4FF00]/80">
-              Get course at only ₹3999
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
-          </Link>
-        </div>
-      </div>
-
       {/* Main White Navigation Bar */}
       <div className="w-full bg-white border-b border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
         <nav

@@ -71,7 +71,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#0A0A0A] font-sans relative selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-[110px] md:pt-[116px]">
+    <div className="bg-white min-h-screen text-[#0A0A0A] font-sans relative selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-16 md:pt-[68px]">
       {/* Background Noise Texture Overlay */}
       <div className="noise-texture" aria-hidden="true" />
 
