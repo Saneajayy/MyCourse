@@ -1,71 +1,137 @@
 'use client';
 
 import React from 'react';
-import { TiltCard } from '../ui/TiltCard';
-import { ClaudeIcon } from '../ui/ClaudeIcon';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 
 interface OutcomeItem {
   title: string;
   desc: string;
 }
 
-export function OutcomesSection() {
-  const outcomes: OutcomeItem[] = [
-    {
-      title: 'Decode Hydraulic Circuits.',
-      desc: 'Understand circuit diagrams and see where the oil flows at every step.',
-    },
-    {
-      title: 'Select Pumps & Cylinders.',
-      desc: 'Work out pump, cylinder and tank sizes using proven plant formulas.',
-    },
-    {
-      title: 'Set Up Proportional Valves.',
-      desc: 'Learn how these valves work and tune them on modern plant machines.',
-    },
-    {
-      title: 'Diagnose Hydraulic Faults.',
-      desc: 'Trace heating, noise and leakage to the real cause, step by step.',
-    },
-  ];
+const OUTCOMES: OutcomeItem[] = [
+  {
+    title: 'Readable',
+    desc: 'Understand circuit diagrams and trace where the hydraulic oil flows at every step.',
+  },
+  {
+    title: 'Calculated',
+    desc: 'Work out pump, cylinder and tank sizes with simple and proven plant formulas.',
+  },
+  {
+    title: 'Controlled',
+    desc: 'Learn how proportional control valves work and how to tune them on real machines.',
+  },
+  {
+    title: 'Diagnosed',
+    desc: 'Find the exact root cause of overheating, noise and pressure leakage, step by step.',
+  },
+];
 
+function MicroDotGridIcon() {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 13 13"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="text-[#52525B] shrink-0"
+    >
+      <circle cx="1.75" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="11.25" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function OutcomesSection() {
   return (
     <section
       id="outcomes"
-      className="relative w-full py-16 sm:py-20 md:py-24 pl-8 sm:pl-12 md:pl-16 lg:pl-20 xl:pl-24 pr-6 sm:pr-8 md:pr-12 lg:pr-16 font-reddit select-none bg-transparent scroll-mt-12 md:scroll-mt-16"
+      className="relative w-full bg-white text-[#0A0A0A] font-geom border-t border-b border-black/20 scroll-mt-24 select-none"
     >
-      <div className="max-w-6xl w-full flex flex-col items-start">
-        {/* Section Heading: Exact 2-line uppercase stacked with period */}
-        <h2 className="font-extrabold text-white uppercase leading-[0.88] tracking-[-0.02em] text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] mb-10 sm:mb-12 md:mb-14 select-none">
-          <span className="block">OUTCOMES OF</span>
-          <span className="block">THE COURSE.</span>
-        </h2>
+      <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
+        <div className="grid grid-cols-1 lg:grid-cols-[30%_70%]">
+          {/* Left Column: Intro Copy & Action Link */}
+          <div className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-center justify-center">
+            <div className="w-fit max-w-full text-center lg:text-left">
+              <p className="text-[#6B7280] text-[16px] sm:text-[17px] font-normal tracking-[-0.01em] leading-snug">
+                What you&apos;ll learn ?
+              </p>
 
-        {/* 2x2 Outcomes Cards Grid: Enlarged */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8 lg:gap-9 w-full">
-          {outcomes.map((item) => (
-            <TiltCard
-              key={item.title}
-              className="relative p-5 sm:p-8 md:p-9 lg:p-10 bg-white rounded-lg sm:rounded-xl select-none group cursor-pointer"
-              maxTilt={6.5}
-            >
-              {/* Card Content (stays crisp, sharp and vector-rendered in #000000) */}
-              <div className="relative z-10 flex items-start gap-3 sm:gap-4.5 md:gap-5">
-                {/* Claude-Like Sign Bullet Point: Mobile original, sm+ enlarged */}
-                <ClaudeIcon className="w-[19px] h-[19px] sm:w-[26px] sm:h-[26px] md:w-[28px] md:h-[28px] text-black shrink-0 mt-0.5 sm:mt-1" />
+              <h2 className="mt-3 text-[#0A0A0A] text-[30px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-medium leading-[1.13] tracking-[-0.02em]">
+                From confusing
+                <br />
+                diagrams to
+                <br />
+                fixing real faults.
+              </h2>
 
-                {/* Typography: Mobile original (19px/15px), sm+ enlarged (24-27px/17.5-19.5px) */}
-                <div className="flex flex-col">
-                  <h3 className="text-black font-bold text-[19px] sm:text-[24px] md:text-[26px] lg:text-[27px] tracking-[-0.01em] leading-tight">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 sm:mt-2.5 text-black font-normal text-[15px] sm:text-[17.5px] md:text-[18.5px] lg:text-[19.5px] leading-snug tracking-[-0.005em]">
-                    {item.desc}
-                  </p>
-                </div>
+              {/* Intentionally unrouted for now — will match navbar Modules route later */}
+              <div className="mt-7">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[19px] sm:text-[20px] lg:text-[21px] font-normal tracking-[-0.01em] cursor-default"
+                >
+                  <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
+                    See what we teach
+                  </span>
+                  <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
+                </button>
               </div>
-            </TiltCard>
-          ))}
+            </div>
+          </div>
+
+          {/* Right Column: Stretched Fractal Glass Framed 2x2 Outcomes Matrix */}
+          <div className="p-5 sm:p-7 lg:px-8 lg:py-10 xl:px-10 xl:py-11 flex items-center justify-center">
+            <div className="relative w-full bg-white rounded-[4px] overflow-hidden p-3.5 sm:p-4 md:p-[18px]">
+              {/* Fractal Glass Background */}
+              <Image
+                src="/fractal-glass-5.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 960px"
+                className="object-cover opacity-75"
+              />
+
+              {/* Crisp White 2x2 Grid Overlay */}
+              <div className="relative z-10 w-full bg-white rounded-[3px] grid grid-cols-1 sm:grid-cols-2 overflow-hidden">
+                {OUTCOMES.map((item, idx) => {
+                  const borderClasses =
+                    idx === 0
+                      ? 'border-b sm:border-r border-black/20'
+                      : idx === 1
+                        ? 'border-b border-black/20'
+                        : idx === 2
+                          ? 'border-b sm:border-b-0 sm:border-r border-black/20'
+                          : '';
+
+                  return (
+                    <div
+                      key={item.title}
+                      className={`p-5 sm:p-6 lg:px-8 lg:py-7 flex flex-col items-start text-left ${borderClasses}`}
+                    >
+                      <MicroDotGridIcon />
+                      <h3 className="mt-3 text-[#0A0A0A] text-[18px] sm:text-[19px] lg:text-[21px] font-medium tracking-[-0.015em] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-[#6B7280] text-[12.5px] sm:text-[13.5px] lg:text-[14px] font-normal leading-[1.55] tracking-[-0.005em]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

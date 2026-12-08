@@ -1,174 +1,199 @@
 'use client';
 
 import React from 'react';
-import { TiltCard } from '../ui/TiltCard';
+import Image from 'next/image';
 
 interface Review {
   id: string;
   name: string;
   role: string;
   content: string;
-  rating: number;
+}
+
+const COLUMN_1_REVIEWS: Review[] = [
+  {
+    id: 'rev-1',
+    name: 'Amit Sharma',
+    role: 'Plant Engineer',
+    content:
+      '“Pump and cylinder sizing was always a guess for me. The formulas are simple, and the examples come from real plant work. Last month I sized a new power pack myself, and it worked correctly on the first try.”',
+  },
+  {
+    id: 'rev-4',
+    name: 'Rajesh Verma',
+    role: 'Hydraulic Maintenance Lead',
+    content:
+      '“The proportional valve lessons alone paid back the course fee. Tuning amplifier cards and ramp times used to need outside vendors. Now our shift handles valve setup and calibration in house within thirty minutes.”',
+  },
+  {
+    id: 'rev-7',
+    name: 'Deepak Singh',
+    role: 'Senior Mechanical Engineer',
+    content:
+      '“Cylinder buckling, regenerative speed and synchronous motion are rarely taught with plant reality. I used these exact formulas on our shearing line, and dual cylinder movement now stays rock steady under full load.”',
+  },
+  {
+    id: 'rev-10',
+    name: 'Pradeep Kumar',
+    role: 'Maintenance Executive',
+    content:
+      '“Hydro-pneumatic accumulators always felt risky due to high nitrogen pressure. The step-by-step guide on pre-charge checks and bladder service helped us audit our press bay and cut out harsh line shock waves.”',
+  },
+];
+
+const COLUMN_2_REVIEWS: Review[] = [
+  {
+    id: 'rev-2',
+    name: 'Harish Chandra',
+    role: 'Maintenance Technician',
+    content:
+      '“Hydraulic schematics always confused me on press machines. After the circuit lessons, every symbol and pilot line clicked. Last week I traced a pressure drop to a stuck check valve in twenty minutes myself.”',
+  },
+  {
+    id: 'rev-5',
+    name: 'Vikas Patel',
+    role: 'Service Engineer, Heavy Equipment',
+    content:
+      '“What makes this training stand out is zero textbook fluff. Every diagram, cutaway and calculation comes straight from real plant years. From pump cavitation checks to sequence valves, every lesson is practical.”',
+  },
+  {
+    id: 'rev-8',
+    name: 'Arvind Nair',
+    role: 'Shift Incharge, Extrusion Plant',
+    content:
+      '“Our extrusion lines run European machines with dense DIN schematics. Tracing cartridge valves used to hold up whole shifts. After this course, our team reads multi-page circuits clearly and cuts downtime fast.”',
+  },
+  {
+    id: 'rev-11',
+    name: 'Rohit Chauhan',
+    role: 'Automation & Hydraulics Engineer',
+    content:
+      '“The breakdown of directional valve spools, tandem centers and backpressure cleared up years of doubt. I applied those basics to our indexing table circuit, lowered pressure drop and improved cycle time nicely.”',
+  },
+];
+
+const COLUMN_3_REVIEWS: Review[] = [
+  {
+    id: 'rev-3',
+    name: 'Sandeep Yadav',
+    role: 'Production Supervisor',
+    content:
+      '“Our press oil kept overheating and tripping every shift. We replaced coolers twice without finding the real fault. Using Sir’s steps, I caught a relief valve dumping oil and solved the overheating for good.”',
+  },
+  {
+    id: 'rev-6',
+    name: 'Manoj Kulkarni',
+    role: 'Quality & Reliability Engineer',
+    content:
+      '“We used to treat hydraulic filtration as a minor chore and just top up tanks. The clear lesson on ISO cleanliness codes changed our routine. After fixing our filter plan, spool sticking and seal leaks dropped.”',
+  },
+  {
+    id: 'rev-9',
+    name: 'Kuldeep Bishnoi',
+    role: 'Hydraulics Technician',
+    content:
+      '“Telling pump cavitation apart from aeration was always guesswork on our floor. The simple checklist on suction lines and breathers helped me spot an inlet flange air leak and stop severe pump vibration fast.”',
+  },
+  {
+    id: 'rev-12',
+    name: 'Ankit Mishra',
+    role: 'Industrial Automation Specialist',
+    content:
+      '“The real strength of this course is how Hira Lal Sir speaks the language of the shop floor. He explains the exact reason behind every valve setting, bridging mechanical troubleshooting and fluid power cleanly.”',
+  },
+];
+
+const ALL_REVIEWS: Review[] = [...COLUMN_1_REVIEWS, ...COLUMN_2_REVIEWS, ...COLUMN_3_REVIEWS];
+
+function ReviewCard({ review }: { review: Review }) {
+  return (
+    <div className="pb-3.5 sm:pb-4">
+      <article className="bg-white rounded-[3px] flex flex-col justify-between overflow-hidden text-left">
+        {/* Quote Body */}
+        <div className="p-5 sm:p-6 lg:p-7 flex-1">
+          <p className="text-[#18181B] italic font-normal text-[13.5px] sm:text-[14.5px] lg:text-[15px] leading-[1.55] tracking-[-0.005em] text-justify [text-align-last:left] [text-justify:inter-word]">
+            {review.content}
+          </p>
+        </div>
+
+        {/* Hairline Divider & Reviewer Info */}
+        <div className="border-t border-black/15 px-5 py-3.5 sm:px-6 sm:py-4 lg:px-7 lg:py-4">
+          <div className="text-[#52525B] text-[14px] sm:text-[15px] font-normal leading-snug">
+            {review.name}
+          </div>
+          <div className="mt-0.5 text-[#71717A] text-[12px] sm:text-[12.5px] font-normal leading-snug">
+            {review.role}
+          </div>
+        </div>
+      </article>
+    </div>
+  );
 }
 
 export function ReviewsSection() {
-  const reviews: Review[] = [
-    {
-      id: 'rev-1',
-      name: 'Harish Chandra',
-      role: 'Maintenance Technician',
-      content:
-        '“I worked on presses for 8 years, but schematics always confused me. After Modules 1 and 2, symbols and pilot lines clicked. Last week our press lost pressure midway; I traced it to a sticking check valve in 20 minutes and restored production myself.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-2',
-      name: 'Amit Sharma',
-      role: 'Plant Engineer',
-      content:
-        '“Hydraulic sizing was always a guessing game in our plant. Sir breaks down thrust, velocity, and pump displacement into simple formulas. Last month I sized a dedicated power pack for our fixture myself, and it delivered exact pressure on day one.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-3',
-      name: 'Sandeep Yadav',
-      role: 'Production Supervisor',
-      content:
-        '“Our hydraulic press kept overheating to 75°C and tripping. We kept swapping coolers without finding the cause. Following Sir’s troubleshooting steps, I found the relief valve was continuously dumping oil. Correcting it fixed the issue permanently.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-4',
-      name: 'Rajesh Verma',
-      role: 'Hydraulic Maintenance Lead',
-      content:
-        '“The proportional valve section alone is worth the entire price. Tuning amplifier cards and ramp times used to require costly vendor visits. Sir explains spool displacement so clearly that our in-house shift now handles calibration in 30 minutes.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-5',
-      name: 'Vikas Patel',
-      role: 'Service Engineer, Heavy Equipment',
-      content:
-        '“What makes this course exceptional is zero fluff. Every diagram, cutaway, and calculation comes directly from 22+ years of plant experience. From pump cavitation diagnostics to setting sequence valves, these tips cannot be found in textbooks.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-6',
-      name: 'Manoj Kulkarni',
-      role: 'Quality & Reliability Engineer',
-      content:
-        '“We used to treat oil filtration as an afterthought, simply topping up reservoirs. The breakdown of ISO 4406 contamination codes was an eye-opener. We overhauled our filter protocols and cut valve spool sticking and seal failures by over 60%.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-7',
-      name: 'Deepak Singh',
-      role: 'Senior Mechanical Engineer',
-      content:
-        '“Cylinder buckling calculations, regenerative speeds, and synchronous motion are rarely explained with plant reality. I used Sir’s formulas to redesign our shearing unit, and dual cylinder synchronization is now completely flawless under full load.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-8',
-      name: 'Arvind Nair',
-      role: 'Shift Incharge, Extrusion Plant',
-      content:
-        '“Our extrusion lines run on European machines with complex DIN/ISO schematics. Tracing cartridge valves used to cause major delays. Thanks to this course, our entire shift reads multi-page schematics with clarity, cutting repair times drastically.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-9',
-      name: 'Kuldeep Bishnoi',
-      role: 'Hydraulics Technician',
-      content:
-        '“Differentiating between cavitation and aeration was always guesswork on our plant floor. Sir’s checklist on suction velocity and breathers helped me pinpoint an air leak at the pump inlet flange, immediately eliminating severe vibration.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-10',
-      name: 'Pradeep Kumar',
-      role: 'Maintenance Executive',
-      content:
-        '“Hydro-pneumatic accumulators were always intimidating due to high-pressure nitrogen. The step-by-step guidance on pre-charge pressure and bladder replacement was invaluable. We audited our bay using Sir’s guide and eliminated severe line shock waves.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-11',
-      name: 'Rohit Chauhan',
-      role: 'Automation & Hydraulics Engineer',
-      content:
-        '“The analysis of directional valve spools—tandem, closed, and open center float—cleared up years of confusion. Understanding backpressure helped me redesign our indexing table circuit. Pressure drop is now minimal and our cycle time improved by 15%.”',
-      rating: 5,
-    },
-    {
-      id: 'rev-12',
-      name: 'Ankit Mishra',
-      role: 'Industrial Automation Specialist',
-      content:
-        "“The greatest strength of this course is Hira Lal Sir’s authentic teaching style. He speaks the real language of the shop floor and explains the 'why' behind every valve setting. It bridges mechanical automation and fluid power better than any program.”",
-      rating: 5,
-    },
-  ];
-
-  // Double the reviews for a completely seamless, infinite continuous loop
-  const duplicatedReviews = [...reviews, ...reviews];
-
   return (
     <section
       id="reviews"
-      className="relative w-full py-16 sm:py-20 md:py-24 font-reddit select-none bg-transparent overflow-hidden scroll-mt-12 md:scroll-mt-16"
+      className="relative w-full bg-white text-[#0A0A0A] font-geom border-b border-black/20 scroll-mt-24 select-none"
     >
-      {/* Header Container matching optical left padding */}
-      <div className="w-full pl-8 sm:pl-12 md:pl-16 lg:pl-20 xl:pl-24 pr-6 sm:pr-8 md:pr-12 lg:pr-16 mb-10 sm:mb-12 md:mb-14">
-        <h2 className="font-extrabold text-white uppercase leading-[0.88] tracking-[-0.02em] text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] select-none">
-          <span className="block">JOIN 1000+</span>
-          <span className="block">LEARNERS.</span>
+      <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        {/* Two-Line Editorial Section Heading */}
+        <h2 className="text-[30px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-medium leading-[1.16] tracking-[-0.02em] text-left">
+          <span className="block text-[#0A0A0A]">Hear from technicians and engineers</span>
+          <span className="block text-[#71717A]">who learned with us.</span>
         </h2>
-      </div>
 
-      {/* Full-Bleed Infinite Horizontal Marquee Slider (with vertical padding so hover lift never clips) */}
-      <div className="relative w-full overflow-hidden py-5 sm:py-6 md:py-8">
-        <div className="animate-marquee-slow flex items-stretch gap-7 sm:gap-8 md:gap-10 lg:gap-12 px-4">
-          {duplicatedReviews.map((item, idx) => (
-            <TiltCard
-              key={`${item.id}-${idx}`}
-              maxTilt={5.5}
-              scale={1.02}
-              className="relative w-[320px] sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] min-h-[305px] sm:min-h-[350px] md:min-h-[385px] lg:min-h-[410px] p-6 sm:p-7 md:p-8 lg:p-9 bg-white rounded-lg sm:rounded-xl shrink-0 select-none flex flex-col justify-between cursor-pointer"
-            >
-              {/* Card Content in Royal Blue #000000 */}
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                {/* Review Quote Body */}
-                <p className="text-black font-normal text-base sm:text-[18px] md:text-[20px] lg:text-[22px] leading-[1.55] sm:leading-[1.5] tracking-[-0.01em]">
-                  {item.content}
-                </p>
+        {/* Fractal Glass Framed Continuous Vertical Auto-Scrolling Reviews */}
+        <div className="mt-8 sm:mt-10 lg:mt-12 relative w-full h-[770px] md:h-[500px] bg-white rounded-[4px] overflow-hidden p-3.5 sm:p-4 md:p-[18px]">
+          <Image
+            src="/fractal-glass-5.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 100vw, 1280px"
+            className="object-cover opacity-75"
+          />
 
-                {/* Author Details & Star Rating */}
-                <div className="pt-4 sm:pt-5 mt-4 sm:mt-5 border-t border-black/15">
-                  <h3 className="text-black font-bold text-lg sm:text-[21px] md:text-[23px] tracking-tight leading-tight">
-                    {item.name}
-                  </h3>
-                  <p className="text-black/80 font-normal text-xs sm:text-sm md:text-[15px] mt-1">
-                    {item.role}
-                  </p>
-
-                  {/* 5 Solid Blue Stars */}
-                  <div className="flex items-center gap-1.5 mt-2.5 sm:mt-3">
-                    {[...Array(item.rating)].map((_, sIdx) => (
-                      <svg
-                        key={sIdx}
-                        className="w-4 h-4 sm:w-5 sm:h-5 fill-black"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
+          {/* Crisp Clipped Inner Viewport */}
+          <div className="relative z-10 h-full w-full overflow-hidden rounded-[3px]">
+            {/* Desktop / Tablet (md+): 3 Alternating Vertical Columns (UP / DOWN / UP) */}
+            <div className="hidden md:grid md:grid-cols-3 gap-4 h-full">
+              {/* Column 1: Scrolls UP */}
+              <div className="h-full overflow-hidden">
+                <div className="animate-reviews-up flex flex-col">
+                  {[...COLUMN_1_REVIEWS, ...COLUMN_1_REVIEWS].map((review, i) => (
+                    <ReviewCard key={`c1-${review.id}-${i}`} review={review} />
+                  ))}
                 </div>
               </div>
-            </TiltCard>
-          ))}
+
+              {/* Column 2: Scrolls DOWN */}
+              <div className="h-full overflow-hidden">
+                <div className="animate-reviews-down flex flex-col">
+                  {[...COLUMN_2_REVIEWS, ...COLUMN_2_REVIEWS].map((review, i) => (
+                    <ReviewCard key={`c2-${review.id}-${i}`} review={review} />
+                  ))}
+                </div>
+              </div>
+
+              {/* Column 3: Scrolls UP */}
+              <div className="h-full overflow-hidden">
+                <div className="animate-reviews-up-alt flex flex-col">
+                  {[...COLUMN_3_REVIEWS, ...COLUMN_3_REVIEWS].map((review, i) => (
+                    <ReviewCard key={`c3-${review.id}-${i}`} review={review} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile (< md): Single Vertical Auto-Scroll Column showing 3 cards at once */}
+            <div className="md:hidden h-full overflow-hidden">
+              <div className="animate-reviews-mobile flex flex-col">
+                {[...ALL_REVIEWS, ...ALL_REVIEWS].map((review, i) => (
+                  <ReviewCard key={`mob-${review.id}-${i}`} review={review} />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

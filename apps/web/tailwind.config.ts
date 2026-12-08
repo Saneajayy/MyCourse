@@ -33,6 +33,7 @@ const config: Config = {
         heading: ['var(--font-reddit)', '"Reddit Sans"', 'system-ui', 'sans-serif'],
         reddit: ['var(--font-reddit)', '"Reddit Sans"', 'sans-serif'],
         elms: ['"Elms Sans"', 'sans-serif'],
+        geom: ['"Geom"', 'sans-serif'],
         poppins: ['"Poppins"', 'sans-serif'],
         questrial: ['"Questrial"', 'sans-serif'],
         snippet: ['"Snippet"', 'sans-serif'],

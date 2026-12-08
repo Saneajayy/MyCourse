@@ -2,7 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ScatterCanvas } from '../ui/ScatterCanvas';
+import { ArrowUpRight } from 'lucide-react';
+import { siteConfig } from '../../config/site';
+import { HalftoneImage } from './HalftoneImage';
 
 export interface LandingFooterProps {
   showQuickLinks?: boolean;
@@ -12,147 +14,156 @@ export function LandingFooter({ showQuickLinks = true }: LandingFooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full overflow-visible font-reddit select-none bg-transparent pt-6 sm:pt-8 md:pt-10 pb-10 sm:pb-12 md:pb-14 pl-8 sm:pl-12 md:pl-16 lg:pl-20 xl:pl-24 pr-6 sm:pr-8 md:pr-12 lg:pr-16">
-      {/* Horizontal Divider Line matching Figma screenshot - spans across the left area */}
-      <div className="w-full max-w-[62%] sm:max-w-[66%] border-t border-white/20 mb-8 sm:mb-10 md:mb-12" />
-
-      {/* 3D Pixelated Graphic: Headroom extended upwards so top is uncut, cropped strictly at bottom */}
-      <div className="absolute right-0 bottom-0 -top-[800px] w-full pointer-events-none overflow-hidden z-0">
-        <div className="absolute right-0 translate-x-[25%] translate-y-[30%] bottom-0 w-[90vw] sm:w-[78vw] md:w-[70vw] lg:w-[62vw] xl:w-[58vw] max-w-[1100px] min-w-[450px] flex items-end justify-end">
-          <ScatterCanvas
-            dotsUrl="/footer-dots.json"
-            fallbackSrc="/footer-pixelated.png"
-            alt="Hydraulic 3D Component"
-            width={2334}
-            height={2694}
-            rotationDeg={10}
-            containerClassName="w-full h-auto aspect-[2334/2694] rotate-[10deg] flex items-end justify-end"
-            imgClassName="w-full h-auto object-contain object-bottom-right"
-            opacityClass="opacity-85"
-            priority
+    <footer className="relative w-full bg-white text-[#0A0A0A] font-geom select-none">
+      {/* 1. Full-Width Halftone Print Band (/split.jpg) Bookending Hero Halftone */}
+      <div className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20 overflow-hidden bg-white">
+          <HalftoneImage
+            src="/split.jpg"
+            optimizedSrc="/_next/image?url=%2Fsplit.jpg&w=1200&q=75"
+            canvasWidth={1440}
+            canvasHeight={400}
+            cropYBias={0.08}
+            alt="Industrial technician preparing hydraulic machinery in halftone print style"
+            className="w-full h-[220px] sm:h-[280px] lg:h-[340px]"
           />
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-col justify-between">
-        {/* Main Footer Layout: On mobile navigation & legal columns are first; on desktop HYDRO BASICS is left, Quick Links is right */}
-        <div className="flex flex-col sm:flex-row items-start gap-8 sm:gap-14 md:gap-16 lg:gap-20">
-          {/* HYDRO BASICS Column: Left on desktop (sm:order-1), second on mobile (order-2) */}
-          <div className="order-2 sm:order-1 flex flex-col items-start">
-            {/* Giant Stacked Brand Wordmark */}
-            <div className="flex flex-col items-start leading-[0.80] select-none">
-              <span className="block font-bold text-white uppercase text-[86px] sm:text-[104px] md:text-[128px] lg:text-[155px] xl:text-[180px] 2xl:text-[195px] tracking-[-0.03em]">
-                HYDRO
-              </span>
-              <span className="block font-bold text-white uppercase text-[86px] sm:text-[104px] md:text-[128px] lg:text-[155px] xl:text-[180px] 2xl:text-[195px] tracking-[-0.03em] mt-1.5 sm:-mt-0.5 md:-mt-1 lg:-mt-1.5 xl:-mt-2">
-                BASICS
-              </span>
-            </div>
-
-            {/* Desktop Legal Links: Positioned horizontally directly below HYDRO BASICS (hidden on mobile) */}
-            <div className="hidden sm:flex flex-col items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-white/70 mt-8 sm:mt-10 md:mt-12">
-              <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2">
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms &amp; Conditions
-                </Link>
-                <Link href="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link href="/refunds" className="hover:text-white transition-colors">
-                  Refund Policy
-                </Link>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact Support
-                </Link>
-              </div>
-
-              <p className="text-white/45 text-[11px] sm:text-xs">
-                © {currentYear} Hydro Basics. Industrial Hydraulic Engineering Masterclass.
-              </p>
-            </div>
-
-            {/* Mobile Copyright: Placed below HYDRO BASICS on mobile */}
-            <p className="sm:hidden text-white/45 text-[11px] mt-6 select-none">
-              © {currentYear} Hydro Basics. Industrial Hydraulic Engineering Masterclass.
-            </p>
-          </div>
-
-          {/* Links Row on mobile (order-1), Quick Links on desktop (sm:order-2) */}
-          {showQuickLinks ? (
-            <div className="order-1 sm:order-2 flex flex-row sm:flex-col items-start gap-10 sm:gap-0 shrink-0 pt-0 sm:pt-3 md:pt-4 justify-start">
-              {/* Quick Links Column */}
-              <div className="flex flex-col items-start">
-                <span className="text-xs sm:text-sm font-bold text-white/50 uppercase tracking-[0.2em] mb-3 sm:mb-4 select-none">
-                  Quick Links
-                </span>
-                <nav
-                  aria-label="Footer Quick Links"
-                  className="flex flex-col space-y-2 sm:space-y-2.5 text-sm sm:text-base font-medium text-white/75"
+      {/* 2. Clean Swiss White Footer Links Grid */}
+      <div className="w-full border-b border-black/20">
+        <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Brand Summary Column */}
+            <div className="lg:col-span-5 px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-12 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col justify-between text-left">
+              <div>
+                <Link
+                  href="/"
+                  className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-[#0033FF] hover:opacity-90 transition-opacity"
+                  aria-label="HYDRO BASICS Home"
                 >
-                  <Link href="/#reviews" className="hover:text-white transition-colors">
-                    Reviews
-                  </Link>
-                  <Link href="/#instructor" className="hover:text-white transition-colors">
-                    Instructor
-                  </Link>
-                  <Link href="/#pricing" className="hover:text-white transition-colors">
-                    Pricing
-                  </Link>
-                  <Link href="/#faqs" className="hover:text-white transition-colors">
-                    FAQs
-                  </Link>
-                </nav>
+                  <span className="font-reddit font-extrabold text-[20px] sm:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+                    HYDRO
+                  </span>
+                  <span className="font-reddit font-extrabold text-[20px] sm:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+                    BASICS
+                  </span>
+                </Link>
+
+                <p className="mt-5 max-w-[380px] text-[20px] sm:text-[22px] lg:text-[24px] font-medium leading-[1.24] tracking-[-0.02em]">
+                  <span className="text-[#0A0A0A]">Practical industrial hydraulic training</span>{' '}
+                  <span className="text-[#71717A]">
+                    built on 25 years of real plant experience, explained step by step in simple
+                    Hindi.
+                  </span>
+                </p>
               </div>
 
-              {/* Mobile-Only Legal Column: Positioned on the right side as a column next to Quick Links */}
-              <div className="sm:hidden flex flex-col items-start">
-                <span className="text-xs font-bold text-white/50 uppercase tracking-[0.2em] mb-3 select-none">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#18181B]">
+                <a
+                  href={`mailto:${siteConfig.supportEmail}`}
+                  className="hover:text-[#0033FF] transition-colors underline underline-offset-[3px] decoration-black/25 hover:decoration-[#0033FF]"
+                >
+                  {siteConfig.supportEmail}
+                </a>
+                <a
+                  href={siteConfig.instructor.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#0033FF] transition-colors"
+                >
+                  <span>YouTube</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                </a>
+              </div>
+            </div>
+
+            {/* Structured Navigation Columns */}
+            <div
+              className={`lg:col-span-7 grid ${
+                showQuickLinks ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'
+              }`}
+            >
+              {showQuickLinks && (
+                <div className="border-r border-black/20 text-left flex flex-col">
+                  <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
+                    Course
+                  </div>
+                  <nav
+                    aria-label="Footer Course Links"
+                    className="px-6 py-6 sm:px-8 sm:py-7 flex flex-col space-y-2.5 text-[14px] font-normal text-[#27272A]"
+                  >
+                    <Link href="/#overview" className="hover:text-[#0033FF] transition-colors">
+                      Overview
+                    </Link>
+                    <Link href="/#instructor" className="hover:text-[#0033FF] transition-colors">
+                      Instructor
+                    </Link>
+                    <Link href="/#reviews" className="hover:text-[#0033FF] transition-colors">
+                      Reviews
+                    </Link>
+                    <Link href="/#pricing" className="hover:text-[#0033FF] transition-colors">
+                      Pricing
+                    </Link>
+                    <Link href="/#faqs" className="hover:text-[#0033FF] transition-colors">
+                      FAQs
+                    </Link>
+                  </nav>
+                </div>
+              )}
+
+              <div className="sm:border-r border-black/20 text-left flex flex-col">
+                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
                   Legal
-                </span>
+                </div>
                 <nav
                   aria-label="Footer Legal Links"
-                  className="flex flex-col space-y-2 text-sm font-medium text-white/75"
+                  className="px-6 py-6 sm:px-8 sm:py-7 flex flex-col space-y-2.5 text-[14px] font-normal text-[#27272A]"
                 >
-                  <Link href="/terms" className="hover:text-white transition-colors">
+                  <Link href="/terms" className="hover:text-[#0033FF] transition-colors">
                     Terms &amp; Conditions
                   </Link>
-                  <Link href="/privacy" className="hover:text-white transition-colors">
+                  <Link href="/privacy" className="hover:text-[#0033FF] transition-colors">
                     Privacy Policy
                   </Link>
-                  <Link href="/refunds" className="hover:text-white transition-colors">
+                  <Link href="/refunds" className="hover:text-[#0033FF] transition-colors">
                     Refund Policy
                   </Link>
-                  <Link href="/contact" className="hover:text-white transition-colors">
+                  <Link href="/contact" className="hover:text-[#0033FF] transition-colors">
                     Contact Support
                   </Link>
                 </nav>
               </div>
+
+              <div className="col-span-2 sm:col-span-1 border-t sm:border-t-0 border-black/20 text-left flex flex-col">
+                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
+                  Account
+                </div>
+                <nav
+                  aria-label="Footer Account Links"
+                  className="px-6 py-6 sm:px-8 sm:py-7 flex flex-col space-y-2.5 text-[14px] font-normal text-[#27272A]"
+                >
+                  <Link href="/login" className="hover:text-[#0033FF] transition-colors">
+                    Sign in
+                  </Link>
+                  <Link href="/dashboard" className="hover:text-[#0033FF] transition-colors">
+                    My Courses
+                  </Link>
+                  <Link href="/checkout" className="hover:text-[#0033FF] transition-colors">
+                    Enroll Now
+                  </Link>
+                </nav>
+              </div>
             </div>
-          ) : (
-            <div className="order-1 sm:order-2 flex flex-col items-start shrink-0 pt-0 sm:pt-3 md:pt-4 justify-start">
-              <span className="text-xs sm:text-sm font-bold text-white/50 uppercase tracking-[0.2em] mb-3 select-none">
-                Legal &amp; Support
-              </span>
-              <nav
-                aria-label="Footer Legal Links"
-                className="flex flex-col space-y-2.5 text-sm font-medium text-white/75"
-              >
-                <Link href="/terms" className="hover:text-white transition-colors">
-                  Terms &amp; Conditions
-                </Link>
-                <Link href="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <Link href="/refunds" className="hover:text-white transition-colors">
-                  Refund Policy
-                </Link>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact Support
-                </Link>
-              </nav>
-            </div>
-          )}
+          </div>
         </div>
+      </div>
+
+      {/* 3. Crisp Bottom Legal & Copyright Strip */}
+      <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto px-2 sm:px-0 py-5 sm:py-6 flex items-center justify-center sm:justify-start text-center sm:text-left">
+        <span className="text-[12.5px] text-[#71717A]">
+          © {currentYear} Hydro Basics. All rights reserved.
+        </span>
       </div>
     </footer>
   );

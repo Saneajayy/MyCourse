@@ -3,6 +3,7 @@ import { siteConfig } from '../config/site';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { HeroSection } from '../components/landing/HeroSection';
 import { OutcomesSection } from '../components/landing/OutcomesSection';
+import { HighlightsSection } from '../components/landing/HighlightsSection';
 import { CertificateSection } from '../components/landing/CertificateSection';
 import { InstructorSection } from '../components/landing/InstructorSection';
 import { ReviewsSection } from '../components/landing/ReviewsSection';
@@ -70,7 +71,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="bg-black min-h-screen text-white font-sans relative selection:bg-white selection:text-black overflow-x-hidden pt-20 md:pt-[84px]">
+    <div className="bg-white min-h-screen text-[#0A0A0A] font-sans relative selection:bg-[#0033FF] selection:text-white overflow-x-hidden pt-[110px] md:pt-[116px]">
       {/* Background Noise Texture Overlay */}
       <div className="noise-texture" aria-hidden="true" />
 
@@ -88,6 +89,9 @@ export default async function HomePage() {
 
       {/* Course Outcomes & Practical Skills */}
       <OutcomesSection />
+
+      {/* Course Overview & Trust Metrics */}
+      <HighlightsSection />
 
       {/* Official Certificate of Completion */}
       <CertificateSection />

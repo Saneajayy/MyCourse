@@ -1,91 +1,120 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../../config/site';
-import { TiltCard } from '../ui/TiltCard';
+
+interface InstructorHighlight {
+  title: string;
+  desc: string;
+}
+
+const INSTRUCTOR_HIGHLIGHTS: InstructorHighlight[] = [
+  {
+    title: '25 years on the plant floor',
+    desc: 'Worked extensively with pumps, valves, cylinders and hydraulic power packs.',
+  },
+  {
+    title: '70,000+ YouTube learners',
+    desc: 'Over 7 years simplifying complex hydraulic systems in clear, simple Hindi.',
+  },
+  {
+    title: 'Real faults, zero textbook fluff',
+    desc: 'Step-by-step troubleshooting skills you can apply at your workplace right away.',
+  },
+];
+
+function MicroDotGridIcon() {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 13 13"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="text-[#52525B] shrink-0"
+    >
+      <circle cx="1.75" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="11.25" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function InstructorSection() {
   return (
     <section
       id="instructor"
-      className="relative w-full py-16 sm:py-20 md:py-24 pl-8 sm:pl-12 md:pl-16 lg:pl-20 xl:pl-24 pr-6 sm:pr-8 md:pr-12 lg:pr-16 font-reddit select-none bg-transparent scroll-mt-12 md:scroll-mt-16"
+      className="relative w-full bg-white text-[#0A0A0A] font-geom border-b border-black/20 scroll-mt-24 select-none"
     >
-      <div className="max-w-[1440px] w-full">
-        {/* 2-Column Layout: Left Text Details, Right Pure Card Element */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start lg:items-stretch">
-          {/* Left Column: Heading, Instructor Name, Role & Bio */}
-          <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start lg:justify-between h-full">
-            {/* Top Container: Section Heading, Instructor Name & Current Industrial Role */}
-            <div className="w-full">
-              {/* Section Heading: Exact 2-line uppercase stacked with period (SAME SIZE) */}
-              <h2 className="font-extrabold text-white uppercase leading-[0.88] tracking-[-0.02em] text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] mb-6 sm:mb-8 md:mb-10 select-none">
-                <span className="block">THE COURSE</span>
-                <span className="block">INSTRUCTOR.</span>
-              </h2>
+      <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
+        <div className="grid grid-cols-1 lg:grid-cols-[58%_42%]">
+          {/* Left Column: Heading, Concise Summary, 3 Structured Proof Rows & YouTube Link */}
+          <div className="px-6 py-12 sm:px-10 sm:py-14 lg:px-14 xl:px-16 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col justify-center text-left">
+            <h2 className="text-[30px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-medium leading-[1.16] tracking-[-0.02em]">
+              <span className="block text-[#0A0A0A]">Hydraulics explained simply by</span>
+              <span className="block text-[#71717A]">someone who works with it daily.</span>
+            </h2>
 
-              {/* Instructor Name & Current Industrial Role: Reduced Content Size */}
-              <h3 className="text-white font-bold text-2xl sm:text-3xl md:text-[34px] lg:text-[38px] xl:text-[42px] tracking-tight leading-tight">
-                MR. HIRA LAL
-              </h3>
-              <p className="text-white/85 font-medium text-sm sm:text-base md:text-[17px] lg:text-[19px] xl:text-[20px] mt-1.5 sm:mt-2 leading-snug">
-                Associate Manager at TVS.
-              </p>
+            {/* Concise 2-3 Line Executive Summary */}
+            <p className="mt-5 sm:mt-6 max-w-[600px] text-[#3F3F46] text-[14.5px] sm:text-[15.5px] font-normal leading-[1.6] tracking-[-0.005em]">
+              Mr. Hira Lal brings decades of hands-on plant work rather than textbook theory,
+              helping you read circuit diagrams, choose the right pumps, and solve real faults with
+              confidence.
+            </p>
+
+            {/* 3 Crisp Hairline-Divided Credential Rows */}
+            <div className="mt-6 sm:mt-7 max-w-[600px] border-t border-b border-black/20 divide-y divide-black/15">
+              {INSTRUCTOR_HIGHLIGHTS.map((item) => (
+                <div key={item.title} className="py-3.5 sm:py-4 flex flex-col">
+                  <div className="flex items-center gap-3.5">
+                    <MicroDotGridIcon />
+                    <h3 className="text-[#0A0A0A] text-[16.5px] sm:text-[18px] font-medium tracking-[-0.015em] leading-snug">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-0.5 pl-[27px] text-[#6B7280] text-[13px] sm:text-[14px] font-normal leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
             </div>
 
-            {/* Comprehensive Instructor Bio: Reduced content size, ending line aligns with the card bottom */}
-            <div className="space-y-3.5 sm:space-y-4 text-white font-normal text-sm sm:text-base md:text-[16px] lg:text-[16.5px] xl:text-[17.5px] leading-[1.6] sm:leading-[1.55] lg:leading-[1.5] tracking-[-0.005em] mt-7 sm:mt-9 lg:mt-0 max-w-[680px] lg:max-w-[720px] xl:max-w-[750px] text-justify [text-align-last:left] [text-justify:inter-word]">
-              <p>
-                HiraLal has worked in hydraulic engineering for over 22 years and has taught on
-                YouTube for more than 7 years. He has spent most of his career inside real plants,
-                working with pumps, valves, cylinders and power packs, and fixing the faults that
-                stop production. Trusted by 70,000+ subscribers, he is known for explaining hard
-                hydraulic ideas in simple words that anyone on the shop floor can follow.
-              </p>
-              <p>
-                Every lesson in this course comes from his own hands-on work, not from textbooks.
-                You will see real examples, real faults and real fixes, explained step by step. He
-                shows you how to read circuit diagrams, choose the right pump and find the cause of
-                a problem without guessing. [Lessons are in Hindi, so you can learn in the language
-                you think in.] By the end, you will be able to use what you learn at your own plant
-                the very next day.
-              </p>
+            {/* YouTube Channel CTA */}
+            <div className="mt-7 sm:mt-8">
+              <a
+                href={siteConfig.instructor.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[17px] sm:text-[18.5px] lg:text-[19.5px] font-normal tracking-[-0.01em]"
+              >
+                <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
+                  Go to Youtube channel
+                </span>
+                <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Pure Card Element matching Outcomes Section: Reduced by 15% */}
-          <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-start w-full">
-            <TiltCard
-              className="relative w-full max-w-[410px] sm:max-w-[475px] md:max-w-[530px] lg:max-w-[580px] xl:max-w-[630px] aspect-[390/418] min-h-[410px] sm:min-h-[475px] md:min-h-[530px] lg:min-h-[580px] xl:min-h-[630px] bg-white rounded-lg sm:rounded-xl select-none cursor-pointer overflow-hidden"
-              maxTilt={6.5}
-            >
-              {/* Top-Right Corner Logo: YouTube Channel */}
-              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20">
-                <a
-                  href={siteConfig.instructor.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="hover:opacity-75 transition-opacity cursor-pointer inline-flex items-center"
-                  aria-label="Mr. Hira Lal on YouTube"
-                  title="YouTube Channel"
-                >
-                  <img
-                    src="/youtub.png"
-                    alt="YouTube"
-                    className="h-5 sm:h-[22px] lg:h-6 w-auto object-contain"
-                  />
-                </a>
-              </div>
-
-              {/* Instructor Portrait Image */}
-              <div className="w-full h-full flex items-center justify-center">
-                <img
-                  src="/instructor.png"
-                  alt={siteConfig.instructor.name}
-                  className="w-full h-full object-contain object-center"
-                />
-              </div>
-            </TiltCard>
+          {/* Right Column: Instructor Portrait Card */}
+          <div className="p-6 sm:p-8 lg:p-9 xl:p-10 flex items-center justify-center">
+            <div className="relative w-full max-w-[390px] lg:max-w-[440px] aspect-[4/4.4] bg-[#C3C3C3] rounded-[4px] overflow-hidden">
+              <Image
+                src="/instructor.png"
+                alt={siteConfig.instructor.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover object-[50%_55%] scale-[1.06] origin-[50%_16%]"
+              />
+            </div>
           </div>
         </div>
       </div>

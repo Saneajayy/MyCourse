@@ -2,9 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { TiltCard } from '../ui/TiltCard';
-import { ScatterCanvas } from '../ui/ScatterCanvas';
-import { ClaudeIcon } from '../ui/ClaudeIcon';
+import { ArrowRight } from 'lucide-react';
 
 interface PricingSectionProps {
   priceFormatted?: string;
@@ -12,110 +10,141 @@ interface PricingSectionProps {
   courseSlug?: string;
 }
 
-export function PricingSection({ priceFormatted = '$4999' }: PricingSectionProps) {
-  const features = [
-    '60 video lessons in Hindi.',
-    '12 months of access.',
-    'Certificate of completion.',
-    'Learn on phone, tablet or laptop.',
-    'Track your progress.',
-    'Stream in HD Quality.',
-  ];
+interface PricingFeature {
+  title: string;
+  desc: string;
+}
 
+const PRICING_FEATURES: PricingFeature[] = [
+  {
+    title: '60+ video lessons',
+    desc: 'Step-by-step lessons taught entirely in simple Hindi.',
+  },
+  {
+    title: '12 months of access',
+    desc: 'Watch and rewatch every lesson at your own pace.',
+  },
+  {
+    title: 'Certificate of completion',
+    desc: 'Download it after you finish all the lessons.',
+  },
+  {
+    title: 'Learn on any device',
+    desc: 'Works on your phone, tablet or laptop, even on 4G.',
+  },
+  {
+    title: 'Progress tracking',
+    desc: 'Pick up exactly where you left off, on any device.',
+  },
+  {
+    title: 'Free preview lessons',
+    desc: 'Try the teaching style before you decide to buy.',
+  },
+];
+
+function MicroDotGridIcon() {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 13 13"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="text-white/85 shrink-0"
+    >
+      <circle cx="1.75" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="1.75" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="6.5" r="1.1" fill="currentColor" />
+      <circle cx="1.75" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="6.5" cy="11.25" r="1.1" fill="currentColor" />
+      <circle cx="11.25" cy="11.25" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function PricingSection({ priceFormatted = '₹4,999' }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative w-full py-16 sm:py-20 md:py-24 pl-8 sm:pl-12 md:pl-16 lg:pl-20 xl:pl-24 pr-6 sm:pr-8 md:pr-12 lg:pr-16 font-reddit select-none bg-transparent overflow-visible scroll-mt-12 md:scroll-mt-16"
+      className="relative w-full bg-white text-[#0A0A0A] font-geom border-b border-black/20 scroll-mt-24 select-none"
     >
-      {/* 3D Hydraulic Component Pixelated Graphic (Flipped horizontally and positioned on Left Side) */}
-      <div className="absolute -left-[10vw] sm:-left-[14vw] lg:-left-[18vw] xl:-left-[20vw] top-1/2 -translate-y-[45%] sm:-translate-y-[35%] -translate-x-[10%] sm:translate-x-0 w-[103vw] sm:w-[86vw] max-w-[1650px] min-w-[840px] sm:min-w-[700px] pointer-events-none flex items-center justify-start z-0">
-        <ScatterCanvas
-          dotsUrl="/pricing-dots.json"
-          fallbackSrc="/pricing-pixelated.png"
-          alt="Hydraulic Component"
-          width={2508}
-          height={2508}
-          rotationDeg={0}
-          flipH={true}
-          containerClassName="w-full h-auto max-h-[145vh] aspect-square flex items-center justify-start -scale-x-100"
-          imgClassName="w-full h-auto max-h-[145vh] object-contain object-left"
-          opacityClass="opacity-75"
-          priority
-        />
-      </div>
+      <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
+        <div className="grid grid-cols-1 lg:grid-cols-[32%_68%]">
+          {/* Left Column: Offer Summary, Dynamic Price & Checkout CTA */}
+          <div className="px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-center justify-center">
+            <div className="w-fit max-w-full text-center lg:text-left">
+              <h2 className="text-[28px] sm:text-[32px] lg:text-[36px] xl:text-[40px] font-medium leading-[1.15] tracking-[-0.02em]">
+                <span className="block text-[#0A0A0A]">One course.</span>
+                <span className="block text-[#0A0A0A]">One payment.</span>
+                <span className="block text-[#71717A]">Everything you</span>
+                <span className="block text-[#71717A]">need to learn</span>
+                <span className="block text-[#71717A]">hydraulics.</span>
+              </h2>
 
-      <div className="max-w-[1440px] w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
-          {/* Left Column: Heading in exact original top-left position */}
-          <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start z-10">
-            {/* Section Heading: Exact 2-line uppercase stacked with period */}
-            <h2 className="font-extrabold text-white uppercase leading-[0.88] tracking-[-0.02em] text-5xl sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] select-none">
-              <span className="block">BEST PRICE</span>
-              <span className="block">FOR YOU.</span>
-            </h2>
-          </div>
+              {/* Price Display */}
+              <div className="mt-6 sm:mt-7 text-[#0A0A0A] text-[48px] sm:text-[54px] lg:text-[58px] xl:text-[64px] font-normal tracking-[-0.03em] leading-none">
+                {priceFormatted}
+              </div>
 
-          {/* Right Column: Pricing Card matching instructor card position and right margin */}
-          <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-start w-full z-10">
-            <TiltCard
-              className="relative w-full max-w-[410px] sm:max-w-[475px] md:max-w-[530px] lg:max-w-[580px] xl:max-w-[630px] p-7 sm:p-8 md:p-9 lg:p-10 bg-white rounded-lg sm:rounded-xl select-none cursor-pointer"
-              maxTilt={5.5}
-            >
-              {/* Card Content in Royal Blue #000000 */}
-              <div className="relative z-10 flex flex-col items-start w-full">
-                {/* Course Title Header */}
-                <span className="text-black font-bold text-sm sm:text-base md:text-[17px] tracking-tight uppercase">
-                  HYDRAULIC SYSTEM BASICS
-                </span>
-
-                {/* Price Display */}
-                <div className="text-black font-bold text-5xl sm:text-6xl md:text-[66px] lg:text-[72px] tracking-tight mt-1.5 sm:mt-2 leading-none">
-                  {priceFormatted}
-                </div>
-
-                {/* Subtitle */}
-                <p className="text-black/80 font-medium text-xs sm:text-sm md:text-[15px] mt-1.5 sm:mt-2">
-                  One-time payment. No monthly fees.
-                </p>
-
-                {/* Divider Line */}
-                <div className="w-full border-b border-black/20 my-5 sm:my-6 md:my-7" />
-
-                {/* Features List with Claude-Style Starburst Bullet Points */}
-                <div className="space-y-3.5 sm:space-y-4 md:space-y-4.5 w-full">
-                  {features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-3">
-                      {/* Claude-Like Sign Bullet Point */}
-                      <ClaudeIcon className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] md:w-[22px] md:h-[22px] text-black shrink-0" />
-
-                      {/* Feature Text */}
-                      <span className="text-black font-bold text-[15px] sm:text-[16px] md:text-[17.5px] lg:text-[18.5px] leading-tight">
-                        {feature}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Checkout CTA Button: Enlarged, bold, high-contrast */}
+              {/* Checkout Now Link */}
+              <div className="mt-5 sm:mt-6">
                 <Link
                   href="/checkout"
-                  className="mt-7 sm:mt-8 md:mt-9 w-full h-[54px] sm:h-[58px] md:h-[62px] lg:h-[66px] py-0 px-2 rounded-xl bg-black hover:bg-[#262626] text-white font-black text-[24px] sm:text-[27px] md:text-[30px] lg:text-[32px] uppercase tracking-wide flex items-center justify-center leading-none text-center transition-all duration-200 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[17px] sm:text-[18.5px] lg:text-[19.5px] font-normal tracking-[-0.01em]"
                 >
-                  CHECKOUT NOW
-                </Link>
-
-                {/* Secure Payment Footer */}
-                <div className="mt-3.5 sm:mt-4 w-full flex items-center justify-center gap-1.5 text-black/80 text-xs sm:text-[13px]">
-                  <span>Secure payments powered by</span>
-                  <span className="font-bold text-black italic flex items-center gap-0.5">
-                    <svg className="w-3.5 h-3.5 fill-black" viewBox="0 0 24 24">
-                      <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5L4.5 9.75 3 10.5l9 4.5 9-4.5-1.5-.75L12 13.5z" />
-                    </svg>
-                    Razorpay
+                  <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
+                    Checkout now
                   </span>
-                </div>
+                  <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
+                </Link>
               </div>
-            </TiltCard>
+            </div>
+          </div>
+
+          {/* Right Column: Slate-to-Cobalt Gradient + Fine Engineering Grid + 6 Stacked Feature Rows */}
+          <div
+            className="relative overflow-hidden flex flex-col justify-between"
+            style={{
+              background:
+                'linear-gradient(180deg, #525254 0%, #494F5E 32%, #3C4A6D 68%, #294378 100%)',
+            }}
+          >
+            {/* Very thin vertical & horizontal engineering graph-paper grid lines */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px)',
+                backgroundSize: '10px 10px',
+              }}
+            />
+
+            {/* 6 Feature Rows */}
+            <div className="relative z-10 flex flex-col divide-y divide-white/25 h-full justify-between">
+              {PRICING_FEATURES.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="pl-4 pr-6 py-3.5 sm:pl-5 sm:pr-8 sm:py-3.5 lg:pl-6 lg:pr-10 lg:py-4 flex items-start gap-4 text-left flex-1 justify-center flex-col"
+                >
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-3.5 sm:gap-4">
+                      <MicroDotGridIcon />
+                      <h3 className="text-white text-[22px] sm:text-[24px] lg:text-[26px] font-normal tracking-[-0.015em] leading-[1.15]">
+                        {feature.title}
+                      </h3>
+                    </div>
+                    <p className="mt-0.5 pl-[27px] sm:pl-[29px] text-white/75 text-[15px] sm:text-[16px] lg:text-[17px] font-normal leading-[1.35]">
+                      {feature.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
