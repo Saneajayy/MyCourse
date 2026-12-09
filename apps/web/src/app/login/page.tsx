@@ -97,16 +97,16 @@ function LoginForm() {
         className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 z-20"
       />
 
-      <div className="text-center mb-7">
-        <h1 className="text-[28px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
+      <div className="text-center mb-5 sm:mb-7">
+        <h1 className="text-[26px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
           Welcome Back
         </h1>
-        <p className="mt-1.5 text-[14.5px] text-[#52525B] font-normal leading-relaxed">
+        <p className="mt-1 sm:mt-1.5 text-[14px] sm:text-[14.5px] text-[#52525B] font-normal leading-relaxed">
           Please enter your account details below.
         </p>
       </div>
 
-      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
+      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-5 sm:p-8 space-y-4 sm:space-y-6">
         {/* Password Updated Banner */}
         {searchParams.get('message') === 'password-changed' && !errorMsg && (
           <div className="p-3.5 rounded-[4px] border border-emerald-200 bg-emerald-50 text-emerald-800 text-[13.5px] font-normal flex items-center gap-2.5">
@@ -147,7 +147,7 @@ function LoginForm() {
         </a>
 
         {/* 2. Edge-to-Edge Hairline OR Divider Touching Box Sides */}
-        <div className="relative -mx-6 sm:-mx-8 flex items-center justify-center">
+        <div className="relative -mx-5 sm:-mx-8 flex items-center justify-center">
           <div className="w-full border-t-[0.5px] border-black/25" />
           <span className="absolute bg-white px-3 text-[11px] uppercase tracking-[0.06em] text-[#71717A]">
             or
@@ -155,7 +155,7 @@ function LoginForm() {
         </div>
 
         {/* 3. Credentials Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
           <div>
             <label
               htmlFor="login-email"
@@ -321,7 +321,7 @@ export default function LoginPage() {
         </div>
 
         {/* Centered Form Container */}
-        <div className="flex-1 px-6 pb-8 sm:px-10 sm:pb-12 lg:px-14 xl:px-16 flex items-center justify-center">
+        <div className="flex-1 px-6 pt-5 pb-4 sm:px-10 sm:pt-10 sm:pb-12 lg:px-14 xl:px-16 lg:py-0 flex items-start lg:items-center justify-center">
           <Suspense
             fallback={
               <div className="uppercase text-[12px] tracking-[0.05em] text-[#71717A]">
