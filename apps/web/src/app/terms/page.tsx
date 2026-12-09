@@ -6,7 +6,7 @@ import { LandingNavbar } from '../../components/landing/LandingNavbar';
 import { LandingFooter } from '../../components/landing/LandingFooter';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions | Hydro Basics',
+  title: 'Terms & Conditions | HydroBasics',
   description:
     'Terms and conditions governing enrollment, educational license usage, safety disclaimers, billing, and refunds on Hydro Basics.',
 };

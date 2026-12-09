@@ -6,7 +6,7 @@ import { LandingNavbar } from '../../components/landing/LandingNavbar';
 import { LandingFooter } from '../../components/landing/LandingFooter';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Hydro Basics',
+  title: 'Privacy Policy | HydroBasics',
   description:
     'How Hydro Basics collects, protects, and retains student data in compliance with RBI payment security standards and the DPDP Act, 2023.',
 };

@@ -6,7 +6,7 @@ import { LandingNavbar } from '../../components/landing/LandingNavbar';
 import { LandingFooter } from '../../components/landing/LandingFooter';
 
 export const metadata: Metadata = {
-  title: 'Refund Policy | Hydro Basics',
+  title: 'Refund Policy | HydroBasics',
   description:
     '7-day money-back guarantee, eligibility criteria, settlement timelines, and refund request procedure for Hydro Basics courses.',
 };

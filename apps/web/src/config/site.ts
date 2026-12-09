@@ -3,10 +3,8 @@
  * All brand inputs and instructor details are stored here in one place so they can be easily customized or updated later.
  */
 export const siteConfig = {
-  brandName: process.env.NEXT_PUBLIC_BRAND_NAME || 'Hydro Basics',
-  tagline:
-    process.env.NEXT_PUBLIC_TAGLINE ||
-    'Practical Industrial Hydraulic Engineering, Circuit Design & Plant Troubleshooting',
+  brandName: 'HydroBasics',
+  tagline: 'Hydraulic Training Course in Hindi',
   description:
     'Master industrial hydraulic systems, proportional valves, schematic reading, and live troubleshooting directly from a veteran engineer with 20+ years of field experience.',
 
@@ -30,7 +28,7 @@ export const siteConfig = {
   // Logo configuration: Text wordmark for now, easy to swap for an image later
   logo: {
     type: 'text' as 'text' | 'image',
-    text: 'Hydro Basics',
+    text: 'HydroBasics',
     shortWordmark: 'HB',
     imageSrc: '/logo.png',
   },
