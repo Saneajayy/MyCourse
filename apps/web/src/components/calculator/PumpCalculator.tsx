@@ -138,17 +138,17 @@ function UnitDropdown<T extends string>({ currentUnit, options, onSelect }: Unit
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="h-10 min-w-[76px] sm:min-w-[84px] px-2.5 bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white font-mono text-xs font-medium border border-white/[0.08] hover:border-white/[0.14] transition-all flex items-center justify-between gap-1.5 cursor-pointer select-none rounded-lg shadow-none"
+        className="h-10 min-w-[76px] sm:min-w-[84px] px-2.5 bg-white hover:bg-neutral-50 text-[#0A0A0A] text-[12.5px] font-medium border border-black/15 hover:border-black/35 transition-colors flex items-center justify-between gap-1.5 cursor-pointer select-none rounded-[4px]"
         title="Click to change unit"
       >
         <span className="whitespace-nowrap">{UNIT_DISPLAY[currentUnit] || currentUnit}</span>
-        <ChevronDown className="w-3 h-3 text-[#80828d] shrink-0" />
+        <ChevronDown className="w-3 h-3 text-[#71717A] shrink-0" />
       </button>
 
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} aria-hidden="true" />
-          <div className="absolute right-0 top-full mt-1 w-full min-w-full bg-[#18191c] border border-white/[0.1] shadow-2xl z-50 py-1 rounded-lg overflow-hidden">
+          <div className="absolute right-0 top-full mt-1 w-full min-w-full bg-white border border-black/15 shadow-lg z-50 py-1 rounded-[4px] overflow-hidden">
             {options.map((opt) => (
               <button
                 key={opt}
@@ -157,15 +157,15 @@ function UnitDropdown<T extends string>({ currentUnit, options, onSelect }: Unit
                   onSelect(opt);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-2.5 py-1.5 text-xs font-mono transition-colors flex items-center justify-between gap-1.5 cursor-pointer ${
+                className={`w-full text-left px-2.5 py-1.5 text-[12.5px] transition-colors flex items-center justify-between gap-1.5 cursor-pointer ${
                   opt === currentUnit
-                    ? 'bg-white/10 font-medium text-white'
-                    : 'text-[#c2c4cc] hover:bg-white/[0.06] hover:text-white'
+                    ? 'bg-black/[0.06] font-medium text-[#0A0A0A]'
+                    : 'text-[#52525B] hover:bg-black/[0.04] hover:text-[#0A0A0A]'
                 }`}
               >
                 <span className="whitespace-nowrap">{UNIT_DISPLAY[opt] || opt}</span>
                 {opt === currentUnit && (
-                  <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[2.5] shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-[#0033FF] stroke-[2.5] shrink-0" />
                 )}
               </button>
             ))}
@@ -446,18 +446,18 @@ export function PumpCalculator() {
   const currentSubSectionObj = SUBSECTIONS.find((s) => s.id === activeSubSection);
 
   return (
-    <div className="w-full max-w-2xl bg-[#151619] border border-white/[0.08] hover:border-white/[0.14] rounded-xl shadow-none font-reddit select-none overflow-hidden transition-all text-left">
+    <div className="w-full max-w-2xl bg-white border border-black/15 rounded-[4px] font-geom select-none overflow-hidden transition-colors text-left">
       {/* ============================================================== */}
       {/* 1. TOP HEADER: Formula Sheet Button & SubSection Dropdown      */}
       {/* ============================================================== */}
-      <div className="relative px-4 sm:px-6 py-2.5 sm:py-3 bg-white/[0.02] border-b border-white/[0.08] flex items-center justify-between z-20">
+      <div className="relative px-4 sm:px-6 py-2.5 sm:py-3 bg-[#FAFAFA] border-b border-black/15 flex items-center justify-between z-20">
         <button
           type="button"
           onClick={() => setShowFormulaModal(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1f2023] hover:bg-[#27282c] active:bg-[#2e3035] text-white font-mono text-xs sm:text-[13px] font-medium border border-white/[0.08] hover:border-white/[0.14] transition-colors cursor-pointer rounded-lg"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] text-[12.5px] sm:text-[13px] font-medium border border-black/15 hover:border-black/35 transition-colors cursor-pointer rounded-[4px]"
           title="View formulas breakdown"
         >
-          <Sigma className="w-3.5 h-3.5 text-white/70" />
+          <Sigma className="w-3.5 h-3.5 text-[#52525B]" />
           <span>Formula Sheet</span>
         </button>
 
@@ -465,11 +465,11 @@ export function PumpCalculator() {
           <button
             type="button"
             onClick={() => setIsSubSectionMenuOpen(!isSubSectionMenuOpen)}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white font-mono text-xs sm:text-[13px] font-medium border border-white/[0.08] hover:border-white/[0.14] transition-colors cursor-pointer rounded-lg"
+            className="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-neutral-50 text-[#0A0A0A] text-[12.5px] sm:text-[13px] font-medium border border-black/15 hover:border-black/35 transition-colors cursor-pointer rounded-[4px]"
           >
             <span>{currentSubSectionObj?.label || 'Flow rate'}</span>
             <ChevronDown
-              className={`w-4 h-4 text-[#80828d] transition-transform ${
+              className={`w-4 h-4 text-[#71717A] transition-transform ${
                 isSubSectionMenuOpen ? 'rotate-180' : ''
               }`}
             />
@@ -483,7 +483,7 @@ export function PumpCalculator() {
                 onClick={() => setIsSubSectionMenuOpen(false)}
                 aria-hidden="true"
               />
-              <div className="absolute right-0 top-full mt-1 w-56 sm:w-64 bg-[#18191c] border border-white/[0.1] shadow-2xl z-40 py-1 rounded-lg overflow-hidden">
+              <div className="absolute right-0 top-full mt-1 w-56 sm:w-64 bg-white border border-black/15 shadow-lg z-40 py-1 rounded-[4px] overflow-hidden">
                 {SUBSECTIONS.map((sub) => (
                   <button
                     key={sub.id}
@@ -492,10 +492,10 @@ export function PumpCalculator() {
                       setActiveSubSection(sub.id);
                       setIsSubSectionMenuOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors flex items-center justify-between cursor-pointer ${
+                    className={`w-full text-left px-4 py-2.5 text-[13px] sm:text-[13.5px] transition-colors flex items-center justify-between cursor-pointer ${
                       sub.id === activeSubSection
-                        ? 'bg-white/10 text-white font-medium'
-                        : 'text-[#c2c4cc] hover:bg-white/[0.06] hover:text-white'
+                        ? 'bg-black/[0.06] text-[#0A0A0A] font-medium'
+                        : 'text-[#52525B] hover:bg-black/[0.04] hover:text-[#0A0A0A]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -504,8 +504,8 @@ export function PumpCalculator() {
                         <span
                           className={`text-[10px] px-1.5 py-0.5 border ${
                             sub.id === activeSubSection
-                              ? 'border-white/20 text-[#c2c4cc] rounded'
-                              : 'border-white/10 text-neutral-500 rounded'
+                              ? 'border-black/20 text-[#0A0A0A] rounded-[3px]'
+                              : 'border-black/10 text-[#71717A] rounded-[3px]'
                           }`}
                         >
                           Next
@@ -513,7 +513,7 @@ export function PumpCalculator() {
                       )}
                     </div>
                     {sub.id === activeSubSection && (
-                      <Check className="w-4 h-4 text-emerald-400 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#0033FF] stroke-[2.5]" />
                     )}
                   </button>
                 ))}
@@ -531,10 +531,10 @@ export function PumpCalculator() {
       {activeSubSection === 'flow-rate' && (
         <div>
           {/* Input 1: Displacement */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Displacement</span>
+              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Displacement</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -543,7 +543,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={frDispStr}
                 onChange={(e) => setFrDispStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={frDispUnit}
@@ -554,10 +554,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 2: Speed */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Speed</span>
+              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Speed</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -566,7 +566,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={frSpeedStr}
                 onChange={(e) => setFrSpeedStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={frSpeedUnit}
@@ -577,10 +577,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 3: Volumetric efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Volumetric efficiency
               </span>
             </div>
@@ -591,22 +591,22 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={frVolEffStr}
                 onChange={(e) => setFrVolEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Separator / Output Header */}
-          <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Flow rate</span>
+              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Flow rate</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-              <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+              <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
                 {flowRateFormatted}
               </div>
               <UnitDropdown
@@ -623,10 +623,10 @@ export function PumpCalculator() {
       {activeSubSection === 'displacement' && (
         <div>
           {/* Input 1: Flow rate */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Flow rate</span>
+              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Flow rate</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -635,7 +635,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={dispFlowStr}
                 onChange={(e) => setDispFlowStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={dispFlowUnit}
@@ -646,10 +646,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 2: Speed */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Speed</span>
+              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Speed</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -658,7 +658,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={dispSpeedStr}
                 onChange={(e) => setDispSpeedStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={dispSpeedUnit}
@@ -669,10 +669,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 3: Volumetric efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Volumetric efficiency
               </span>
             </div>
@@ -683,22 +683,22 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={dispVolEffStr}
                 onChange={(e) => setDispVolEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Separator / Output Header */}
-          <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Displacement</span>
+              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Displacement</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-              <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+              <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
                 {displacementFormatted}
               </div>
               <UnitDropdown
@@ -715,10 +715,10 @@ export function PumpCalculator() {
       {activeSubSection === 'electric-motor-power' && (
         <div>
           {/* Input 1: Displacement */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Displacement</span>
+              <Disc className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Displacement</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -727,7 +727,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empDispStr}
                 onChange={(e) => setEmpDispStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={empDispUnit}
@@ -738,10 +738,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 2: Pressure */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Pressure</span>
+              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Pressure</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -750,7 +750,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empPressureStr}
                 onChange={(e) => setEmpPressureStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={empPressureUnit}
@@ -761,10 +761,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 3: Speed */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Speed</span>
+              <Gauge className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Speed</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -773,7 +773,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empSpeedStr}
                 onChange={(e) => setEmpSpeedStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={empSpeedUnit}
@@ -784,10 +784,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 4: Mechanical efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Wrench className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <Wrench className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Mechanical efficiency
               </span>
             </div>
@@ -798,19 +798,19 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empMechEffStr}
                 onChange={(e) => setEmpMechEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Input 5: Flow rate */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Flow rate</span>
+              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Flow rate</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -819,7 +819,7 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empFlowStr}
                 onChange={(e) => setEmpFlowStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={empFlowUnit}
@@ -830,10 +830,10 @@ export function PumpCalculator() {
           </div>
 
           {/* Input 6: Volumetric efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Volumetric efficiency
               </span>
             </div>
@@ -844,24 +844,24 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={empVolEffStr}
                 onChange={(e) => setEmpVolEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Separator / Output Header */}
-          <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Electric motor power
               </span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-              <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+              <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
                 {empPowerFormatted}
               </div>
               <UnitDropdown
@@ -878,10 +878,10 @@ export function PumpCalculator() {
       {activeSubSection === 'total-efficiency' && (
         <div>
           {/* Input 1: Volumetric efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Volumetric efficiency
               </span>
             </div>
@@ -892,19 +892,19 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={teVolEffStr}
                 onChange={(e) => setTeVolEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Input 2: Mechanical efficiency */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Wrench className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <Wrench className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Mechanical efficiency
               </span>
             </div>
@@ -915,25 +915,27 @@ export function PumpCalculator() {
                 placeholder="0"
                 value={teMechEffStr}
                 onChange={(e) => setTeMechEffStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
           </div>
 
           {/* Separator / Output Header */}
-          <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <EnergyRatingIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Total efficiency</span>
+              <EnergyRatingIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
+                Total efficiency
+              </span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-              <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+              <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
                 {teTotalEffFormatted}
               </div>
-              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#1b1c20] text-[#c2c4cc] font-mono text-xs font-medium border border-white/[0.08] flex items-center justify-center rounded-lg select-none">
+              <div className="h-10 min-w-[70px] sm:min-w-[76px] px-2.5 bg-[#FAFAFA] text-[#52525B] text-[12.5px] font-medium border border-black/15 flex items-center justify-center rounded-[4px] select-none">
                 %
               </div>
             </div>
@@ -944,11 +946,11 @@ export function PumpCalculator() {
       {/* ============================================================== */}
       {/* 3. BOTTOM ACTIONS (Copy, Reset)                                */}
       {/* ============================================================== */}
-      <div className="p-4 sm:px-6 sm:py-5 grid grid-cols-2 gap-3 bg-white/[0.02] border-t border-white/[0.06]">
+      <div className="p-4 sm:px-6 sm:py-5 grid grid-cols-2 gap-3 bg-[#FAFAFA] border-t border-black/10">
         <button
           type="button"
           onClick={handleCopy}
-          className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none shadow-sm cursor-pointer"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
         >
           <span>{copySuccess ? 'Copied!' : 'Copy'} &rarr;</span>
         </button>
@@ -956,7 +958,7 @@ export function PumpCalculator() {
         <button
           type="button"
           onClick={handleReset}
-          className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1f2023] hover:bg-white/[0.08] active:bg-white/[0.12] text-[#c2c4cc] hover:text-white border border-white/[0.08] font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] border border-black/15 hover:border-black/35 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
         >
           <span>Reset &rarr;</span>
         </button>
@@ -966,11 +968,11 @@ export function PumpCalculator() {
       {/* 4. FORMULA MODAL DIALOG                                        */}
       {/* ============================================================== */}
       {showFormulaModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none">
-          <div className="w-full max-w-lg bg-[#151619] border border-white/[0.1] shadow-2xl rounded-xl overflow-hidden max-h-[90vh] flex flex-col text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] select-none">
+          <div className="w-full max-w-lg bg-white border border-black/15 shadow-2xl rounded-[6px] overflow-hidden max-h-[90vh] flex flex-col text-[#0A0A0A] font-geom">
             {/* Modal Header */}
-            <div className="bg-[#18191c] text-white px-5 py-4 flex items-center justify-between border-b border-white/[0.08]">
-              <h3 className="text-sm sm:text-base font-medium text-white">
+            <div className="bg-[#FAFAFA] text-[#0A0A0A] px-5 py-4 flex items-center justify-between border-b border-black/15">
+              <h3 className="text-sm sm:text-base font-medium text-[#0A0A0A]">
                 {activeSubSection === 'electric-motor-power'
                   ? 'Pump - Electric motor power formula'
                   : activeSubSection === 'total-efficiency'
@@ -982,7 +984,7 @@ export function PumpCalculator() {
               <button
                 type="button"
                 onClick={() => setShowFormulaModal(false)}
-                className="text-[#c2c4cc] hover:text-white hover:bg-white/[0.06] p-1.5 rounded-lg transition-colors cursor-pointer"
+                className="text-[#71717A] hover:text-[#0A0A0A] hover:bg-black/[0.05] p-1.5 rounded-[4px] transition-colors cursor-pointer"
                 aria-label="Close formula modal"
               >
                 <X className="w-5 h-5" />
@@ -994,23 +996,23 @@ export function PumpCalculator() {
               {activeSubSection === 'electric-motor-power' ? (
                 /* PUMP ELECTRIC MOTOR POWER FORMULA (Image 4) */
                 <div className="text-center py-4 space-y-6">
-                  <div className="flex justify-center text-white/80">
+                  <div className="flex justify-center text-[#52525B]">
                     <Zap className="w-12 h-12 stroke-[1.5]" />
                   </div>
 
                   {/* Formula 1 */}
-                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                     <span className="italic font-bold">P</span>
                     <span>=</span>
                     <div className="inline-flex flex-col items-center">
-                      <span className="border-b-2 border-white/60 px-4 pb-0.5 italic">
+                      <span className="border-b-[1.5px] border-[#0A0A0A] px-4 pb-0.5 italic">
                         V × p × N
                       </span>
-                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-sans font-medium">
+                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-medium">
                         <span className="italic font-serif">2π</span>
                         <span className="px-0.5">×</span>
                         <div className="flex flex-col items-center">
-                          <span className="border-b border-white/60 px-1 pb-0.5 italic">
+                          <span className="border-b border-[#0A0A0A] px-1 pb-0.5 italic">
                             η<sub>m</sub>
                           </span>
                           <span>100</span>
@@ -1019,25 +1021,25 @@ export function PumpCalculator() {
                     </div>
                   </div>
 
-                  <div className="text-xs uppercase font-mono font-medium tracking-widest text-[#80828d]">
+                  <div className="text-xs uppercase font-medium tracking-widest text-[#71717A]">
                     OR
                   </div>
 
-                  <div className="text-xs font-bold text-neutral-600">(Using flow rate)</div>
+                  <div className="text-xs font-bold text-[#71717A]">(Using flow rate)</div>
 
                   {/* Formula 2 */}
-                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                     <span className="italic font-bold">P</span>
                     <span>=</span>
                     <div className="inline-flex flex-col items-center">
-                      <span className="border-b-2 border-white/60 px-4 pb-0.5 italic">
+                      <span className="border-b-[1.5px] border-[#0A0A0A] px-4 pb-0.5 italic">
                         V × p × N
                       </span>
-                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-sans font-medium">
+                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-medium">
                         <span className="italic font-serif">2π</span>
                         <span className="px-0.5">×</span>
                         <div className="flex flex-col items-center">
-                          <span className="border-b border-white/60 px-1 pb-0.5 italic">
+                          <span className="border-b border-[#0A0A0A] px-1 pb-0.5 italic">
                             η<sub>m</sub>
                           </span>
                           <span>100</span>
@@ -1046,19 +1048,21 @@ export function PumpCalculator() {
                     </div>
                   </div>
 
-                  <div className="text-xs font-bold text-neutral-600">Where</div>
+                  <div className="text-xs font-bold text-[#71717A]">Where</div>
 
                   {/* Formula 3 (Where V = ...) */}
-                  <div className="inline-flex items-center gap-3 font-serif text-base sm:text-xl text-white">
+                  <div className="inline-flex items-center gap-3 font-serif text-base sm:text-xl text-[#0A0A0A]">
                     <span className="italic font-bold">V</span>
                     <span>=</span>
                     <div className="inline-flex flex-col items-center">
-                      <span className="border-b-2 border-white/60 px-4 pb-0.5 italic">Q</span>
-                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-sans font-medium">
+                      <span className="border-b-[1.5px] border-[#0A0A0A] px-4 pb-0.5 italic">
+                        Q
+                      </span>
+                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-medium">
                         <span className="italic font-serif">N</span>
                         <span className="px-0.5">×</span>
                         <div className="flex flex-col items-center">
-                          <span className="border-b border-white/60 px-1 pb-0.5 italic">
+                          <span className="border-b border-[#0A0A0A] px-1 pb-0.5 italic">
                             η<sub>v</sub>
                           </span>
                           <span>100</span>
@@ -1068,19 +1072,19 @@ export function PumpCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">V</span> = Displacement;&nbsp;
-                      <span className="font-bold text-white">p</span> = Pressure;&nbsp;
-                      <span className="font-bold text-white">N</span> = Speed
+                      <span className="font-bold text-[#0A0A0A]">V</span> = Displacement;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">p</span> = Pressure;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">N</span> = Speed
                     </p>
                     <p>
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>m</sub>
                       </span>{' '}
                       = Mechanical efficiency;&nbsp;
-                      <span className="font-bold text-white">Q</span> = Flow rate;&nbsp;
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">Q</span> = Flow rate;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>v</sub>
                       </span>{' '}
                       = Volumetric efficiency
@@ -1090,22 +1094,22 @@ export function PumpCalculator() {
               ) : activeSubSection === 'total-efficiency' ? (
                 /* PUMP TOTAL EFFICIENCY FORMULA (Image 1) */
                 <div className="text-center py-4 space-y-6">
-                  <div className="flex justify-center text-white/80">
+                  <div className="flex justify-center text-[#52525B]">
                     <EnergyRatingIcon className="w-12 h-12 stroke-[1.5]" />
                   </div>
 
-                  <div className="inline-flex items-center gap-2 font-serif text-lg sm:text-2xl text-white">
+                  <div className="inline-flex items-center gap-2 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                     <span className="italic font-bold">η</span>
                     <span>=</span>
-                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-sans font-medium">
-                      <span className="border-b border-white/60 px-1.5 pb-0.5 italic">
+                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-medium">
+                      <span className="border-b border-[#0A0A0A] px-1.5 pb-0.5 italic">
                         η<sub>m</sub>
                       </span>
                       <span>100</span>
                     </div>
                     <span>×</span>
-                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-sans font-medium">
-                      <span className="border-b border-white/60 px-1.5 pb-0.5 italic">
+                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-medium">
+                      <span className="border-b border-[#0A0A0A] px-1.5 pb-0.5 italic">
                         η<sub>v</sub>
                       </span>
                       <span>100</span>
@@ -1114,13 +1118,13 @@ export function PumpCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>m</sub>
                       </span>{' '}
                       = Mechanical efficiency;&nbsp;
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>v</sub>
                       </span>{' '}
                       = Volumetric efficiency
@@ -1130,20 +1134,22 @@ export function PumpCalculator() {
               ) : activeSubSection === 'displacement' ? (
                 /* PUMP DISPLACEMENT FORMULA (Image 1) */
                 <div className="text-center py-4 space-y-6">
-                  <div className="flex justify-center text-white/80">
+                  <div className="flex justify-center text-[#52525B]">
                     <Disc className="w-12 h-12 stroke-[1.5]" />
                   </div>
 
-                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                  <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                     <span className="italic font-bold">V</span>
                     <span>=</span>
                     <div className="inline-flex flex-col items-center">
-                      <span className="border-b-2 border-white/60 px-4 pb-0.5 italic">Q</span>
-                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-sans font-medium">
+                      <span className="border-b-[1.5px] border-[#0A0A0A] px-4 pb-0.5 italic">
+                        Q
+                      </span>
+                      <div className="flex items-center gap-1 pt-1 text-xs sm:text-sm font-medium">
                         <span className="italic font-serif">N</span>
                         <span className="px-0.5">×</span>
                         <div className="flex flex-col items-center">
-                          <span className="border-b border-white/60 px-1 pb-0.5 italic">
+                          <span className="border-b border-[#0A0A0A] px-1 pb-0.5 italic">
                             η<sub>v</sub>
                           </span>
                           <span>100</span>
@@ -1153,11 +1159,11 @@ export function PumpCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">Q</span> = Flow rate;&nbsp;
-                      <span className="font-bold text-white">N</span> = Speed;&nbsp;
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">Q</span> = Flow rate;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">N</span> = Speed;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>v</sub>
                       </span>{' '}
                       = Volumetric efficiency
@@ -1167,16 +1173,16 @@ export function PumpCalculator() {
               ) : (
                 /* PUMP FLOW RATE FORMULA (Image 2) */
                 <div className="text-center py-4 space-y-6">
-                  <div className="flex justify-center text-white/80">
+                  <div className="flex justify-center text-[#52525B]">
                     <Pipette className="w-12 h-12 stroke-[1.5]" />
                   </div>
 
-                  <div className="inline-flex items-center gap-2 font-serif text-lg sm:text-2xl text-white">
+                  <div className="inline-flex items-center gap-2 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                     <span className="italic font-bold">Q</span>
                     <span>=</span>
                     <span className="italic font-serif">V × N × </span>
-                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-sans font-medium">
-                      <span className="border-b-2 border-white/60 px-1.5 pb-0.5 italic">
+                    <div className="inline-flex flex-col items-center text-xs sm:text-sm font-medium">
+                      <span className="border-b-[1.5px] border-[#0A0A0A] px-1.5 pb-0.5 italic">
                         η<sub>v</sub>
                       </span>
                       <span>100</span>
@@ -1184,11 +1190,11 @@ export function PumpCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">V</span> = Displacement;&nbsp;
-                      <span className="font-bold text-white">N</span> = Speed;&nbsp;
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">V</span> = Displacement;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">N</span> = Speed;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">
                         η<sub>v</sub>
                       </span>{' '}
                       = Volumetric efficiency
@@ -1199,11 +1205,11 @@ export function PumpCalculator() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3 sm:px-5 sm:py-3 bg-[#18191c] border-t border-white/[0.08] flex justify-end">
+            <div className="p-3 sm:px-5 sm:py-3 bg-[#FAFAFA] border-t border-black/15 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowFormulaModal(false)}
-                className="px-4 py-1.5 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-xs rounded-lg transition-colors cursor-pointer shadow-sm"
+                className="px-4 py-1.5 bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[12.5px] rounded-[5px] transition-colors cursor-pointer"
               >
                 Close
               </button>

@@ -34,6 +34,14 @@
   src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -310,7 +318,7 @@ body {
 
 /* Explicit Reddit Sans utility linked to Next.js local font */
 .font-reddit,
-.font-reddit *:not(.font-geom):not(.font-shalimar):not(.font-geist-mono) {
+.font-reddit *:not(.font-geom):not(.font-satoshi):not(.font-shalimar):not(.font-geist-mono) {
   font-family:
     var(--font-reddit),
     'Reddit Sans',
@@ -321,10 +329,18 @@ body {
 
 .font-geom,
 .font-geom
-  *:not(.font-reddit):not(.font-reddit *):not(.font-geist-mono):not(.font-geist-mono *):not(
-    .font-shalimar
-  ):not(.font-shalimar *) {
+  *:not(.font-reddit):not(.font-reddit *):not(.font-satoshi):not(.font-satoshi *):not(
+    .font-geist-mono
+  ):not(.font-geist-mono *):not(.font-shalimar):not(.font-shalimar *) {
   font-family: 'Geom', sans-serif !important;
+}
+
+.font-satoshi,
+.font-satoshi
+  *:not(.font-reddit):not(.font-reddit *):not(.font-geom):not(.font-geom *):not(
+    .font-geist-mono
+  ):not(.font-geist-mono *):not(.font-shalimar):not(.font-shalimar *) {
+  font-family: 'Satoshi', sans-serif !important;
 }
 
 .font-geist-mono,

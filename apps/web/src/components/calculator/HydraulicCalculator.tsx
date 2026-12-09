@@ -35,13 +35,13 @@ export function HydraulicCalculator({
   const activeSection = controlledSection ?? internalSection;
 
   return (
-    <div className="space-y-6 text-left w-full max-w-4xl xl:max-w-5xl select-none font-reddit">
+    <div className="space-y-6 text-left w-full max-w-4xl xl:max-w-5xl select-none font-geom">
       {/* Header Title & Subtitle */}
       <div className="text-left">
-        <h1 className="text-lg sm:text-[20px] font-medium text-white tracking-normal">
+        <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
           Hydraulic System Calculator
         </h1>
-        <p className="text-xs sm:text-[13px] text-[#c2c4cc] mt-1">
+        <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
           Industrial fluid power formulas, dimensioning &amp; component sizing calculations.
         </p>
       </div>

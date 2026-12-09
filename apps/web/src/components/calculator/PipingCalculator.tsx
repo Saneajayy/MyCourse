@@ -101,7 +101,7 @@ function ReynoldsIcon({ className = 'text-black' }: { className?: string }) {
     <span
       className={`font-serif font-bold text-base leading-none select-none inline-flex items-baseline ${className}`}
     >
-      R<sub className="font-sans text-[10px] font-bold">e</sub>
+      R<sub className="text-[10px] font-bold">e</sub>
     </span>
   );
 }
@@ -202,17 +202,17 @@ function UnitDropdown<T extends string>({ currentUnit, options, onSelect }: Unit
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="h-10 min-w-[76px] sm:min-w-[84px] px-2.5 bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white font-mono text-xs font-medium border border-white/[0.08] hover:border-white/[0.14] transition-all flex items-center justify-between gap-1.5 cursor-pointer select-none rounded-lg shadow-none"
+        className="h-10 min-w-[76px] sm:min-w-[84px] px-2.5 bg-white hover:bg-neutral-50 text-[#0A0A0A] text-[12.5px] font-medium border border-black/15 hover:border-black/35 transition-colors flex items-center justify-between gap-1.5 cursor-pointer select-none rounded-[4px]"
         title="Click to change unit"
       >
         <span className="whitespace-nowrap">{UNIT_DISPLAY[currentUnit] || currentUnit}</span>
-        <ChevronDown className="w-3 h-3 text-[#80828d] shrink-0" />
+        <ChevronDown className="w-3 h-3 text-[#71717A] shrink-0" />
       </button>
 
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} aria-hidden="true" />
-          <div className="absolute right-0 top-full mt-1 w-full min-w-full bg-[#18191c] border border-white/[0.1] shadow-2xl z-50 py-1 rounded-lg overflow-hidden">
+          <div className="absolute right-0 top-full mt-1 w-full min-w-full bg-white border border-black/15 shadow-lg z-50 py-1 rounded-[4px] overflow-hidden">
             {options.map((opt) => (
               <button
                 key={opt}
@@ -221,15 +221,15 @@ function UnitDropdown<T extends string>({ currentUnit, options, onSelect }: Unit
                   onSelect(opt);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-2.5 py-1.5 text-xs font-mono transition-colors flex items-center justify-between gap-1.5 cursor-pointer ${
+                className={`w-full text-left px-2.5 py-1.5 text-[12.5px] transition-colors flex items-center justify-between gap-1.5 cursor-pointer ${
                   opt === currentUnit
-                    ? 'bg-white/10 font-medium text-white'
-                    : 'text-[#c2c4cc] hover:bg-white/[0.06] hover:text-white'
+                    ? 'bg-black/[0.06] font-medium text-[#0A0A0A]'
+                    : 'text-[#52525B] hover:bg-black/[0.04] hover:text-[#0A0A0A]'
                 }`}
               >
                 <span className="whitespace-nowrap">{UNIT_DISPLAY[opt] || opt}</span>
                 {opt === currentUnit && (
-                  <Check className="w-3.5 h-3.5 text-emerald-400 stroke-[2.5] shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-[#0033FF] stroke-[2.5] shrink-0" />
                 )}
               </button>
             ))}
@@ -432,18 +432,18 @@ export function PipingCalculator() {
   const currentSubSectionObj = SUBSECTIONS.find((s) => s.id === activeSubSection);
 
   return (
-    <div className="w-full max-w-2xl bg-[#151619] border border-white/[0.08] hover:border-white/[0.14] rounded-xl shadow-none font-reddit select-none overflow-hidden transition-all text-left">
+    <div className="w-full max-w-2xl bg-white border border-black/15 rounded-[4px] font-geom select-none overflow-hidden transition-colors text-left">
       {/* ============================================================== */}
       {/* 1. TOP HEADER: Formula Sheet Button & SubSection Dropdown      */}
       {/* ============================================================== */}
-      <div className="relative px-4 sm:px-6 py-2.5 sm:py-3 bg-white/[0.02] border-b border-white/[0.08] flex items-center justify-between z-20">
+      <div className="relative px-4 sm:px-6 py-2.5 sm:py-3 bg-[#FAFAFA] border-b border-black/15 flex items-center justify-between z-20">
         <button
           type="button"
           onClick={() => setShowFormulaModal(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1f2023] hover:bg-[#27282c] active:bg-[#2e3035] text-white font-mono text-xs sm:text-[13px] font-medium border border-white/[0.08] hover:border-white/[0.14] transition-colors cursor-pointer rounded-lg"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] text-[12.5px] sm:text-[13px] font-medium border border-black/15 hover:border-black/35 transition-colors cursor-pointer rounded-[4px]"
           title="View formulas breakdown"
         >
-          <Sigma className="w-3.5 h-3.5 text-white/70" />
+          <Sigma className="w-3.5 h-3.5 text-[#52525B]" />
           <span>Formula Sheet</span>
         </button>
 
@@ -451,11 +451,11 @@ export function PipingCalculator() {
           <button
             type="button"
             onClick={() => setIsSubSectionMenuOpen(!isSubSectionMenuOpen)}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white font-mono text-xs sm:text-[13px] font-medium border border-white/[0.08] hover:border-white/[0.14] transition-colors cursor-pointer rounded-lg"
+            className="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-neutral-50 text-[#0A0A0A] text-[12.5px] sm:text-[13px] font-medium border border-black/15 hover:border-black/35 transition-colors cursor-pointer rounded-[4px]"
           >
             <span>{currentSubSectionObj?.label || 'With kinematic viscosity'}</span>
             <ChevronDown
-              className={`w-4 h-4 text-[#80828d] transition-transform ${
+              className={`w-4 h-4 text-[#71717A] transition-transform ${
                 isSubSectionMenuOpen ? 'rotate-180' : ''
               }`}
             />
@@ -469,7 +469,7 @@ export function PipingCalculator() {
                 onClick={() => setIsSubSectionMenuOpen(false)}
                 aria-hidden="true"
               />
-              <div className="absolute right-0 top-full mt-1 w-64 bg-[#18191c] border border-white/[0.1] shadow-2xl z-40 py-1 rounded-lg overflow-hidden">
+              <div className="absolute right-0 top-full mt-1 w-64 bg-white border border-black/15 shadow-lg z-40 py-1 rounded-[4px] overflow-hidden">
                 {SUBSECTIONS.map((sub) => (
                   <button
                     key={sub.id}
@@ -478,15 +478,15 @@ export function PipingCalculator() {
                       setActiveSubSection(sub.id);
                       setIsSubSectionMenuOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors flex items-center justify-between cursor-pointer ${
+                    className={`w-full text-left px-4 py-2.5 text-[13px] sm:text-[13.5px] transition-colors flex items-center justify-between cursor-pointer ${
                       sub.id === activeSubSection
-                        ? 'bg-white/10 text-white font-medium'
-                        : 'text-[#c2c4cc] hover:bg-white/[0.06] hover:text-white'
+                        ? 'bg-black/[0.06] text-[#0A0A0A] font-medium'
+                        : 'text-[#52525B] hover:bg-black/[0.04] hover:text-[#0A0A0A]'
                     }`}
                   >
                     <span>{sub.label}</span>
                     {sub.id === activeSubSection && (
-                      <Check className="w-4 h-4 text-emerald-400 stroke-[2.5]" />
+                      <Check className="w-4 h-4 text-[#0033FF] stroke-[2.5]" />
                     )}
                   </button>
                 ))}
@@ -504,10 +504,10 @@ export function PipingCalculator() {
       {activeSubSection === 'using-kinematic' && (
         <div>
           {/* Input 1: Flow rate */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Flow rate</span>
+              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Flow rate</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -516,7 +516,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={kvFlowStr}
                 onChange={(e) => setKvFlowStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={kvFlowUnit}
@@ -527,10 +527,10 @@ export function PipingCalculator() {
           </div>
 
           {/* Input 2: Inside pipe diameter */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <DiameterIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <DiameterIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Inside pipe diameter
               </span>
             </div>
@@ -541,7 +541,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={kvDiameterStr}
                 onChange={(e) => setKvDiameterStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={kvDiameterUnit}
@@ -552,10 +552,12 @@ export function PipingCalculator() {
           </div>
 
           {/* Input 3: Kinematic viscosity */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <StreamlineIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Kinematic viscosity</span>
+              <StreamlineIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
+                Kinematic viscosity
+              </span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -564,7 +566,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={kvViscosityStr}
                 onChange={(e) => setKvViscosityStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={kvViscosityUnit}
@@ -580,10 +582,10 @@ export function PipingCalculator() {
       {activeSubSection === 'using-absolute' && (
         <div>
           {/* Input 1: Flow rate */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Flow rate</span>
+              <Pipette className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Flow rate</span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -592,7 +594,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={avFlowStr}
                 onChange={(e) => setAvFlowStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={avFlowUnit}
@@ -603,10 +605,12 @@ export function PipingCalculator() {
           </div>
 
           {/* Input 2: Specific gravity */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Specific gravity</span>
+              <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
+                Specific gravity
+              </span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -615,16 +619,16 @@ export function PipingCalculator() {
                 placeholder="e.g. 0.87"
                 value={avSpecificGravityStr}
                 onChange={(e) => setAvSpecificGravityStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
             </div>
           </div>
 
           {/* Input 3: Inside pipe diameter */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <DiameterIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">
+              <DiameterIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                 Inside pipe diameter
               </span>
             </div>
@@ -635,7 +639,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={avDiameterStr}
                 onChange={(e) => setAvDiameterStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={avDiameterUnit}
@@ -646,10 +650,12 @@ export function PipingCalculator() {
           </div>
 
           {/* Input 4: Absolute viscosity */}
-          <div className="px-4 sm:px-6 py-3 border-b border-white/[0.06] flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 border-b border-black/10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-              <ViscosityPourIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-              <span className="text-xs sm:text-sm font-medium text-white">Absolute viscosity</span>
+              <ViscosityPourIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+              <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
+                Absolute viscosity
+              </span>
             </div>
             <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
               <input
@@ -658,7 +664,7 @@ export function PipingCalculator() {
                 placeholder="0"
                 value={avViscosityStr}
                 onChange={(e) => setAvViscosityStr(e.target.value)}
-                className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] text-right font-mono text-sm font-medium text-white placeholder:text-neutral-500 focus:border-white/30 focus:outline-none transition-colors rounded-lg shadow-none"
+                className="w-full h-10 px-3 bg-white border border-black/15 hover:border-black/35 text-right tabular-nums text-[14px] font-medium text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] focus:outline-none transition-colors rounded-[4px]"
               />
               <UnitDropdown
                 currentUnit={avViscosityUnit}
@@ -675,13 +681,15 @@ export function PipingCalculator() {
       {/* ============================================================== */}
 
       {/* Output 1: Cross-sectional area */}
-      <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-          <CylinderAreaIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-          <span className="text-xs sm:text-sm font-medium text-white">Cross-sectional area</span>
+          <CylinderAreaIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+          <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
+            Cross-sectional area
+          </span>
         </div>
         <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-          <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+          <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
             {areaFormatted}
           </div>
           <UnitDropdown
@@ -693,13 +701,13 @@ export function PipingCalculator() {
       </div>
 
       {/* Output 2: Velocity */}
-      <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
-          <VelocityIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/70 shrink-0" />
-          <span className="text-xs sm:text-sm font-medium text-white">Velocity</span>
+          <VelocityIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#52525B] shrink-0" />
+          <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Velocity</span>
         </div>
         <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-          <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+          <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
             {velocityFormatted}
           </div>
           <UnitDropdown
@@ -711,15 +719,15 @@ export function PipingCalculator() {
       </div>
 
       {/* Output 3: Reynolds number (Dimensionless) */}
-      <div className="px-4 sm:px-6 py-4 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 bg-[#FAFAFA] border-b border-black/10 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-[140px] sm:min-w-[180px]">
           <div className="w-5 h-5 flex items-center justify-center shrink-0">
-            <ReynoldsIcon className="text-white/70" />
+            <ReynoldsIcon className="text-[#52525B]" />
           </div>
-          <span className="text-xs sm:text-sm font-medium text-white">Reynolds number</span>
+          <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">Reynolds number</span>
         </div>
         <div className="flex items-center gap-2 flex-1 justify-end max-w-xs sm:max-w-sm">
-          <div className="w-full h-10 px-3 bg-[#131417] border border-white/[0.05] flex items-center justify-end font-mono text-sm font-medium text-white rounded-lg">
+          <div className="w-full h-10 px-3 bg-[#FAFAFA] border border-black/10 flex items-center justify-end tabular-nums text-[14px] font-medium text-[#0A0A0A] rounded-[4px]">
             {reynoldsFormatted}
           </div>
         </div>
@@ -728,11 +736,11 @@ export function PipingCalculator() {
       {/* ============================================================== */}
       {/* 4. BOTTOM ACTIONS (Copy, Reset)                                */}
       {/* ============================================================== */}
-      <div className="p-4 sm:px-6 sm:py-5 grid grid-cols-2 gap-3 bg-white/[0.02] border-t border-white/[0.06]">
+      <div className="p-4 sm:px-6 sm:py-5 grid grid-cols-2 gap-3 bg-[#FAFAFA] border-t border-black/10">
         <button
           type="button"
           onClick={handleCopy}
-          className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none shadow-sm cursor-pointer"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
         >
           <span>{copySuccess ? 'Copied!' : 'Copy'} &rarr;</span>
         </button>
@@ -740,7 +748,7 @@ export function PipingCalculator() {
         <button
           type="button"
           onClick={handleReset}
-          className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1f2023] hover:bg-white/[0.08] active:bg-white/[0.12] text-[#c2c4cc] hover:text-white border border-white/[0.08] font-medium text-xs sm:text-[13px] rounded-lg flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
+          className="h-9 sm:h-10 px-4 sm:px-5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] border border-black/15 hover:border-black/35 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] flex items-center justify-center gap-1.5 transition-colors select-none cursor-pointer"
         >
           <span>Reset &rarr;</span>
         </button>
@@ -750,11 +758,11 @@ export function PipingCalculator() {
       {/* 5. FORMULA MODAL DIALOG                                        */}
       {/* ============================================================== */}
       {showFormulaModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm select-none">
-          <div className="w-full max-w-lg bg-[#151619] border border-white/[0.1] shadow-2xl rounded-xl overflow-hidden max-h-[90vh] flex flex-col text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] select-none">
+          <div className="w-full max-w-lg bg-white border border-black/15 shadow-2xl rounded-[6px] overflow-hidden max-h-[90vh] flex flex-col text-[#0A0A0A] font-geom">
             {/* Modal Header */}
-            <div className="bg-[#18191c] text-white px-5 py-4 flex items-center justify-between border-b border-white/[0.08]">
-              <h3 className="text-sm sm:text-base font-medium text-white">
+            <div className="bg-[#FAFAFA] text-[#0A0A0A] px-5 py-4 flex items-center justify-between border-b border-black/15">
+              <h3 className="text-sm sm:text-base font-medium text-[#0A0A0A]">
                 {activeSubSection === 'using-kinematic'
                   ? 'Piping - With kinematic viscosity'
                   : 'Piping - With absolute viscosity'}
@@ -762,7 +770,7 @@ export function PipingCalculator() {
               <button
                 type="button"
                 onClick={() => setShowFormulaModal(false)}
-                className="text-[#c2c4cc] hover:text-white hover:bg-white/[0.06] p-1.5 rounded-lg transition-colors cursor-pointer"
+                className="text-[#71717A] hover:text-[#0A0A0A] hover:bg-black/[0.05] p-1.5 rounded-[4px] transition-colors cursor-pointer"
                 aria-label="Close formula modal"
               >
                 <X className="w-5 h-5" />
@@ -777,12 +785,14 @@ export function PipingCalculator() {
                   {/* Formula 1: Area */}
                   <div className="flex items-center justify-center gap-6">
                     <CylinderAreaIcon className="w-9 h-9 stroke-[1.5]" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">A</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">π d²</span>
-                        <span className="pt-0.5 italic font-sans text-base sm:text-xl">4</span>
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
+                          π d²
+                        </span>
+                        <span className="pt-0.5 italic text-base sm:text-xl">4</span>
                       </div>
                     </div>
                   </div>
@@ -790,11 +800,13 @@ export function PipingCalculator() {
                   {/* Formula 2: Velocity */}
                   <div className="flex items-center justify-center gap-6 pt-2">
                     <VelocityIcon className="w-9 h-9 stroke-[1.5]" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">v</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">Q</span>
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
+                          Q
+                        </span>
                         <span className="pt-0.5 italic">A</span>
                       </div>
                     </div>
@@ -803,11 +815,11 @@ export function PipingCalculator() {
                   {/* Formula 3: Reynolds Number */}
                   <div className="flex items-center justify-center gap-6 pt-2">
                     <ReynoldsIcon className="text-xl" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">Re</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
                           1000 × v × d
                         </span>
                         <span className="pt-0.5 italic">ν</span>
@@ -816,18 +828,19 @@ export function PipingCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">A</span> = Cross-sectional area;&nbsp;
-                      <span className="font-bold text-white">d</span> = Inside pipe diameter;
+                      <span className="font-bold text-[#0A0A0A]">A</span> = Cross-sectional
+                      area;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">d</span> = Inside pipe diameter;
                     </p>
                     <p>
-                      <span className="font-bold text-white">v</span> = Velocity;&nbsp;
-                      <span className="font-bold text-white">Q</span> = Flow rate;&nbsp;
-                      <span className="font-bold text-white">Re</span> = Reynolds number;
+                      <span className="font-bold text-[#0A0A0A]">v</span> = Velocity;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">Q</span> = Flow rate;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">Re</span> = Reynolds number;
                     </p>
                     <p>
-                      <span className="font-bold text-white">ν</span> = Kinematic viscosity
+                      <span className="font-bold text-[#0A0A0A]">ν</span> = Kinematic viscosity
                     </p>
                   </div>
                 </div>
@@ -837,12 +850,14 @@ export function PipingCalculator() {
                   {/* Formula 1: Area */}
                   <div className="flex items-center justify-center gap-6">
                     <CylinderAreaIcon className="w-9 h-9 stroke-[1.5]" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">A</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">π d²</span>
-                        <span className="pt-0.5 italic font-sans text-base sm:text-xl">4</span>
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
+                          π d²
+                        </span>
+                        <span className="pt-0.5 italic text-base sm:text-xl">4</span>
                       </div>
                     </div>
                   </div>
@@ -850,11 +865,13 @@ export function PipingCalculator() {
                   {/* Formula 2: Velocity */}
                   <div className="flex items-center justify-center gap-6 pt-2">
                     <VelocityIcon className="w-9 h-9 stroke-[1.5]" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">v</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">Q</span>
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
+                          Q
+                        </span>
                         <span className="pt-0.5 italic">A</span>
                       </div>
                     </div>
@@ -863,11 +880,11 @@ export function PipingCalculator() {
                   {/* Formula 3: Reynolds Number */}
                   <div className="flex items-center justify-center gap-6 pt-2">
                     <ReynoldsIcon className="text-xl" />
-                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-white">
+                    <div className="inline-flex items-center gap-3 font-serif text-lg sm:text-2xl text-[#0A0A0A]">
                       <span className="italic font-bold">Re</span>
                       <span>=</span>
                       <div className="inline-flex flex-col items-center">
-                        <span className="border-b-2 border-white/60 px-3 pb-0.5 italic">
+                        <span className="border-b-[1.5px] border-[#0A0A0A] px-3 pb-0.5 italic">
                           1000 × v × d × S<sub>g</sub>
                         </span>
                         <span className="pt-0.5 italic">μ</span>
@@ -876,22 +893,23 @@ export function PipingCalculator() {
                   </div>
 
                   {/* Legend */}
-                  <div className="pt-6 border-t border-white/[0.08] text-xs sm:text-sm text-[#c2c4cc] space-y-1 text-center font-mono">
+                  <div className="pt-6 border-t border-black/15 text-xs sm:text-sm text-[#52525B] space-y-1 text-center">
                     <p>
-                      <span className="font-bold text-white">A</span> = Cross-sectional area;&nbsp;
-                      <span className="font-bold text-white">d</span> = Inside pipe diameter;
+                      <span className="font-bold text-[#0A0A0A]">A</span> = Cross-sectional
+                      area;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">d</span> = Inside pipe diameter;
                     </p>
                     <p>
-                      <span className="font-bold text-white">v</span> = Velocity;&nbsp;
-                      <span className="font-bold text-white">Q</span> = Flow rate;&nbsp;
-                      <span className="font-bold text-white">Re</span> = Reynolds number;
+                      <span className="font-bold text-[#0A0A0A]">v</span> = Velocity;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">Q</span> = Flow rate;&nbsp;
+                      <span className="font-bold text-[#0A0A0A]">Re</span> = Reynolds number;
                     </p>
                     <p>
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-[#0A0A0A]">
                         S<sub>g</sub>
                       </span>{' '}
                       = Specific gravity;&nbsp;
-                      <span className="font-bold text-white">μ</span> = Absolute viscosity
+                      <span className="font-bold text-[#0A0A0A]">μ</span> = Absolute viscosity
                     </p>
                   </div>
                 </div>
@@ -899,11 +917,11 @@ export function PipingCalculator() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3 sm:px-5 sm:py-3 bg-[#18191c] border-t border-white/[0.08] flex justify-end">
+            <div className="p-3 sm:px-5 sm:py-3 bg-[#FAFAFA] border-t border-black/15 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowFormulaModal(false)}
-                className="px-4 py-1.5 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-xs rounded-lg transition-colors cursor-pointer shadow-sm"
+                className="px-4 py-1.5 bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[12.5px] rounded-[5px] transition-colors cursor-pointer"
               >
                 Close
               </button>
