@@ -86,7 +86,7 @@ export function LandingFooter({ showQuickLinks = true }: LandingFooterProps) {
             >
               {showQuickLinks && (
                 <div className="border-r border-black/20 text-left flex flex-col">
-                  <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
+                  <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
                     Course
                   </div>
                   <nav
@@ -113,7 +113,7 @@ export function LandingFooter({ showQuickLinks = true }: LandingFooterProps) {
               )}
 
               <div className="sm:border-r border-black/20 text-left flex flex-col">
-                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
+                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
                   Legal
                 </div>
                 <nav
@@ -136,7 +136,7 @@ export function LandingFooter({ showQuickLinks = true }: LandingFooterProps) {
               </div>
 
               <div className="col-span-2 sm:col-span-1 border-t sm:border-t-0 border-black/20 text-left flex flex-col">
-                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 font-geist-mono uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
+                <div className="px-6 py-4 sm:px-8 sm:py-5 border-b border-black/20 uppercase text-[11px] font-medium tracking-[0.06em] text-[#71717A]">
                   Account
                 </div>
                 <nav

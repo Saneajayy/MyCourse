@@ -24,7 +24,7 @@ export function LandingNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 w-full font-reddit select-none">
+    <header className="fixed top-0 inset-x-0 z-50 w-full font-geom select-none">
       {/* Main White Navigation Bar */}
       <div className="w-full bg-white border-b border-black/[0.06] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
         <nav
