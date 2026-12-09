@@ -258,7 +258,7 @@ function VerifyEmailForm() {
       </div>
 
       {/* Crisp White Swiss Box */}
-      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
+      <div className="w-full bg-white border border-black/15 rounded-[4px] p-6 sm:p-8 space-y-6">
         {/* Inline Email Editor (shown when Edit clicked or navigated without email) */}
         {isEditingEmail && (
           <div className="flex items-center gap-2 w-full">
@@ -267,7 +267,7 @@ function VerifyEmailForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="engineer@plant.com"
-              className="flex-1 h-11 px-3.5 bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] text-[14.5px] text-[#0A0A0A] placeholder:text-[#A1A1AA] rounded-[4px] outline-none transition-colors"
+              className="flex-1 h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] text-[14.5px] text-[#0A0A0A] placeholder:text-[#A1A1AA] rounded-[4px] outline-none transition-colors"
               autoFocus
             />
             <button
@@ -299,7 +299,7 @@ function VerifyEmailForm() {
                 onChange={(e) => handleDigitChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 disabled={status === 'verifying' || status === 'success'}
-                className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-[#0A0A0A] bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] rounded-[4px] outline-none transition-colors disabled:opacity-50 select-none"
+                className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-[#0A0A0A] bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] outline-none transition-colors disabled:opacity-50 select-none"
                 aria-label={`Digit ${index + 1}`}
               />
             ))}
@@ -358,7 +358,7 @@ export default function VerifyEmailPage() {
   return (
     <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-black/15 p-6 xl:p-7 select-none">
         <Image
           src="/fractal-glass-5.jpg"
           alt=""

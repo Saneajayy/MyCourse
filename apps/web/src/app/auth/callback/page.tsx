@@ -156,7 +156,7 @@ function AuthCallbackContent() {
     return (
       <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
         {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-        <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
+        <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-black/15 p-6 xl:p-7 select-none">
           <Image
             src="/fractal-glass-5.jpg"
             alt=""
@@ -221,7 +221,7 @@ function AuthCallbackContent() {
                 </p>
               </div>
 
-              <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 text-center space-y-5">
+              <div className="w-full bg-white border border-black/15 rounded-[4px] p-6 sm:p-8 text-center space-y-5">
                 <div className="w-11 h-11 rounded-full bg-red-50 border border-red-200 text-red-600 mx-auto flex items-center justify-center">
                   <AlertCircle className="w-5 h-5 stroke-[2]" />
                 </div>

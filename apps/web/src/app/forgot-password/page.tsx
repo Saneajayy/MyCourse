@@ -9,7 +9,7 @@ import { apiClient } from '../../lib/api-client';
 import { ArrowLeft, ArrowRight, Check, Loader2, RotateCw } from 'lucide-react';
 
 const INPUT_CLASS =
-  'w-full h-11 px-3.5 bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]';
+  'w-full h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]';
 
 function ForgotPasswordContent() {
   const router = useRouter();
@@ -241,7 +241,7 @@ function ForgotPasswordContent() {
             </p>
           </div>
 
-          <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
+          <div className="w-full bg-white border border-black/15 rounded-[4px] p-6 sm:p-8 space-y-6">
             <form onSubmit={handleSendCode} className="space-y-4">
               <div>
                 <label
@@ -328,7 +328,7 @@ function ForgotPasswordContent() {
             </p>
           </div>
 
-          <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
+          <div className="w-full bg-white border border-black/15 rounded-[4px] p-6 sm:p-8 space-y-6">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -353,7 +353,7 @@ function ForgotPasswordContent() {
                     onChange={(e) => handleDigitChange(index, e.target.value)}
                     onKeyDown={(e) => handleKeyDown(index, e)}
                     disabled={isVerifying}
-                    className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-[#0A0A0A] bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] rounded-[4px] outline-none transition-colors disabled:opacity-50 select-none"
+                    className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-[#0A0A0A] bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] outline-none transition-colors disabled:opacity-50 select-none"
                     aria-label={`Digit ${index + 1}`}
                   />
                 ))}
@@ -413,7 +413,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-black/15 p-6 xl:p-7 select-none">
         <Image
           src="/fractal-glass-5.jpg"
           alt=""
