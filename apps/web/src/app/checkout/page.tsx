@@ -16,6 +16,7 @@ import {
   Loader2,
   X,
   ArrowLeft,
+  ArrowRight,
   Check,
 } from 'lucide-react';
 import { computeOrderTotals, TaxConfig } from '../../lib/tax';
@@ -804,22 +805,21 @@ function CheckoutContent() {
 
   if (courseLoading || authLoading) {
     return (
-      <div className="fixed inset-0 w-full h-[100dvh] bg-black text-white flex flex-col items-center justify-center space-y-4 font-reddit select-none z-50">
-        <Loader2 className="w-8 h-8 animate-spin text-white/80" />
-        <p className="text-xs font-mono tracking-wider uppercase text-[#c2c4cc]">
-          Securing Checkout Session...
+      <div className="min-h-[100dvh] w-full bg-[#18181B] text-white flex flex-col items-center justify-center space-y-4 font-reddit select-none">
+        <Loader2 className="w-7 h-7 animate-spin text-white/80" />
+        <p className="text-[12px] tracking-[0.05em] uppercase text-[#A1A1AA]">
+          Securing checkout session
         </p>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-reddit selection:bg-white selection:text-black z-10 flex flex-col lg:flex-row gap-2.5 sm:gap-3">
+    <div className="min-h-[100dvh] w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
       {/* ============================================================== */}
-      {/* 1. LEFT CARD (Desktop): Fractal Glass Wallpaper + Order Info   */}
+      {/* 1. LEFT SPLIT PANEL (Desktop): Fractal Glass + Course Summary  */}
       {/* ============================================================== */}
-      <div className="hidden lg:relative lg:flex lg:flex-col lg:justify-between lg:w-1/2 h-full bg-[#101012] border border-white/[0.08] rounded-xl overflow-hidden select-none p-6 sm:p-8 shrink-0">
-        {/* Full-Bleed Fractal Glass Graphic */}
+      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none lg:sticky lg:top-0 lg:h-[100dvh]">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -828,67 +828,66 @@ function CheckoutContent() {
           sizes="50vw"
           className="object-cover object-center select-none"
         />
-        {/* Top Vignette Gradient Overlay (Subtle for maximum image vibrancy) */}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-transparent"
           aria-hidden="true"
         />
-        {/* Bottom Gradient for Text Legibility while keeping image vivid */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#101012] via-[#101012]/35 to-transparent pointer-events-none"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/50 to-transparent"
           aria-hidden="true"
         />
 
-        {/* Top Header Row over Image (Only HYDRO BASICS brand logo) */}
-        <div className="relative z-10 w-full flex items-center justify-between">
-          <Link href="/" className="flex flex-col select-none group" title="HYDRO BASICS Home">
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+        {/* Top-Left White Brand Logo in Reddit Sans */}
+        <div className="relative z-10">
+          <Link
+            href="/"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            aria-label="HYDRO BASICS Home"
+          >
+            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
               HYDRO
             </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
               BASICS
             </span>
           </Link>
         </div>
 
-        {/* Bottom Course Summary & Pricing Controls */}
-        <div className="relative z-10 w-full space-y-4">
-          {/* Course Title with 12 Months Access right in front + Natural flowing description */}
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+        {/* Bottom Course Summary, Coupon & Final Price */}
+        <div className="relative z-10 w-full space-y-5">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-[28px] xl:text-[34px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
                 {course?.title || 'Hydraulic System Basics'}
               </h2>
-              <span className="text-xs font-mono font-medium text-[#c2c4cc] px-2.5 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.08] shrink-0 select-none">
+              <span className="text-[11px] uppercase tracking-[0.05em] font-medium text-white/90 px-2.5 py-1 rounded-[4px] bg-white/10 border border-white/15 shrink-0">
                 12 Months Access
               </span>
             </div>
-            <p className="text-xs sm:text-[13px] text-[#c2c4cc] leading-relaxed w-full">
+            <p className="w-full text-[12.5px] xl:text-[13.5px] text-white/80 leading-relaxed">
               {course?.description ||
                 'Learn hydraulic systems, core components, and practical circuit design from the ground up.'}
             </p>
           </div>
 
-          {/* Full-width separation line touching outer card borders completely */}
-          <div className="-mx-6 sm:-mx-8 border-b border-white/[0.08]" />
+          <div className="-mx-10 xl:-mx-14 border-b border-white/15" />
 
           {/* Coupon Entry & Final Price */}
-          <div className="flex items-end justify-between gap-4 pt-1">
-            {/* Coupon Code Entry */}
+          <div className="flex items-end justify-between gap-6 pt-1">
             <div className="flex-1 max-w-xs">
               {appliedCoupon ? (
-                <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 backdrop-blur-md text-emerald-300 text-xs shadow-md">
+                <div className="h-10 flex items-center gap-2 px-3.5 rounded-[4px] bg-emerald-500/15 border border-emerald-400/30 backdrop-blur-md text-emerald-300 text-[13px]">
                   <div className="flex items-center gap-2 truncate flex-1">
                     <Tag className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span className="font-mono font-bold tracking-wide">{appliedCoupon.code}</span>
-                    <span className="text-emerald-400/80 font-mono text-[11px]">
+                    <span className="font-semibold tracking-wide">{appliedCoupon.code}</span>
+                    <span className="text-emerald-400/85 tabular-nums text-[12px]">
                       (-₹{(discountPaise / 100).toLocaleString('en-IN')})
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    className="text-white/80 hover:text-white underline text-[11px] font-semibold cursor-pointer shrink-0 ml-1"
+                    className="text-white/85 hover:text-white underline underline-offset-2 text-[12px] font-medium cursor-pointer shrink-0 ml-1"
                   >
                     Remove
                   </button>
@@ -896,28 +895,28 @@ function CheckoutContent() {
               ) : (
                 <form onSubmit={handleApplyCoupon} className="relative">
                   <div className="flex items-center gap-2">
-                    <button
-                      type="submit"
-                      disabled={couponLoading}
-                      className="h-10 px-4 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-xs sm:text-[13px] rounded-lg transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60 shrink-0 shadow-sm"
-                    >
-                      {couponLoading ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-black" />
-                      ) : (
-                        'Apply'
-                      )}
-                    </button>
                     <input
                       type="text"
                       placeholder="COUPON CODE"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      className="h-10 w-full min-w-0 rounded-lg border border-white/[0.14] bg-[#101012]/80 backdrop-blur-md px-3 text-xs sm:text-sm font-mono uppercase text-white placeholder:text-neutral-500 focus:border-white/40 focus:outline-none transition-colors"
+                      className="h-10 w-full min-w-0 rounded-[4px] border border-white/20 bg-[#1B1C20]/85 backdrop-blur-md px-3 text-[13px] uppercase tracking-[0.04em] text-white placeholder:text-[#A1A1AA] focus:border-white/50 focus:outline-none transition-colors"
                     />
+                    <button
+                      type="submit"
+                      disabled={couponLoading}
+                      className="h-10 px-4 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[13.5px] rounded-[4px] transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60 shrink-0"
+                    >
+                      {couponLoading ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0A0A0A]" />
+                      ) : (
+                        'Apply'
+                      )}
+                    </button>
                   </div>
                   {couponError && (
-                    <p className="absolute -bottom-5 left-0 text-[11px] font-medium text-rose-300 flex items-center gap-1 drop-shadow">
-                      <X className="w-3 h-3 stroke-[2.5]" />
+                    <p className="mt-1.5 text-[12px] font-medium text-rose-300 flex items-center gap-1">
+                      <X className="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
                       <span>{couponError}</span>
                     </p>
                   )}
@@ -925,17 +924,16 @@ function CheckoutContent() {
               )}
             </div>
 
-            {/* Final Price */}
             <div className="flex flex-col items-end shrink-0 text-right">
               {discountPaise > 0 && (
-                <span className="text-xs font-mono line-through text-[#80828d]">
+                <span className="text-[13px] line-through tabular-nums text-white/60">
                   ₹{(basePricePaise / 100).toLocaleString('en-IN')}
                 </span>
               )}
-              <span className="text-[11px] uppercase font-mono font-medium tracking-wider text-[#c2c4cc]">
+              <span className="text-[11px] uppercase font-medium tracking-[0.06em] text-white/75 mb-1">
                 Final Price
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono tracking-tight text-white leading-none">
+              <span className="text-[36px] xl:text-[44px] font-semibold tabular-nums tracking-[-0.03em] text-white leading-none">
                 ₹{(finalPricePaise / 100).toLocaleString('en-IN')}
               </span>
             </div>
@@ -944,10 +942,9 @@ function CheckoutContent() {
       </div>
 
       {/* ============================================================== */}
-      {/* 2. MOBILE TOP BANNER CARD (Fractal Glass)                     */}
+      {/* 2. MOBILE TOP SUMMARY BAND (Fractal Glass)                     */}
       {/* ============================================================== */}
-      <div className="lg:hidden w-full shrink-0 h-[170px] sm:h-[190px] bg-[#101012] border border-white/[0.08] rounded-xl overflow-hidden relative select-none flex flex-col justify-between p-4 shadow-sm">
-        {/* Full-Bleed Fractal Glass Graphic */}
+      <div className="lg:hidden relative w-full border-b border-white/15 overflow-hidden select-none px-5 py-5 sm:px-8 sm:py-6 space-y-5">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -956,73 +953,87 @@ function CheckoutContent() {
           sizes="100vw"
           className="object-cover object-center select-none"
         />
-        {/* Dark Overlays (Subtle for maximum image vibrancy) */}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#101012] via-[#101012]/45 to-black/30 pointer-events-none"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/60 to-black/35"
           aria-hidden="true"
         />
 
-        {/* Top Header Row inside Mobile Banner */}
-        <div className="relative z-10 w-full flex items-center justify-between">
-          <Link href="/" className="flex flex-col select-none group" title="HYDRO BASICS Home">
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+        {/* Mobile Top Header Row */}
+        <div className="relative z-10 flex items-center justify-between">
+          <Link
+            href="/"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            aria-label="HYDRO BASICS Home"
+          >
+            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
               HYDRO
             </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
               BASICS
             </span>
           </Link>
-          <span className="text-[11px] font-mono text-[#c2c4cc] px-2 py-0.5 rounded bg-black/40 border border-white/10">
-            12 Months Access
-          </span>
+
+          <Link
+            href={isAuthenticated ? '/dashboard' : '/'}
+            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.05em] text-white/80 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>{isAuthenticated ? 'Dashboard' : 'Back to home'}</span>
+          </Link>
         </div>
 
-        {/* Bottom Controls inside Mobile Banner */}
-        <div className="relative z-10 w-full">
+        {/* Mobile Course Title + Coupon & Final Price */}
+        <div className="relative z-10 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-[20px] sm:text-[22px] font-medium text-white tracking-[-0.02em] leading-snug">
+              {course?.title || 'Hydraulic System Basics'}
+            </h2>
+            <span className="text-[10.5px] uppercase tracking-[0.05em] text-white/90 px-2 py-0.5 rounded-[4px] bg-white/10 border border-white/15">
+              12 Months Access
+            </span>
+          </div>
+
           <div className="flex items-end justify-between gap-3">
-            {/* Coupon Code Entry */}
             <div className="flex-1 min-w-0">
               {appliedCoupon ? (
-                <div className="h-9 flex items-center gap-1.5 px-3 rounded-lg bg-emerald-500/20 border border-emerald-400/30 backdrop-blur-md text-emerald-300 text-xs">
+                <div className="h-9 flex items-center gap-1.5 px-3 rounded-[4px] bg-emerald-500/20 border border-emerald-400/30 backdrop-blur-md text-emerald-300 text-[12px]">
                   <Tag className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="font-mono font-bold tracking-wide truncate">
-                    {appliedCoupon.code}
-                  </span>
-                  <span className="text-emerald-400/80 font-mono text-[11px] shrink-0">
+                  <span className="font-semibold tracking-wide truncate">{appliedCoupon.code}</span>
+                  <span className="text-emerald-400/85 tabular-nums text-[11px] shrink-0">
                     (-₹{(discountPaise / 100).toLocaleString('en-IN')})
                   </span>
                   <button
                     type="button"
                     onClick={handleRemoveCoupon}
-                    className="text-white hover:text-rose-200 underline text-[11px] font-bold cursor-pointer shrink-0 ml-auto"
+                    className="text-white hover:text-rose-200 underline text-[11px] font-medium cursor-pointer shrink-0 ml-auto"
                   >
                     Remove
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleApplyCoupon} className="relative w-full">
+                <form onSubmit={handleApplyCoupon} className="w-full">
                   <div className="flex items-center gap-2 w-full">
-                    <button
-                      type="submit"
-                      disabled={couponLoading}
-                      className="h-9 px-3 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-lg transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60 shrink-0 shadow-sm"
-                    >
-                      {couponLoading ? (
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-black" />
-                      ) : (
-                        'Apply'
-                      )}
-                    </button>
                     <input
                       type="text"
                       placeholder="COUPON CODE"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      className="h-9 flex-1 min-w-0 rounded-lg border border-white/[0.14] bg-[#101012]/80 backdrop-blur-md px-3 text-xs font-mono uppercase text-white placeholder:text-neutral-500 focus:border-white/40 focus:outline-none transition-colors"
+                      className="h-9 flex-1 min-w-0 rounded-[4px] border border-white/20 bg-[#1B1C20]/85 backdrop-blur-md px-3 text-[12px] uppercase tracking-[0.04em] text-white placeholder:text-[#A1A1AA] focus:border-white/50 focus:outline-none transition-colors"
                     />
+                    <button
+                      type="submit"
+                      disabled={couponLoading}
+                      className="h-9 px-3.5 bg-white hover:bg-neutral-200 text-[#0A0A0A] font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60 shrink-0"
+                    >
+                      {couponLoading ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0A0A0A]" />
+                      ) : (
+                        'Apply'
+                      )}
+                    </button>
                   </div>
                   {couponError && (
-                    <p className="absolute -bottom-4 left-0 text-[10px] font-medium text-rose-300 flex items-center gap-0.5 drop-shadow truncate max-w-full">
+                    <p className="mt-1 text-[11px] font-medium text-rose-300 flex items-center gap-1">
                       <X className="w-3 h-3 stroke-[2.5] shrink-0" />
                       <span className="truncate">{couponError}</span>
                     </p>
@@ -1031,17 +1042,16 @@ function CheckoutContent() {
               )}
             </div>
 
-            {/* Final Price on Mobile */}
             <div className="flex flex-col items-end shrink-0 text-right">
               {discountPaise > 0 && (
-                <span className="text-[10px] font-mono line-through text-[#80828d]">
+                <span className="text-[11px] line-through tabular-nums text-white/60">
                   ₹{(basePricePaise / 100).toLocaleString('en-IN')}
                 </span>
               )}
-              <span className="text-[10px] uppercase font-mono font-medium tracking-wider text-[#c2c4cc]">
+              <span className="text-[10px] uppercase font-medium tracking-[0.05em] text-white/75">
                 Final Price
               </span>
-              <span className="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white leading-none">
+              <span className="text-[26px] sm:text-[30px] font-semibold tabular-nums tracking-[-0.025em] text-white leading-none">
                 ₹{(finalPricePaise / 100).toLocaleString('en-IN')}
               </span>
             </div>
@@ -1050,30 +1060,33 @@ function CheckoutContent() {
       </div>
 
       {/* ============================================================== */}
-      {/* 3. RIGHT CARD: Billing Information & Checkout Actions          */}
+      {/* 3. RIGHT SPLIT PANEL: Charcoal Dark Billing & Payment Form     */}
       {/* ============================================================== */}
-      <div className="w-full flex-1 min-h-0 lg:w-1/2 lg:h-full bg-[#101012] border border-white/[0.08] rounded-xl flex flex-col overflow-hidden relative">
-        {/* Top Header Bar */}
-        <div className="px-5 py-3.5 flex items-center justify-between shrink-0">
+      <div className="min-h-0 lg:min-h-[100dvh] flex flex-col bg-[#18181B] font-reddit">
+        {/* Top Row (Account Status + Desktop Back Link) */}
+        <div className="px-5 py-4 sm:px-8 lg:px-10 lg:py-6 flex items-center justify-between select-none">
           <div>
             {!isAuthenticated ? (
-              <div className="text-xs text-[#c2c4cc]">
+              <div className="text-[13px] text-[#A1A1AA]">
                 Already enrolled?{' '}
                 <Link
                   href="/login?redirect=/checkout"
-                  className="font-medium text-white hover:underline transition-colors ml-0.5"
+                  className="inline-flex items-center gap-1 font-medium text-white hover:opacity-80 transition-opacity ml-0.5"
                 >
-                  Sign In &rarr;
+                  <span className="underline underline-offset-[3px] decoration-white/60">
+                    Sign in
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                 </Link>
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#c2c4cc]">Signed in as</span>
-                <span className="text-xs font-medium text-white truncate max-w-[150px] sm:max-w-[220px]">
+                <span className="text-[13px] text-[#A1A1AA]">Signed in as</span>
+                <span className="text-[13px] font-medium text-white truncate max-w-[160px] sm:max-w-[240px]">
                   {user?.name || user?.email}
                 </span>
                 {user?.emailVerifiedAt && (
-                  <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-400 shrink-0" />
                 )}
               </div>
             )}
@@ -1081,290 +1094,267 @@ function CheckoutContent() {
 
           <Link
             href={isAuthenticated ? '/dashboard' : '/'}
-            className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider text-[#c2c4cc]/70 hover:text-white transition-colors"
+            className="hidden lg:inline-flex items-center gap-1.5 uppercase text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors"
             title={isAuthenticated ? 'Back to Dashboard' : 'Back to Home'}
           >
-            <ArrowLeft className="w-3 h-3" />
-            <span>{isAuthenticated ? 'Dashboard' : 'Home'}</span>
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>{isAuthenticated ? 'Dashboard' : 'Back to home'}</span>
           </Link>
         </div>
 
-        {/* Thin Stroke Separation Line */}
-        <div className="border-b border-white/[0.08] w-full shrink-0" />
-
-        {/* Scrollable Billing Form Container (Smooth scroll without overflow bugs) */}
-        <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar p-4 sm:p-6 lg:p-8 flex flex-col items-center lg:justify-center">
-          <div className="w-full max-w-md space-y-4 py-2 pb-10 lg:py-0 lg:my-auto">
+        {/* Centered Billing & Payment Container */}
+        <div className="flex-1 px-5 pb-10 pt-2 sm:px-8 lg:px-14 xl:px-16 lg:pb-12 flex items-center justify-center">
+          <div className="w-full max-w-[440px] space-y-6 text-left">
             {/* Email Verification Warning Alert Gate */}
             {isAuthenticated && !user?.emailVerifiedAt && (
-              <div className="w-full bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 sm:p-5 text-amber-200">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 font-semibold text-sm text-amber-300">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>Action Required: Email Verification</span>
-                  </div>
-                  <p className="text-xs text-amber-200/90 leading-relaxed">
-                    Before purchasing, RBI/tax compliance requires a verified email address. We sent
-                    a verification code to{' '}
-                    <strong className="font-semibold text-white">{user?.email}</strong>.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <Link
-                      href={
-                        user?.email
-                          ? `/verify-email?email=${encodeURIComponent(user.email)}`
-                          : '/verify-email'
-                      }
-                      className="h-8 sm:h-9 px-3.5 bg-amber-400 hover:bg-amber-300 text-black font-semibold text-xs rounded-lg transition-colors flex items-center justify-center cursor-pointer shadow-sm"
-                    >
-                      Enter 6-Digit OTP
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleResendVerification}
-                      disabled={resendingVerification}
-                      className="h-8 sm:h-9 px-3 bg-[#1f2023] hover:bg-[#27282c] text-white border border-white/[0.08] font-medium text-xs rounded-lg transition-colors flex items-center cursor-pointer disabled:opacity-60"
-                    >
-                      {resendingVerification ? (
-                        <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                      ) : (
-                        <MailCheck className="w-3.5 h-3.5 mr-1.5" />
-                      )}
-                      Resend Email
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleCheckVerification}
-                      disabled={checkingVerification}
-                      className="h-8 sm:h-9 px-3 bg-[#1f2023] hover:bg-[#27282c] text-white border border-white/[0.08] font-medium text-xs rounded-lg transition-colors flex items-center cursor-pointer disabled:opacity-60"
-                    >
-                      {checkingVerification ? (
-                        <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                      ) : (
-                        <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
-                      )}
-                      I&apos;ve Verified • Refresh
-                    </button>
-                  </div>
+              <div className="w-full bg-amber-500/10 border border-amber-500/25 rounded-[5px] p-4 sm:p-5 text-amber-200 space-y-3">
+                <div className="flex items-center gap-2 font-medium text-[14px] text-amber-300">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Action Required: Email Verification</span>
+                </div>
+                <p className="text-[13px] text-amber-200/90 leading-relaxed">
+                  Before purchasing, RBI/tax compliance requires a verified email address. We sent a
+                  verification code to{' '}
+                  <strong className="font-medium text-white">{user?.email}</strong>.
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Link
+                    href={
+                      user?.email
+                        ? `/verify-email?email=${encodeURIComponent(user.email)}`
+                        : '/verify-email'
+                    }
+                    className="h-9 px-3.5 bg-amber-400 hover:bg-amber-300 text-[#0A0A0A] font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center justify-center cursor-pointer"
+                  >
+                    Enter 6-Digit OTP
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleResendVerification}
+                    disabled={resendingVerification}
+                    className="h-9 px-3 bg-[#222327] hover:bg-[#2A2B30] text-white border border-white/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
+                  >
+                    {resendingVerification ? (
+                      <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                    ) : (
+                      <MailCheck className="w-3.5 h-3.5 mr-1.5" />
+                    )}
+                    Resend Email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCheckVerification}
+                    disabled={checkingVerification}
+                    className="h-9 px-3 bg-[#222327] hover:bg-[#2A2B30] text-white border border-white/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
+                  >
+                    {checkingVerification ? (
+                      <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                    ) : (
+                      <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+                    )}
+                    I&apos;ve Verified · Refresh
+                  </button>
                 </div>
               </div>
             )}
 
-            {/* Billing Info Card Box */}
-            <div className="relative w-full bg-[#151619] border border-white/[0.08] hover:border-white/[0.14] rounded-xl p-5 sm:p-6 select-none overflow-hidden space-y-4 transition-all text-left">
-              {/* Billing Headline */}
-              <div className="space-y-1">
-                <h1 className="text-lg sm:text-[20px] font-medium text-white tracking-normal">
-                  Billing Information
-                </h1>
-                <p className="text-xs text-[#c2c4cc] leading-relaxed">
-                  Enter your student contact and tax invoice information.
-                </p>
-              </div>
+            {/* Billing Headline */}
+            <div className="space-y-1.5">
+              <h1 className="text-[26px] sm:text-[32px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
+                Billing details.
+              </h1>
+              <p className="text-[14px] text-[#A1A1AA] leading-relaxed">
+                Enter your contact and tax invoice information.
+              </p>
+            </div>
 
-              {/* Form Fields */}
-              <div className="space-y-3.5 pt-1">
-                {/* First Name & Last Name */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-1.5 text-left">
-                    <label
-                      htmlFor="checkout-first-name"
-                      className="text-xs font-medium text-white block"
-                    >
-                      First Name <span className="text-rose-400">*</span>
-                    </label>
-                    <input
-                      id="checkout-first-name"
-                      type="text"
-                      required
-                      placeholder="Ramesh"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
-                    />
-                  </div>
-                  <div className="space-y-1.5 text-left">
-                    <label
-                      htmlFor="checkout-last-name"
-                      className="text-xs font-medium text-white block"
-                    >
-                      Last Name <span className="text-rose-400">*</span>
-                    </label>
-                    <input
-                      id="checkout-last-name"
-                      type="text"
-                      required
-                      placeholder="Kumar"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Email Address */}
-                <div className="space-y-1.5 text-left">
-                  <label htmlFor="checkout-email" className="text-xs font-medium text-white block">
-                    Email Address <span className="text-rose-400">*</span>
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="checkout-email"
-                      type="email"
-                      required
-                      readOnly={isAuthenticated}
-                      tabIndex={isAuthenticated ? -1 : undefined}
-                      placeholder="engineer@plant.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className={`w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm rounded-lg outline-none transition-colors ${
-                        isAuthenticated
-                          ? 'text-neutral-400 cursor-not-allowed select-none pr-9'
-                          : 'text-white placeholder:text-neutral-500'
-                      }`}
-                    />
-                    {isAuthenticated && user?.emailVerifiedAt && (
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                        <Check className="w-4 h-4 stroke-[2.5] text-emerald-400" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Phone Number */}
-                <div className="space-y-1.5 text-left">
-                  <label htmlFor="checkout-phone" className="text-xs font-medium text-white block">
-                    Phone Number <span className="text-rose-400">*</span>
+            {/* Form Fields */}
+            <div className="space-y-4">
+              {/* First Name & Last Name */}
+              <div className="grid grid-cols-2 gap-3.5">
+                <div>
+                  <label
+                    htmlFor="checkout-first-name"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                  >
+                    First Name <span className="text-rose-400">*</span>
                   </label>
                   <input
-                    id="checkout-phone"
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm font-mono text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
-                  />
-                </div>
-
-                {/* Company GSTIN */}
-                <div className="space-y-1.5 text-left">
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="checkout-gstin"
-                      className="text-xs font-medium text-white block"
-                    >
-                      Company GSTIN
-                    </label>
-                    <span className="text-[11px] text-[#80828d]">Optional</span>
-                  </div>
-                  <input
-                    id="checkout-gstin"
+                    id="checkout-first-name"
                     type="text"
-                    placeholder="22AAAAA0000A1Z5"
-                    value={gstin}
-                    onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                    className="w-full h-10 px-3 bg-[#1b1c20] border border-white/[0.08] hover:border-white/[0.14] focus:border-white/30 text-sm font-mono uppercase text-white placeholder:text-neutral-500 rounded-lg outline-none transition-colors"
+                    required
+                    placeholder="Ramesh"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="checkout-last-name"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                  >
+                    Last Name <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    id="checkout-last-name"
+                    type="text"
+                    required
+                    placeholder="Kumar"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
                   />
                 </div>
               </div>
 
-              {/* Error Alert Banner */}
-              {checkoutError && (
-                <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium flex items-center justify-center text-center animate-in fade-in">
-                  <span>{checkoutError}</span>
+              {/* Email Address */}
+              <div>
+                <label
+                  htmlFor="checkout-email"
+                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                >
+                  Email Address <span className="text-rose-400">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="checkout-email"
+                    type="email"
+                    required
+                    readOnly={isAuthenticated}
+                    tabIndex={isAuthenticated ? -1 : undefined}
+                    placeholder="engineer@plant.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={`w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors ${
+                      isAuthenticated
+                        ? 'text-[#A1A1AA] cursor-not-allowed select-none pr-10'
+                        : 'text-white placeholder:text-[#71717A]'
+                    }`}
+                  />
+                  {isAuthenticated && user?.emailVerifiedAt && (
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                      <Check className="w-4 h-4 stroke-[2.5] text-emerald-400" />
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {/* Primary Checkout CTA */}
-              <div className="pt-2">
-                {!isAuthenticated ? (
-                  <Link
-                    href="/login?redirect=/checkout"
-                    className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-sm sm:text-[15px] rounded-lg transition-colors flex items-center justify-center cursor-pointer text-center select-none shadow-sm"
-                  >
-                    Sign In to Continue Checkout &rarr;
-                  </Link>
-                ) : !user?.emailVerifiedAt ? (
-                  <button
-                    type="button"
-                    disabled
-                    className="w-full h-11 sm:h-12 px-6 bg-[#1f2023] text-[#80828d] font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-lg opacity-75 cursor-not-allowed flex items-center justify-center text-center select-none border border-white/[0.05]"
-                  >
-                    Verify Email to Enable Payment
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleProceedToPayment}
-                    disabled={quoteLoading || isSubmitting}
-                    className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-black font-semibold text-sm sm:text-[15px] rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer select-none shadow-sm"
-                  >
-                    {isSubmitting || quoteLoading ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-black" />
-                    ) : null}
-                    <span>Proceed to Pay &rarr;</span>
-                  </button>
-                )}
               </div>
 
-              {/* Payment Methods and Security Guarantee */}
-              <div className="-mx-5 sm:-mx-6 border-t border-white/[0.06] pt-4 px-5 sm:px-6 space-y-2.5 text-center">
-                {/* Secured by Razorpay in Center */}
-                <div className="flex items-center justify-center gap-1.5 text-[#c2c4cc] text-xs font-medium">
-                  <span>Secured by</span>
-                  <RazorpayLogo className="h-4 w-auto" />
-                </div>
+              {/* Phone Number */}
+              <div>
+                <label
+                  htmlFor="checkout-phone"
+                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                >
+                  Phone Number <span className="text-rose-400">*</span>
+                </label>
+                <input
+                  id="checkout-phone"
+                  type="tel"
+                  required
+                  placeholder="+91 98765 43210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] tabular-nums font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                />
+              </div>
 
-                {/* Accepted Payment Methods */}
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#80828d]">
-                  Accepted Payment Methods
-                </div>
-
-                {/* Independent Flowing Brand Logos (No White Boxes) */}
-                <div className="flex items-center justify-center gap-6 sm:gap-7 pt-1 pb-0.5 flex-nowrap">
-                  <div
-                    title="Google Pay (GPay)"
-                    className="shrink-0 flex items-center justify-center translate-x-1.5"
+              {/* Company GSTIN */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label
+                    htmlFor="checkout-gstin"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block"
                   >
-                    <GPayLogo className="h-5 sm:h-[22px] w-auto" />
-                  </div>
-                  <div title="Visa" className="shrink-0 flex items-center justify-center">
-                    <VisaLogo className="h-4 sm:h-[18px] w-auto" />
-                  </div>
-                  <div title="Mastercard" className="shrink-0 flex items-center justify-center">
-                    <MastercardLogo className="h-5 sm:h-[22px] w-auto" />
-                  </div>
-                  <div title="Paytm" className="shrink-0 flex items-center justify-center">
-                    <PaytmLogo className="h-4 sm:h-[18px] w-auto" />
-                  </div>
+                    Company GSTIN
+                  </label>
+                  <span className="text-[11.5px] text-[#71717A]">Optional</span>
                 </div>
+                <input
+                  id="checkout-gstin"
+                  type="text"
+                  placeholder="22AAAAA0000A1Z5"
+                  value={gstin}
+                  onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                  className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] uppercase tracking-[0.02em] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                />
               </div>
             </div>
 
-            {/* Terms & Refund Disclaimer */}
-            <div className="pt-1 text-center text-xs text-[#80828d] space-y-1">
-              <p>
-                By completing this payment, you agree to the{' '}
-                <Link href="/terms" className="underline hover:text-white transition-colors">
-                  Terms of Service
-                </Link>{' '}
-                and{' '}
-                <Link href="/refunds" className="underline hover:text-white transition-colors">
-                  Refund Policy
-                </Link>
-                .
-              </p>
-              <p className="text-[11px] text-[#80828d]/80">
-                Need assistance? Contact{' '}
-                <a
-                  href={`mailto:${siteConfig.supportEmail}`}
-                  className="underline hover:text-white transition-colors"
+            {/* Error Alert Banner */}
+            {checkoutError && (
+              <div
+                role="alert"
+                className="p-3.5 rounded-[4px] bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[13.5px] font-normal text-center"
+              >
+                <span>{checkoutError}</span>
+              </div>
+            )}
+
+            {/* Primary Checkout CTA */}
+            <div className="pt-1">
+              {!isAuthenticated ? (
+                <Link
+                  href="/login?redirect=/checkout"
+                  className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer select-none"
                 >
-                  {siteConfig.supportEmail}
-                </a>
-                .
-              </p>
+                  <span>Sign in to continue checkout</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                </Link>
+              ) : !user?.emailVerifiedAt ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full h-11 sm:h-12 px-6 bg-[#222327] text-[#71717A] font-medium text-[13.5px] uppercase tracking-[0.04em] rounded-[5px] opacity-80 cursor-not-allowed flex items-center justify-center text-center select-none border border-white/10"
+                >
+                  Verify email to enable payment
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleProceedToPayment}
+                  disabled={quoteLoading || isSubmitting}
+                  className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer select-none"
+                >
+                  {isSubmitting || quoteLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0A]" />
+                      <span>Processing</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Proceed to pay</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {/* Payment Methods & Security Guarantee */}
+            <div className="border-t border-white/15 pt-5 space-y-4 text-center select-none">
+              <div className="flex items-center justify-center gap-1.5 text-[#A1A1AA] text-[12.5px] font-medium">
+                <span>Secured by</span>
+                <RazorpayLogo className="h-4 w-auto" />
+              </div>
+
+              <div className="flex items-center justify-center gap-6 sm:gap-7 pt-1 flex-nowrap">
+                <div
+                  title="Google Pay (GPay)"
+                  className="shrink-0 flex items-center justify-center translate-x-1.5"
+                >
+                  <GPayLogo className="h-5 sm:h-[22px] w-auto" />
+                </div>
+                <div title="Visa" className="shrink-0 flex items-center justify-center">
+                  <VisaLogo className="h-4 sm:h-[18px] w-auto" />
+                </div>
+                <div title="Mastercard" className="shrink-0 flex items-center justify-center">
+                  <MastercardLogo className="h-5 sm:h-[22px] w-auto" />
+                </div>
+                <div title="Paytm" className="shrink-0 flex items-center justify-center">
+                  <PaytmLogo className="h-4 sm:h-[18px] w-auto" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1384,30 +1374,18 @@ function CheckoutContent() {
 }
 
 export default function CheckoutPage() {
-  // Sync document background to dark theme so split layout renders seamlessly
-  useEffect(() => {
-    document.documentElement.style.backgroundColor = '#000000';
-    document.body.style.backgroundColor = '#000000';
-    return () => {
-      document.documentElement.style.backgroundColor = '';
-      document.body.style.backgroundColor = '';
-    };
-  }, []);
-
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden bg-black font-reddit selection:bg-white selection:text-black">
-      <Suspense
-        fallback={
-          <div className="w-full h-full flex flex-col items-center justify-center space-y-4 bg-black">
-            <Loader2 className="w-8 h-8 animate-spin text-white/80" />
-            <p className="text-xs font-mono tracking-wider uppercase text-[#c2c4cc]">
-              Loading Checkout Session...
-            </p>
-          </div>
-        }
-      >
-        <CheckoutContent />
-      </Suspense>
-    </div>
+    <Suspense
+      fallback={
+        <div className="min-h-[100dvh] w-full bg-[#18181B] text-white flex flex-col items-center justify-center space-y-4 font-reddit select-none">
+          <Loader2 className="w-7 h-7 animate-spin text-white/80" />
+          <p className="text-[12px] tracking-[0.05em] uppercase text-[#A1A1AA]">
+            Loading checkout session
+          </p>
+        </div>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

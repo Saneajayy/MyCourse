@@ -10,7 +10,7 @@ import { siteConfig } from '../../config/site';
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 const INPUT_CLASS =
-  'w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]';
+  'w-full h-11 px-3.5 bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]';
 
 function LoginForm() {
   const router = useRouter();
@@ -89,26 +89,28 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative w-full max-w-[420px] text-left">
-      {/* Floating Error ToastTab above the form — outside space-y-6 so zero layout shift */}
+    <div className="relative w-full max-w-[440px] text-left">
+      {/* Floating Error ToastTab above the box — outside space-y-6 so zero layout shift */}
       <ToastTab
         message={errorMsg}
         onDismiss={() => setErrorMsg(null)}
         className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 z-20"
       />
 
-      <div className="w-full space-y-6">
-        {/* Header */}
-        <div className="text-center">
-          <h1 className="text-[28px] sm:text-[34px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
-            Sign in to your account.
-          </h1>
-        </div>
+      <div className="text-center mb-7">
+        <h1 className="text-[28px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
+          Welcome Back
+        </h1>
+        <p className="mt-1.5 text-[14.5px] text-[#52525B] font-normal leading-relaxed">
+          Please enter your account details below.
+        </p>
+      </div>
 
+      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
         {/* Password Updated Banner */}
         {searchParams.get('message') === 'password-changed' && !errorMsg && (
-          <div className="p-3.5 rounded-[4px] border border-emerald-500/25 bg-emerald-500/10 text-emerald-300 text-[13.5px] font-normal flex items-center gap-2.5">
-            <Check className="w-4 h-4 text-emerald-400 shrink-0 stroke-[2.25]" />
+          <div className="p-3.5 rounded-[4px] border border-emerald-200 bg-emerald-50 text-emerald-800 text-[13.5px] font-normal flex items-center gap-2.5">
+            <Check className="w-4 h-4 text-emerald-600 shrink-0 stroke-[2.25]" />
             <span>Password updated successfully. Please sign in with your new password.</span>
           </div>
         )}
@@ -117,10 +119,10 @@ function LoginForm() {
         <a
           href={`${siteConfig.urls.api}/api/v1/auth/google`}
           onClick={handleGoogleAuth}
-          className="w-full h-11 rounded-[5px] border border-white/15 hover:border-white/25 bg-[#222327] hover:bg-[#2A2B30] active:bg-[#2F3036] text-white font-medium text-[14.5px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+          className="w-full h-11 rounded-[5px] border-[0.5px] border-black/25 hover:border-black/40 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] font-medium text-[14.5px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
         >
           {isGoogleLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-white" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#0033FF]" />
           ) : (
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -144,10 +146,10 @@ function LoginForm() {
           <span>{isGoogleLoading ? 'Connecting to Google' : 'Continue with Google'}</span>
         </a>
 
-        {/* 2. Hairline OR Divider */}
-        <div className="relative flex items-center justify-center">
-          <div className="w-full border-t border-white/15" />
-          <span className="absolute bg-[#18181B] px-3 text-[11px] uppercase tracking-[0.06em] text-[#71717A]">
+        {/* 2. Edge-to-Edge Hairline OR Divider Touching Box Sides */}
+        <div className="relative -mx-6 sm:-mx-8 flex items-center justify-center">
+          <div className="w-full border-t-[0.5px] border-black/25" />
+          <span className="absolute bg-white px-3 text-[11px] uppercase tracking-[0.06em] text-[#71717A]">
             or
           </span>
         </div>
@@ -157,7 +159,7 @@ function LoginForm() {
           <div>
             <label
               htmlFor="login-email"
-              className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+              className="text-[13px] font-medium text-[#18181B] block mb-2"
             >
               Email Address
             </label>
@@ -177,13 +179,13 @@ function LoginForm() {
             <div className="flex items-center justify-between mb-2">
               <label
                 htmlFor="login-password"
-                className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block"
+                className="text-[13px] font-medium text-[#18181B] block"
               >
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-[12.5px] text-[#A1A1AA] hover:text-white transition-colors"
+                className="text-[12.5px] text-[#0033FF] hover:opacity-80 transition-opacity"
               >
                 Forgot password?
               </Link>
@@ -202,7 +204,7 @@ function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-white transition-colors p-1 focus:outline-none cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0A0A0A] transition-colors p-1 focus:outline-none cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -218,16 +220,16 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 rounded-[5px] bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full h-11 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0A]" aria-hidden="true" />
-                  <span>Signing in</span>
+                  <Loader2 className="w-4 h-4 animate-spin text-white" aria-hidden="true" />
+                  <span>Logging in</span>
                 </>
               ) : (
                 <>
-                  <span>Sign in</span>
+                  <span>Log in</span>
                   <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                 </>
               )}
@@ -236,15 +238,15 @@ function LoginForm() {
         </form>
 
         {/* Create Account Link */}
-        <div className="text-[14px] text-[#A1A1AA] text-center">
+        <div className="text-[14px] text-[#52525B] text-center">
           New here?{' '}
           <Link
             href={
               redirectUrl ? `/register?redirect=${encodeURIComponent(redirectUrl)}` : '/register'
             }
-            className="inline-flex items-center gap-1 text-white font-medium hover:opacity-80 transition-opacity ml-1"
+            className="inline-flex items-center gap-1 text-[#0033FF] font-medium hover:opacity-80 transition-opacity ml-1"
           >
-            <span className="underline underline-offset-[3px] decoration-white/60">
+            <span className="underline underline-offset-[3px] decoration-[#0033FF]/70">
               Create an account
             </span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -257,9 +259,9 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none">
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
         <Image
           src="/fractal-glass-5.jpg"
           alt=""
@@ -282,36 +284,36 @@ export default function LoginPage() {
             className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
         </div>
       </div>
 
-      {/* Right Split Panel: Charcoal Dark Sign-In Form */}
-      <div className="min-h-screen flex flex-col bg-[#18181B] font-reddit">
+      {/* Right Split Panel: Crisp White Sign-In Form */}
+      <div className="min-h-[100dvh] flex flex-col bg-white font-geom">
         {/* Top Navigation Row (Mobile Logo + Back to Home) */}
-        <div className="px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between select-none">
+        <div className="px-5 py-4 sm:px-8 sm:py-5 flex items-center justify-between select-none">
           <Link
             href="/"
-            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-[#0033FF] hover:opacity-90 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
 
           <Link
             href="/"
-            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors ml-auto"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] hover:text-[#0033FF] transition-colors ml-auto"
           >
             <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span>Back to home</span>
@@ -319,11 +321,11 @@ export default function LoginPage() {
         </div>
 
         {/* Centered Form Container */}
-        <div className="flex-1 px-6 pb-12 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-center">
+        <div className="flex-1 px-6 pb-8 sm:px-10 sm:pb-12 lg:px-14 xl:px-16 flex items-center justify-center">
           <Suspense
             fallback={
-              <div className="uppercase text-[12px] tracking-[0.05em] text-[#A1A1AA]">
-                Loading sign in...
+              <div className="uppercase text-[12px] tracking-[0.05em] text-[#71717A]">
+                Loading sign in
               </div>
             }
           >

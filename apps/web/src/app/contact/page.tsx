@@ -283,7 +283,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="h-11 px-7 rounded-[5px] bg-[#0033FF] hover:bg-[#0029CC] active:bg-[#0022AA] text-white font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 select-none"
+                      className="h-11 px-7 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 select-none"
                     >
                       {isLoading ? (
                         <>

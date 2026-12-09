@@ -223,8 +223,8 @@ function VerifyEmailForm() {
   const isComplete = digits.every((d) => d.length === 1);
 
   return (
-    <div className="relative w-full max-w-[420px] text-left">
-      {/* Floating ToastTabs outside space-y-6 — zero layout shift */}
+    <div className="relative w-full max-w-[440px] text-left">
+      {/* Floating ToastTabs outside the block — zero layout shift */}
       <ToastTab
         message={errorMessage}
         onDismiss={() => setErrorMessage('')}
@@ -238,44 +238,47 @@ function VerifyEmailForm() {
         className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 z-20"
       />
 
-      <div className="w-full space-y-6">
-        {/* Header */}
-        <div className="space-y-2.5 text-center">
-          <h1 className="text-[28px] sm:text-[34px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
-            Verify your email.
-          </h1>
-          <div className="text-[14px] text-[#A1A1AA] leading-relaxed">
-            <span>Enter the 6-digit code sent to </span>
-            {isEditingEmail ? (
-              <div className="flex items-center justify-center gap-2 mt-3 w-full">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="engineer@plant.com"
-                  className="flex-1 max-w-[260px] h-10 px-3 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 text-[14px] text-white placeholder:text-[#71717A] rounded-[4px] outline-none transition-colors"
-                  autoFocus
-                />
-                <button
-                  type="button"
-                  onClick={() => setIsEditingEmail(false)}
-                  className="h-10 px-4 bg-white hover:bg-neutral-200 text-[#0A0A0A] text-[13.5px] font-medium rounded-[4px] transition-colors cursor-pointer"
-                >
-                  Save
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setIsEditingEmail(true)}
-                className="text-white font-medium hover:opacity-80 transition-opacity cursor-pointer"
-                title="Click to edit email"
-              >
-                {email || 'your email address'}
-              </button>
-            )}
+      {/* Centered Heading & Subtitle Above Box */}
+      <div className="text-center mb-7">
+        <h1 className="text-[28px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
+          Enter code
+        </h1>
+        <p className="mt-1.5 text-[14.5px] text-[#52525B] font-normal leading-relaxed">
+          We have sent a code to verify your email.{' '}
+          {!isEditingEmail && (
+            <button
+              type="button"
+              onClick={() => setIsEditingEmail(true)}
+              className="text-[#0033FF] font-medium underline underline-offset-[3px] decoration-[#0033FF]/70 hover:opacity-80 transition-opacity cursor-pointer"
+            >
+              Edit
+            </button>
+          )}
+        </p>
+      </div>
+
+      {/* Crisp White Swiss Box */}
+      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 space-y-6">
+        {/* Inline Email Editor (shown when Edit clicked or navigated without email) */}
+        {isEditingEmail && (
+          <div className="flex items-center gap-2 w-full">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="engineer@plant.com"
+              className="flex-1 h-11 px-3.5 bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] text-[14.5px] text-[#0A0A0A] placeholder:text-[#A1A1AA] rounded-[4px] outline-none transition-colors"
+              autoFocus
+            />
+            <button
+              type="button"
+              onClick={() => setIsEditingEmail(false)}
+              className="h-11 px-4 bg-[#0A0A0A] hover:bg-neutral-800 text-white text-[14px] font-medium rounded-[4px] transition-colors cursor-pointer shrink-0"
+            >
+              Save
+            </button>
           </div>
-        </div>
+        )}
 
         {/* 6 Digit OTP Form */}
         <form onSubmit={handleManualSubmit} className="space-y-5">
@@ -296,7 +299,7 @@ function VerifyEmailForm() {
                 onChange={(e) => handleDigitChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 disabled={status === 'verifying' || status === 'success'}
-                className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-white bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[5px] outline-none transition-colors disabled:opacity-50 select-none"
+                className="w-full h-14 sm:h-[58px] text-center text-[22px] sm:text-[24px] font-semibold tabular-nums text-[#0A0A0A] bg-white border-[0.5px] border-black/25 hover:border-black/40 focus:border-[#0033FF] rounded-[4px] outline-none transition-colors disabled:opacity-50 select-none"
                 aria-label={`Digit ${index + 1}`}
               />
             ))}
@@ -305,16 +308,16 @@ function VerifyEmailForm() {
           <button
             type="submit"
             disabled={!isComplete || status === 'verifying' || status === 'success'}
-            className="w-full h-11 rounded-[5px] bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+            className="w-full h-11 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {status === 'verifying' ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0A]" aria-hidden="true" />
+                <Loader2 className="w-4 h-4 animate-spin text-white" aria-hidden="true" />
                 <span>Verifying</span>
               </>
             ) : status === 'success' ? (
               <>
-                <Check className="w-4 h-4 stroke-[2.5] text-emerald-600" aria-hidden="true" />
+                <Check className="w-4 h-4 stroke-[2.5] text-emerald-400" aria-hidden="true" />
                 <span>Verified</span>
               </>
             ) : (
@@ -326,39 +329,25 @@ function VerifyEmailForm() {
           </button>
         </form>
 
-        {/* Resend & Wrong Account Links */}
-        <div className="space-y-2.5 text-center text-[14px]">
-          <div className="text-[#A1A1AA]">
-            Didn&apos;t receive the code?{' '}
-            {resendCooldown > 0 ? (
-              <span className="text-[#71717A] tabular-nums ml-1">Resend in {resendCooldown}s</span>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResendOtp}
-                disabled={isResending}
-                className="inline-flex items-center gap-1.5 text-white font-medium hover:opacity-80 transition-opacity ml-1 cursor-pointer"
-              >
-                {isResending && <RotateCw className="w-3.5 h-3.5 animate-spin text-white" />}
-                <span className="underline underline-offset-[3px] decoration-white/60">
-                  Resend code
-                </span>
-              </button>
-            )}
-          </div>
-
-          <div className="text-[#71717A]">
-            Wrong email?{' '}
-            <Link
-              href="/register"
-              className="inline-flex items-center gap-1 text-white font-medium hover:opacity-80 transition-opacity ml-1"
+        {/* Single Clean Resend Line */}
+        <div className="text-center text-[14px] text-[#52525B]">
+          Didn&apos;t receive the code?{' '}
+          {resendCooldown > 0 ? (
+            <span className="text-[#71717A] tabular-nums ml-1">Resend in {resendCooldown}s</span>
+          ) : (
+            <button
+              type="button"
+              onClick={handleResendOtp}
+              disabled={isResending}
+              className="inline-flex items-center gap-1 text-[#0033FF] font-medium hover:opacity-80 transition-opacity ml-1 cursor-pointer"
             >
-              <span className="underline underline-offset-[3px] decoration-white/60">
-                Try another email
+              {isResending && <RotateCw className="w-3.5 h-3.5 animate-spin text-[#0033FF]" />}
+              <span className="underline underline-offset-[3px] decoration-[#0033FF]/70">
+                Resend code
               </span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-            </Link>
-          </div>
+              {!isResending && <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />}
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -367,9 +356,9 @@ function VerifyEmailForm() {
 
 export default function VerifyEmailPage() {
   return (
-    <div className="min-h-screen w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none">
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
         <Image
           src="/fractal-glass-5.jpg"
           alt=""
@@ -389,53 +378,49 @@ export default function VerifyEmailPage() {
         <div className="relative z-10">
           <Link
             href="/"
-            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white hover:opacity-85 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
         </div>
       </div>
 
-      {/* Right Split Panel: Charcoal Dark OTP Verification Form */}
-      <div className="min-h-screen flex flex-col bg-[#18181B] font-reddit">
-        {/* Top Navigation Row (Mobile Logo + Back to Sign In) */}
-        <div className="px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between select-none">
+      {/* Right Split Panel: Crisp White OTP Verification Form */}
+      <div className="min-h-[100dvh] flex flex-col bg-white font-geom">
+        {/* Top Navigation Row (Mobile Logo + Back to Log In) */}
+        <div className="px-5 py-4 sm:px-8 sm:py-5 flex items-center justify-between select-none">
           <Link
             href="/"
-            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-[#0033FF] hover:opacity-90 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
 
           <Link
             href="/login"
-            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors ml-auto"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] hover:text-[#0033FF] transition-colors ml-auto"
           >
             <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Back to sign in</span>
+            <span>Back to log in</span>
           </Link>
         </div>
 
         {/* Centered OTP Container */}
-        <div className="flex-1 px-6 pb-12 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-center">
+        <div className="flex-1 px-6 pb-8 sm:px-10 sm:pb-12 lg:px-14 xl:px-16 flex items-center justify-center">
           <Suspense
-            fallback={
-              <div className="uppercase text-[12px] tracking-[0.05em] text-[#A1A1AA]">
-                Loading verification
-              </div>
-            }
+            fallback={<div className="text-[13px] text-[#71717A]">Loading verification</div>}
           >
             <VerifyEmailForm />
           </Suspense>

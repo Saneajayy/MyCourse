@@ -10,15 +10,19 @@ import { AlertCircle, ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 
 function CallbackLoadingState() {
   return (
-    <div className="w-full max-w-[420px] text-center space-y-4">
-      <Loader2 className="w-7 h-7 animate-spin text-white mx-auto" aria-hidden="true" />
-      <div className="space-y-1.5">
-        <h1 className="text-[24px] sm:text-[28px] font-medium text-white tracking-[-0.025em] leading-[1.15]">
-          Signing in with Google.
+    <div className="w-full max-w-[440px]">
+      <div className="text-center mb-7">
+        <h1 className="text-[28px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
+          Logging in
         </h1>
-        <p className="text-[14px] text-[#A1A1AA] leading-relaxed">
-          Just a moment while we complete your session.
+        <p className="mt-1.5 text-[14.5px] text-[#52525B] font-normal leading-relaxed">
+          Completing your Google sign-in.
         </p>
+      </div>
+
+      <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-8 text-center space-y-3">
+        <Loader2 className="w-6 h-6 animate-spin text-[#0A0A0A] mx-auto" aria-hidden="true" />
+        <p className="text-[14px] text-[#52525B]">Just a moment while we open your account</p>
       </div>
     </div>
   );
@@ -40,7 +44,7 @@ function AuthCallbackContent() {
     }
 
     if (!token) {
-      setError('Missing authentication token. Please try signing in again.');
+      setError('Missing authentication token. Please try logging in again.');
       return;
     }
 
@@ -78,22 +82,23 @@ function AuthCallbackContent() {
 
   if (error) {
     return (
-      <div className="w-full max-w-[420px] text-center space-y-5">
-        <div className="w-11 h-11 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 mx-auto flex items-center justify-center">
-          <AlertCircle className="w-5 h-5 stroke-[2]" />
-        </div>
-        <div className="space-y-2">
-          <h1 className="text-[28px] sm:text-[32px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
-            Authentication failed.
+      <div className="w-full max-w-[440px]">
+        <div className="text-center mb-7">
+          <h1 className="text-[28px] sm:text-[34px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
+            Authentication Failed
           </h1>
-          <p className="text-[14px] text-[#A1A1AA] leading-relaxed">{error}</p>
+          <p className="mt-1.5 text-[14.5px] text-[#52525B] font-normal leading-relaxed">{error}</p>
         </div>
-        <div className="pt-1">
+
+        <div className="w-full bg-white border-[0.5px] border-black/25 rounded-[4px] p-6 sm:p-8 text-center space-y-5">
+          <div className="w-11 h-11 rounded-full bg-red-50 border border-red-200 text-red-600 mx-auto flex items-center justify-center">
+            <AlertCircle className="w-5 h-5 stroke-[2]" />
+          </div>
           <Link
             href="/login"
-            className="w-full h-11 rounded-[5px] bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full h-11 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <span>Return to sign in</span>
+            <span>Return to log in</span>
             <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           </Link>
         </div>
@@ -106,9 +111,9 @@ function AuthCallbackContent() {
 
 export default function AuthCallbackPage() {
   return (
-    <div className="min-h-screen w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* Left Split Panel (Desktop): Full-Bleed Fractal Glass with White Logo Top-Left */}
-      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none">
+      <div className="hidden lg:flex lg:flex-col relative overflow-hidden border-r-[0.5px] border-black/25 p-6 xl:p-7 select-none">
         <Image
           src="/fractal-glass-5.jpg"
           alt=""
@@ -128,47 +133,47 @@ export default function AuthCallbackPage() {
         <div className="relative z-10">
           <Link
             href="/"
-            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white hover:opacity-85 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
         </div>
       </div>
 
-      {/* Right Split Panel: Charcoal Dark OAuth Callback State */}
-      <div className="min-h-screen flex flex-col bg-[#18181B] font-reddit">
-        {/* Top Navigation Row (Mobile Logo + Back to Sign In) */}
-        <div className="px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between select-none">
+      {/* Right Split Panel: Crisp White OAuth Callback State */}
+      <div className="min-h-[100dvh] flex flex-col bg-white font-geom">
+        {/* Top Navigation Row (Mobile Logo + Back to Log In) */}
+        <div className="px-5 py-4 sm:px-8 sm:py-5 flex items-center justify-between select-none">
           <Link
             href="/"
-            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="lg:hidden font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-[#0033FF] hover:opacity-90 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
 
           <Link
             href="/login"
-            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors ml-auto"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#52525B] hover:text-[#0033FF] transition-colors ml-auto"
           >
             <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Back to sign in</span>
+            <span>Back to log in</span>
           </Link>
         </div>
 
         {/* Centered Callback Status Container */}
-        <div className="flex-1 px-6 pb-12 sm:px-10 lg:px-14 xl:px-16 flex items-center justify-center">
+        <div className="flex-1 px-6 pb-8 sm:px-10 sm:pb-12 lg:px-14 xl:px-16 flex items-center justify-center">
           <Suspense fallback={<CallbackLoadingState />}>
             <AuthCallbackContent />
           </Suspense>

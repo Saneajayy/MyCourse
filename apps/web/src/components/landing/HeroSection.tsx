@@ -30,7 +30,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
           {/* Watch preview — intentionally unrouted for now */}
           <button
             type="button"
-            className="h-9 sm:h-[44px] md:h-[46px] px-4 sm:px-6 md:px-7 rounded-[5px] bg-[#0033FF] hover:bg-[#0029CC] active:bg-[#0022AA] text-white font-medium text-[13.5px] sm:text-[16px] md:text-[18px] tracking-[-0.01em] inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap"
+            className="h-9 sm:h-[44px] md:h-[46px] px-4 sm:px-6 md:px-7 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[13.5px] sm:text-[16px] md:text-[18px] tracking-[-0.01em] inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Watch preview</span>
             <ArrowRight
