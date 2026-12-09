@@ -309,7 +309,7 @@ export default function RegisterPage() {
         </div>
 
         {/* Centered Form Container */}
-        <div className="flex-1 px-6 pt-5 pb-8 sm:px-10 sm:pt-10 sm:pb-12 lg:px-14 xl:px-16 lg:py-0 flex items-start lg:items-center justify-center">
+        <div className="flex-1 px-6 py-6 sm:px-10 sm:py-8 lg:px-14 xl:px-16 lg:py-0 flex items-center justify-center">
           <Suspense
             fallback={<div className="text-[13px] text-[#71717A]">Loading registration</div>}
           >
