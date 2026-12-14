@@ -27,6 +27,8 @@ function ForgotPasswordContent() {
   const [isResending, setIsResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState<number>(initialStep === 'otp' ? 60 : 0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const isVerifyingRef = useRef(false);
@@ -60,7 +62,11 @@ function ForgotPasswordContent() {
     try {
       await apiClient('/auth/forgot-password', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          website: website.trim(),
+          formLoadedAt,
+        }),
         skipAuth: true,
       });
 
@@ -202,7 +208,11 @@ function ForgotPasswordContent() {
     try {
       await apiClient('/auth/forgot-password', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          website: website.trim(),
+          formLoadedAt,
+        }),
         skipAuth: true,
       });
 
@@ -243,6 +253,18 @@ function ForgotPasswordContent() {
 
           <div className="w-full bg-white border border-black/15 rounded-[4px] p-6 sm:p-8 space-y-6">
             <form onSubmit={handleSendCode} className="space-y-4">
+              <div hidden className="hidden" aria-hidden="true">
+                <label htmlFor="forgot-website">Website</label>
+                <input
+                  id="forgot-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div>
                 <label
                   htmlFor="forgot-email"

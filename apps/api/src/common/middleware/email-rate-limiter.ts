@@ -28,7 +28,7 @@ const DEFAULT_CONFIG: Required<EmailRateLimitConfig> = {
 export async function assertEmailRateLimit(
   email: string,
   ip: string,
-  action: 'resend_verification' | 'forgot_password',
+  action: 'register' | 'resend_verification' | 'forgot_password',
   customConfig?: EmailRateLimitConfig,
 ): Promise<void> {
   const config = { ...DEFAULT_CONFIG, ...customConfig };
@@ -108,6 +108,35 @@ export async function assertEmailRateLimit(
   } catch (err) {
     if (err instanceof RateLimitError) throw err;
     logger.error({ err }, 'Error in assertEmailRateLimit');
+  }
+}
+
+/**
+ * Per-email short-window cooldown check to stop rapid duplicate auth emails (email bombing).
+ */
+export async function isEmailInAuthCooldown(
+  email: string,
+  scope: 'register_notice' | 'forgot_password',
+): Promise<boolean> {
+  const key = `rl_auth_cooldown:${scope}:${email.trim().toLowerCase()}`;
+  try {
+    const val = await redisClient.get(key);
+    return Boolean(val);
+  } catch {
+    return false;
+  }
+}
+
+export async function markEmailAuthCooldown(
+  email: string,
+  scope: 'register_notice' | 'forgot_password',
+  ttlSeconds = 55,
+): Promise<void> {
+  const key = `rl_auth_cooldown:${scope}:${email.trim().toLowerCase()}`;
+  try {
+    await redisClient.set(key, '1', 'EX', ttlSeconds);
+  } catch {
+    // ignore cache failure
   }
 }
 

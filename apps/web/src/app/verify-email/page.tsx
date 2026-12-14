@@ -32,6 +32,7 @@ function VerifyEmailForm() {
   const [infoMessage, setInfoMessage] = useState<string>('');
   const [resendCooldown, setResendCooldown] = useState<number>(initialEmail ? 60 : 0);
   const [isResending, setIsResending] = useState<boolean>(false);
+  const [formLoadedAt] = useState(() => Date.now());
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const isVerifyingRef = useRef(false);
@@ -205,7 +206,7 @@ function VerifyEmailForm() {
     try {
       await apiClient<{ message: string }>('/auth/resend-otp', {
         method: 'POST',
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), website: '', formLoadedAt }),
         skipAuth: true,
       });
 

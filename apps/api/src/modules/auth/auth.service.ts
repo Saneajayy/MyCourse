@@ -16,10 +16,15 @@ import {
 } from '../../common/crypto/tokens.js';
 import { signAccessToken, signTemp2FAToken, verifyTemp2FAToken } from '../../common/crypto/jwt.js';
 import { emailService } from '../../common/email/email.service.js';
-import { assertEmailRateLimit } from '../../common/middleware/email-rate-limiter.js';
+import {
+  assertEmailRateLimit,
+  isEmailInAuthCooldown,
+  markEmailAuthCooldown,
+} from '../../common/middleware/email-rate-limiter.js';
 import { auditService } from '../audit/audit.service.js';
 import { lockoutService } from '../../common/middleware/lockout.js';
 import { validatePasswordStrength } from '../../common/security/common-passwords.js';
+import { evaluateAuthBotCheck } from '../../common/security/bot-guard.js';
 import { logger } from '../../common/logger/logger.js';
 import {
   BadRequestError,
@@ -141,10 +146,41 @@ export class AuthService {
     ip?: string,
     userAgent?: string,
   ): Promise<{ message: string; user?: UserSummary }> {
+    const genericMessage =
+      'If this email is not already registered, a verification link has been sent. Please check your inbox.';
+
+    // Anti-bot filter: silently drop automated form bots & Tor email-bombing scripts
+    const botCheck = evaluateAuthBotCheck({
+      email: input.email,
+      name: input.name,
+      website: input.website,
+      formLoadedAt: input.formLoadedAt,
+      userAgent,
+      requireFormTiming: env.NODE_ENV === 'production',
+      nowMs: this.getNow().getTime(),
+    });
+
+    if (botCheck.isBot) {
+      logger.warn(
+        { reason: botCheck.reason, ip, email: input.email, name: input.name, userAgent },
+        'Blocked automated bot registration attempt',
+      );
+      await hashPassword(input.password);
+      return { message: genericMessage };
+    }
+
     // B2: Reject common or guessable passwords
     validatePasswordStrength(input.password);
 
     const normalizedEmail = input.email.trim().toLowerCase();
+
+    const isSuppressed = await prisma.emailSuppression.findUnique({
+      where: { email: normalizedEmail },
+    });
+    if (isSuppressed) {
+      await hashPassword(input.password);
+      return { message: genericMessage };
+    }
 
     const existingUser = await prisma.user.findUnique({
       where: { email: normalizedEmail },
@@ -154,8 +190,12 @@ export class AuthService {
       // F1: Equalize timing with new-registration path by running argon2 hash
       await hashPassword(input.password);
 
-      // B7: Zero email enumeration - notify owner without revealing existence to caller
-      await emailService.sendAccountExistsEmail(existingUser.email, existingUser.name);
+      // B7: Only send "account exists" notice to verified owners outside cooldown window
+      const inCooldown = await isEmailInAuthCooldown(normalizedEmail, 'register_notice');
+      if (existingUser.emailVerifiedAt !== null && !inCooldown) {
+        await emailService.sendAccountExistsEmail(existingUser.email, existingUser.name);
+        await markEmailAuthCooldown(normalizedEmail, 'register_notice', 900);
+      }
 
       await auditService.log({
         actorUserId: existingUser.id,
@@ -165,14 +205,14 @@ export class AuthService {
         ipAddress: ip,
         userAgent,
         afterState: {
-          notice: 'Registration attempted for existing account. Owner notified.',
+          notice:
+            existingUser.emailVerifiedAt !== null
+              ? 'Registration attempted for existing account. Owner notified.'
+              : 'Registration attempted for existing unverified account. Duplicate notice suppressed.',
         },
       });
 
-      return {
-        message:
-          'If this email is not already registered, a verification link has been sent. Please check your inbox.',
-      };
+      return { message: genericMessage };
     }
 
     const passwordHash = await hashPassword(input.password);
@@ -209,6 +249,7 @@ export class AuthService {
 
     // Send verification email via transactional queue with OTP
     await emailService.sendVerificationEmail(user.email, user.name, rawVerificationToken);
+    await markEmailAuthCooldown(normalizedEmail, 'register_notice', 90);
 
     await auditService.log({
       actorUserId: user.id,
@@ -220,10 +261,7 @@ export class AuthService {
       afterState: { email: user.email, name: user.name },
     });
 
-    return {
-      message:
-        'If this email is not already registered, a verification link has been sent. Please check your inbox.',
-    };
+    return { message: genericMessage };
   }
 
   /**
@@ -777,11 +815,34 @@ export class AuthService {
    * Forgot password flow - generic response to prevent user enumeration
    */
   public async forgotPassword(
-    email: string,
+    input: { email: string; website?: string; formLoadedAt?: number } | string,
     ip?: string,
     userAgent?: string,
   ): Promise<{ message: string }> {
-    const normalizedEmail = email.trim().toLowerCase();
+    const genericMessage =
+      'If an account exists with that email address, password reset instructions have been sent.';
+    const rawEmail = typeof input === 'string' ? input : input.email;
+    const website = typeof input === 'string' ? undefined : input.website;
+    const formLoadedAt = typeof input === 'string' ? undefined : input.formLoadedAt;
+
+    const botCheck = evaluateAuthBotCheck({
+      email: rawEmail,
+      website,
+      formLoadedAt,
+      userAgent,
+      requireFormTiming: env.NODE_ENV === 'production',
+      nowMs: this.getNow().getTime(),
+    });
+
+    if (botCheck.isBot) {
+      logger.warn(
+        { reason: botCheck.reason, ip, email: rawEmail, userAgent },
+        'Blocked automated bot forgot-password attempt',
+      );
+      return { message: genericMessage };
+    }
+
+    const normalizedEmail = rawEmail.trim().toLowerCase();
 
     // Rate-limit per account, per IP, globally
     await assertEmailRateLimit(normalizedEmail, ip || '127.0.0.1', 'forgot_password');
@@ -791,11 +852,7 @@ export class AuthService {
       where: { email: normalizedEmail },
     });
     if (isSuppressed) {
-      // Return zero enumeration response immediately without sending
-      return {
-        message:
-          'If an account exists with that email address, password reset instructions have been sent.',
-      };
+      return { message: genericMessage };
     }
 
     const user = await prisma.user.findUnique({
@@ -803,6 +860,20 @@ export class AuthService {
     });
 
     if (user && user.status !== UserStatus.BANNED) {
+      // Stop the register -> 3s -> forgot-password email-bombing combo on fresh unverified signups
+      const ageMs = this.getNow().getTime() - user.createdAt.getTime();
+      if (user.emailVerifiedAt === null && ageMs < 15 * 60 * 1000) {
+        logger.warn(
+          { email: normalizedEmail, ip, ageMs },
+          'Suppressed password reset email for fresh unverified registration',
+        );
+        return { message: genericMessage };
+      }
+
+      if (await isEmailInAuthCooldown(normalizedEmail, 'forgot_password')) {
+        return { message: genericMessage };
+      }
+
       const rawOtp = generateNumericOtp(6);
       const tokenHash = hashToken(`${normalizedEmail}:${rawOtp}`);
       const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 mins
@@ -825,6 +896,7 @@ export class AuthService {
       });
 
       await emailService.sendPasswordResetEmail(user.email, user.name, rawOtp, user.id);
+      await markEmailAuthCooldown(normalizedEmail, 'forgot_password', 55);
 
       await auditService.log({
         actorUserId: user.id,
@@ -838,10 +910,7 @@ export class AuthService {
     }
 
     // Always return identical message regardless of whether the email was found
-    return {
-      message:
-        'If an account exists with that email address, password reset instructions have been sent.',
-    };
+    return { message: genericMessage };
   }
 
   /**
@@ -1290,8 +1359,32 @@ export class AuthService {
   /**
    * Public (unauthenticated) endpoint for resending OTP by email
    */
-  public async resendOtp(email: string, ip?: string): Promise<{ message: string }> {
-    const normalizedEmail = email.trim().toLowerCase();
+  public async resendOtp(
+    input: { email: string; website?: string; formLoadedAt?: number } | string,
+    ip?: string,
+    userAgent?: string,
+  ): Promise<{ message: string }> {
+    const genericMessage = 'If an account exists, a new verification code has been sent.';
+    const rawEmail = typeof input === 'string' ? input : input.email;
+    const website = typeof input === 'string' ? undefined : input.website;
+    const formLoadedAt = typeof input === 'string' ? undefined : input.formLoadedAt;
+
+    const botCheck = evaluateAuthBotCheck({
+      email: rawEmail,
+      website,
+      formLoadedAt,
+      userAgent,
+      nowMs: this.getNow().getTime(),
+    });
+    if (botCheck.isBot) {
+      logger.warn(
+        { reason: botCheck.reason, ip, email: rawEmail, userAgent },
+        'Blocked automated bot resend-otp attempt',
+      );
+      return { message: genericMessage };
+    }
+
+    const normalizedEmail = rawEmail.trim().toLowerCase();
 
     // Rate-limit resend verification per email, per IP
     await assertEmailRateLimit(normalizedEmail, ip || '127.0.0.1', 'resend_verification');

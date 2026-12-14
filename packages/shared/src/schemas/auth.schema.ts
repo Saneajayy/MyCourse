@@ -14,6 +14,8 @@ export const registerSchema = z
       .regex(/^[0-9+ -]{10,15}$/, 'Invalid phone number format')
       .optional()
       .nullable(),
+    website: z.string().max(500).optional(),
+    formLoadedAt: z.number().int().optional(),
   })
   .strict();
 
@@ -43,6 +45,8 @@ export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
 export const resendOtpSchema = z
   .object({
     email: z.string().trim().email('Invalid email address'),
+    website: z.string().max(500).optional(),
+    formLoadedAt: z.number().int().optional(),
   })
   .strict();
 
@@ -51,6 +55,8 @@ export type ResendOtpInput = z.infer<typeof resendOtpSchema>;
 export const forgotPasswordSchema = z
   .object({
     email: z.string().trim().email('Invalid email address'),
+    website: z.string().max(500).optional(),
+    formLoadedAt: z.number().int().optional(),
   })
   .strict();
 

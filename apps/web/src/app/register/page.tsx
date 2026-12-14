@@ -26,6 +26,8 @@ function RegisterForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
+  const [formLoadedAt] = useState(() => Date.now());
 
   const handleGoogleAuth = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -59,7 +61,10 @@ function RegisterForm() {
     setIsLoading(true);
 
     try {
-      await register(name, email, password);
+      await register(name, email, password, undefined, {
+        website: website.trim(),
+        formLoadedAt,
+      });
       toastSuccess('Account Registered', '6-digit verification code sent to your email.');
       const params = new URLSearchParams();
       params.set('email', email);
@@ -136,6 +141,18 @@ function RegisterForm() {
 
         {/* 3. Register Form */}
         <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+          <div hidden className="hidden" aria-hidden="true">
+            <label htmlFor="register-website">Website</label>
+            <input
+              id="register-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
           <div>
             <label
               htmlFor="register-name"

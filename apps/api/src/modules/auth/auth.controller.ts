@@ -20,11 +20,27 @@ import {
 import { BadRequestError, UnauthorizedError } from '../../common/errors/app-error.js';
 import { env } from '../../config/env.js';
 
+function getClientIp(req: Request): string {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim().length > 0) {
+    return cfIp.trim();
+  }
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim().length > 0) {
+    return xff.split(',')[0]?.trim() || '127.0.0.1';
+  }
+  return req.ip || '127.0.0.1';
+}
+
 export class AuthController {
   public async register(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const validatedInput = registerSchema.parse(req.body);
-      const result = await authService.register(validatedInput, req.ip, req.headers['user-agent']);
+      const result = await authService.register(
+        validatedInput,
+        getClientIp(req),
+        req.headers['user-agent'],
+      );
 
       res.status(201).json({
         success: true,
@@ -66,9 +82,11 @@ export class AuthController {
   public async resendOtp(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const validatedInput = resendOtpSchema.parse(req.body);
-      const clientIp =
-        (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.ip || '127.0.0.1';
-      const result = await authService.resendOtp(validatedInput.email, clientIp);
+      const result = await authService.resendOtp(
+        validatedInput,
+        getClientIp(req),
+        req.headers['user-agent'],
+      );
 
       res.status(200).json({
         success: true,
@@ -199,8 +217,12 @@ export class AuthController {
 
   public async forgotPassword(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const { email } = forgotPasswordSchema.parse(req.body);
-      const result = await authService.forgotPassword(email, req.ip, req.headers['user-agent']);
+      const validatedInput = forgotPasswordSchema.parse(req.body);
+      const result = await authService.forgotPassword(
+        validatedInput,
+        getClientIp(req),
+        req.headers['user-agent'],
+      );
 
       res.status(200).json({
         success: true,

@@ -32,7 +32,13 @@ interface AuthContextValue {
   twoFactorTempToken: string | null;
   login: (email: string, password: string) => Promise<LoginResult>;
   verify2FA: (tempToken: string, code: string) => Promise<void>;
-  register: (name: string, email: string, password: string, phone?: string) => Promise<void>;
+  register: (
+    name: string,
+    email: string,
+    password: string,
+    phone?: string,
+    antiBot?: { website?: string; formLoadedAt?: number },
+  ) => Promise<void>;
   setSession: (user: User, accessToken: string) => void;
   logout: () => Promise<void>;
   refreshUser: () => Promise<User | null>;
@@ -131,13 +137,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email: string,
     password: string,
     phone?: string,
+    antiBot?: { website?: string; formLoadedAt?: number },
   ): Promise<void> => {
     const res = await apiClient<{
       accessToken: string;
       user: User;
     }>('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ name, email, password, phone }),
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+        phone,
+        ...(antiBot?.website !== undefined ? { website: antiBot.website } : {}),
+        ...(antiBot?.formLoadedAt !== undefined ? { formLoadedAt: antiBot.formLoadedAt } : {}),
+      }),
       skipAuth: true,
     });
 
