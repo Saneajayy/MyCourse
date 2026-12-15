@@ -37,7 +37,7 @@ function buildContentSecurityPolicy() {
 
   const styleSrc = ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'];
 
-  // img-src restricted strictly to app, api, Bunny CDN, and Razorpay (no Unsplash, no wildcards)
+  // img-src restricted strictly to app, api, Bunny CDN, Razorpay, and Google profile photos
   const imgSrc = [
     "'self'",
     'data:',
@@ -45,6 +45,7 @@ function buildContentSecurityPolicy() {
     appOrigin,
     apiOrigin,
     `https://${cdnHostname}`,
+    'https://*.googleusercontent.com',
     'https://*.razorpay.com',
     'https://checkout.razorpay.com',
     'https://*.b-cdn.net',
