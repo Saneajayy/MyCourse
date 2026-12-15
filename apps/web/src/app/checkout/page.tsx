@@ -214,6 +214,164 @@ function RazorpayLogo({ className = 'h-3.5 w-auto' }: { className?: string }) {
   );
 }
 
+function CheckoutSkeleton() {
+  return (
+    <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom grid grid-cols-1 lg:grid-cols-2 select-none">
+      {/* Desktop Left Panel Skeleton */}
+      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-black/15 lg:sticky lg:top-0 lg:h-[100dvh]">
+        <Image
+          src="/fractal-glass-5.jpg"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover object-center select-none"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 p-6 xl:p-7">
+          <div className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
+              HYDRO
+            </span>
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
+              BASICS
+            </span>
+          </div>
+        </div>
+
+        <div className="relative z-10 w-full px-10 pb-10 xl:px-14 xl:pb-14 space-y-5 animate-pulse">
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-64 bg-white/20 rounded-[4px]" />
+              <div className="h-6 w-28 bg-white/15 rounded-[4px]" />
+            </div>
+            <div className="h-4 w-4/5 bg-white/15 rounded-[4px]" />
+          </div>
+
+          <div className="-mx-10 xl:-mx-14 border-b border-white/15" />
+
+          <div className="flex items-end justify-between gap-6 pt-1">
+            <div className="flex-1 max-w-xs space-y-2">
+              <div className="h-3.5 w-32 bg-white/15 rounded-[4px]" />
+              <div className="flex items-center gap-2">
+                <div className="h-10 flex-1 bg-white/15 rounded-[4px]" />
+                <div className="h-10 w-16 bg-white/25 rounded-[4px]" />
+              </div>
+            </div>
+            <div className="flex flex-col items-end space-y-1.5">
+              <div className="h-3 w-16 bg-white/15 rounded-[4px]" />
+              <div className="h-10 w-28 bg-white/25 rounded-[4px]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Top Band Skeleton */}
+      <div className="lg:hidden relative w-full min-h-[190px] sm:min-h-[215px] border-b border-black/15 overflow-hidden px-5 pt-4 pb-5 sm:px-8 sm:pt-5 sm:pb-6 flex flex-col">
+        <Image
+          src="/fractal-glass-5.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center select-none"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex-1 flex flex-col justify-between gap-8">
+          <div className="flex items-center justify-between">
+            <div className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white">
+              <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
+                HYDRO
+              </span>
+              <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
+                BASICS
+              </span>
+            </div>
+            <div className="h-3.5 w-20 bg-white/20 rounded-[4px] animate-pulse" />
+          </div>
+
+          <div className="flex items-end justify-between gap-3 animate-pulse">
+            <div className="w-full max-w-[205px] sm:max-w-[240px] space-y-1.5">
+              <div className="h-3 w-28 bg-white/15 rounded-[4px]" />
+              <div className="flex items-center gap-1.5">
+                <div className="h-9 flex-1 bg-white/15 rounded-[4px]" />
+                <div className="h-9 w-14 bg-white/25 rounded-[4px]" />
+              </div>
+            </div>
+            <div className="flex flex-col items-end space-y-1">
+              <div className="h-2.5 w-14 bg-white/15 rounded-[4px]" />
+              <div className="h-8 w-24 bg-white/25 rounded-[4px]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right White Panel Form Skeleton */}
+      <div className="min-h-0 lg:min-h-[100dvh] flex flex-col bg-white">
+        <div className="px-5 py-4 sm:px-8 lg:px-10 lg:py-6 flex items-center justify-between animate-pulse">
+          <div className="h-4 w-40 bg-black/[0.07] rounded-[4px]" />
+          <div className="hidden lg:block h-4 w-24 bg-black/[0.06] rounded-[4px]" />
+        </div>
+
+        <div className="flex-1 px-5 pb-10 pt-2 sm:px-8 lg:px-14 xl:px-16 lg:pb-12 flex items-center justify-center">
+          <div className="w-full max-w-[440px] space-y-6 animate-pulse">
+            <div className="space-y-2">
+              <div className="h-8 w-44 bg-black/[0.08] rounded-[4px]" />
+              <div className="h-4 w-64 bg-black/[0.05] rounded-[4px]" />
+            </div>
+
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3.5">
+                <div className="space-y-2">
+                  <div className="h-3 w-20 bg-black/[0.06] rounded-[4px]" />
+                  <div className="h-11 w-full bg-black/[0.05] border border-black/10 rounded-[4px]" />
+                </div>
+                <div className="space-y-2">
+                  <div className="h-3 w-20 bg-black/[0.06] rounded-[4px]" />
+                  <div className="h-11 w-full bg-black/[0.05] border border-black/10 rounded-[4px]" />
+                </div>
+              </div>
+
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="space-y-2">
+                  <div className="h-3 w-28 bg-black/[0.06] rounded-[4px]" />
+                  <div className="h-11 w-full bg-black/[0.05] border border-black/10 rounded-[4px]" />
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-1">
+              <div className="h-11 sm:h-12 w-full bg-black/[0.1] rounded-[5px]" />
+            </div>
+
+            <div className="border-t border-black/10 pt-5 flex flex-col items-center gap-3.5">
+              <div className="h-4 w-32 bg-black/[0.06] rounded-[4px]" />
+              <div className="h-3 w-36 bg-black/[0.05] rounded-[4px]" />
+              <div className="flex items-center gap-6">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="h-5 w-10 bg-black/[0.06] rounded-[4px]" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CheckoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -428,6 +586,11 @@ function CheckoutContent() {
   const handleApplyCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!couponInput.trim()) return;
+
+    if (!isAuthenticated) {
+      setCouponError('Log in to apply a coupon');
+      return;
+    }
 
     setCouponLoading(true);
     setCouponError(null);
@@ -804,14 +967,7 @@ function CheckoutContent() {
   };
 
   if (courseLoading || authLoading) {
-    return (
-      <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] flex flex-col items-center justify-center space-y-4 font-geom select-none">
-        <Loader2 className="w-7 h-7 animate-spin text-[#0A0A0A]" />
-        <p className="text-[12px] tracking-[0.05em] uppercase text-[#71717A]">
-          Securing checkout session
-        </p>
-      </div>
-    );
+    return <CheckoutSkeleton />;
   }
 
   return (
@@ -819,7 +975,7 @@ function CheckoutContent() {
       {/* ============================================================== */}
       {/* 1. LEFT SPLIT PANEL (Desktop): Fractal Glass + Course Summary  */}
       {/* ============================================================== */}
-      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-black/15 p-10 xl:p-14 select-none lg:sticky lg:top-0 lg:h-[100dvh]">
+      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-black/15 select-none lg:sticky lg:top-0 lg:h-[100dvh]">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -838,23 +994,23 @@ function CheckoutContent() {
         />
 
         {/* Top-Left White Brand Logo in Reddit Sans */}
-        <div className="relative z-10">
+        <div className="relative z-10 p-6 xl:p-7">
           <Link
             href="/"
-            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white hover:opacity-85 transition-opacity"
             aria-label="HYDRO BASICS Home"
           >
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               HYDRO
             </span>
-            <span className="font-reddit font-extrabold text-[20px] xl:text-[22px] tracking-[0.01em] uppercase leading-[0.92]">
+            <span className="font-reddit font-extrabold text-[26px] xl:text-[30px] tracking-[0.01em] uppercase leading-[0.9]">
               BASICS
             </span>
           </Link>
         </div>
 
         {/* Bottom Course Summary, Coupon & Final Price */}
-        <div className="relative z-10 w-full space-y-5">
+        <div className="relative z-10 w-full px-10 pb-10 xl:px-14 xl:pb-14 space-y-5">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-[28px] xl:text-[34px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
@@ -893,7 +1049,20 @@ function CheckoutContent() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleApplyCoupon} className="relative">
+                <form onSubmit={handleApplyCoupon} className="relative space-y-2">
+                  <p className="text-[12px] text-white/75 font-normal">
+                    Use code{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCouponInput('NEWYEAR27');
+                        setCouponError(null);
+                      }}
+                      className="font-semibold text-[#D4FF00] underline underline-offset-2 decoration-[#D4FF00]/70 hover:opacity-85 transition-opacity cursor-pointer tracking-[0.04em]"
+                    >
+                      NEWYEAR27
+                    </button>
+                  </p>
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
@@ -944,7 +1113,7 @@ function CheckoutContent() {
       {/* ============================================================== */}
       {/* 2. MOBILE TOP SUMMARY BAND (Fractal Glass)                     */}
       {/* ============================================================== */}
-      <div className="lg:hidden relative w-full min-h-[190px] sm:min-h-[215px] border-b border-black/15 overflow-hidden select-none px-5 py-5 sm:px-8 sm:py-6 flex flex-col">
+      <div className="lg:hidden relative w-full min-h-[190px] sm:min-h-[215px] border-b border-black/15 overflow-hidden select-none px-5 pt-4 pb-5 sm:px-8 sm:pt-5 sm:pb-6 flex flex-col">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -963,13 +1132,13 @@ function CheckoutContent() {
           <div className="flex items-center justify-between">
             <Link
               href="/"
-              className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+              className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.9] text-white hover:opacity-85 transition-opacity"
               aria-label="HYDRO BASICS Home"
             >
-              <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
                 HYDRO
               </span>
-              <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+              <span className="font-reddit font-extrabold text-[21px] tracking-[0.01em] uppercase leading-[0.9]">
                 BASICS
               </span>
             </Link>
@@ -1002,7 +1171,20 @@ function CheckoutContent() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleApplyCoupon} className="w-full">
+                <form onSubmit={handleApplyCoupon} className="w-full space-y-1.5">
+                  <p className="text-[11px] text-white/75 font-normal leading-snug">
+                    Use code{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCouponInput('NEWYEAR27');
+                        setCouponError(null);
+                      }}
+                      className="font-semibold text-[#D4FF00] underline underline-offset-2 decoration-[#D4FF00]/70 hover:opacity-85 transition-opacity cursor-pointer tracking-[0.04em]"
+                    >
+                      NEWYEAR27
+                    </button>
+                  </p>
                   <div className="flex items-center gap-1.5 w-full">
                     <input
                       type="text"
@@ -1289,7 +1471,7 @@ function CheckoutContent() {
                   href="/login?redirect=/checkout"
                   className="w-full h-11 sm:h-12 px-6 bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer select-none"
                 >
-                  <span>Sign in to continue checkout</span>
+                  <span>Log in to checkout</span>
                   <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                 </Link>
               ) : !user?.emailVerifiedAt ? (
@@ -1370,16 +1552,7 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] flex flex-col items-center justify-center space-y-4 font-geom select-none">
-          <Loader2 className="w-7 h-7 animate-spin text-[#0A0A0A]" />
-          <p className="text-[12px] tracking-[0.05em] uppercase text-[#71717A]">
-            Loading checkout session
-          </p>
-        </div>
-      }
-    >
+    <Suspense fallback={<CheckoutSkeleton />}>
       <CheckoutContent />
     </Suspense>
   );

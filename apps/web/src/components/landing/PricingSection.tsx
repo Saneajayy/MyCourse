@@ -75,33 +75,47 @@ export function PricingSection({ priceFormatted = '₹4,999' }: PricingSectionPr
       <div className="w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto border-x border-black/20">
         <div className="grid grid-cols-1 lg:grid-cols-[32%_68%]">
           {/* Left Column: Offer Summary, Dynamic Price & Checkout CTA */}
-          <div className="px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16 border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col items-start lg:items-center justify-center">
-            <div className="w-fit max-w-full text-left">
-              <h2 className="text-[28px] sm:text-[32px] lg:text-[36px] xl:text-[40px] font-medium leading-[1.15] tracking-[-0.02em]">
-                <span className="block text-[#0A0A0A]">One course.</span>
-                <span className="block text-[#0A0A0A]">One payment.</span>
-                <span className="block text-[#71717A]">Everything you</span>
-                <span className="block text-[#71717A]">need to learn</span>
-                <span className="block text-[#71717A]">hydraulics.</span>
-              </h2>
+          <div className="border-b lg:border-b-0 lg:border-r border-black/20 flex flex-col justify-between">
+            <div className="flex-1 px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16 flex flex-col items-start lg:items-center justify-center">
+              <div className="w-fit max-w-full text-left">
+                <h2 className="text-[28px] sm:text-[32px] lg:text-[36px] xl:text-[40px] font-medium leading-[1.15] tracking-[-0.02em]">
+                  <span className="block text-[#0A0A0A]">One course.</span>
+                  <span className="block text-[#0A0A0A]">One payment.</span>
+                  <span className="block text-[#71717A]">Everything you</span>
+                  <span className="block text-[#71717A]">need to learn</span>
+                  <span className="block text-[#71717A]">hydraulics.</span>
+                </h2>
 
-              {/* Price Display */}
-              <div className="mt-6 sm:mt-7 text-[#0A0A0A] text-[48px] sm:text-[54px] lg:text-[58px] xl:text-[64px] font-normal tracking-[-0.03em] leading-none">
-                {priceFormatted}
-              </div>
+                {/* Price Display */}
+                <div className="mt-6 sm:mt-7 text-[#0A0A0A] text-[48px] sm:text-[54px] lg:text-[58px] xl:text-[64px] font-normal tracking-[-0.03em] leading-none">
+                  {priceFormatted}
+                </div>
 
-              {/* Checkout Now Link */}
-              <div className="mt-5 sm:mt-6">
-                <Link
-                  href="/checkout"
-                  className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[17px] sm:text-[18.5px] lg:text-[19.5px] font-normal tracking-[-0.01em]"
-                >
-                  <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
-                    Checkout now
-                  </span>
-                  <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
-                </Link>
+                {/* Checkout Now Link */}
+                <div className="mt-5 sm:mt-6">
+                  <Link
+                    href="/checkout"
+                    className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[17px] sm:text-[18.5px] lg:text-[19.5px] font-normal tracking-[-0.01em]"
+                  >
+                    <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
+                      Checkout now
+                    </span>
+                    <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
+                  </Link>
+                </div>
               </div>
+            </div>
+
+            {/* Bottom New Year Sale Strip */}
+            <div className="border-t border-black/20 bg-[#0A0A0A] px-6 py-3.5 sm:px-8 lg:px-10 flex items-center justify-center text-center">
+              <span className="text-[12px] sm:text-[12.5px] text-white/95 font-normal leading-snug">
+                Use coupon{' '}
+                <span className="mx-1 font-semibold text-[#D4FF00] tracking-[0.04em] select-text">
+                  NEWYEAR27
+                </span>{' '}
+                to get course at{' '}
+                <span className="ml-1 font-semibold text-[#D4FF00] tracking-[0.04em]">₹3,999</span>
+              </span>
             </div>
           </div>
 
