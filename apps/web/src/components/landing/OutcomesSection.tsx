@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 interface OutcomeItem {
@@ -52,7 +53,11 @@ function MicroDotGridIcon() {
   );
 }
 
-export function OutcomesSection() {
+export function OutcomesSection({
+  courseSlug = 'hydraulic-system-basics',
+}: {
+  courseSlug?: string;
+} = {}) {
   return (
     <section
       id="outcomes"
@@ -75,17 +80,17 @@ export function OutcomesSection() {
                 fixing real faults.
               </h2>
 
-              {/* Intentionally unrouted for now — will match navbar Modules route later */}
+              {/* Opens the learn page directly to explore curriculum & free preview */}
               <div className="mt-7">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[19px] sm:text-[20px] lg:text-[21px] font-normal tracking-[-0.01em] cursor-default"
+                <Link
+                  href={`/learn/${courseSlug}`}
+                  className="inline-flex items-center gap-2 text-[#0033FF] hover:opacity-80 transition-opacity text-[19px] sm:text-[20px] lg:text-[21px] font-normal tracking-[-0.01em] cursor-pointer"
                 >
                   <span className="underline underline-offset-[2px] decoration-[1px] decoration-[#0033FF]/80">
                     See what we teach
                   </span>
                   <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={1.75} />
-                </button>
+                </Link>
               </div>
             </div>
           </div>

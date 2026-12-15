@@ -88,7 +88,7 @@ export default async function HomePage() {
       <HeroSection courseSlug="hydraulic-system-basics" />
 
       {/* Course Outcomes & Practical Skills */}
-      <OutcomesSection />
+      <OutcomesSection courseSlug="hydraulic-system-basics" />
 
       {/* Course Overview & Trust Metrics */}
       <HighlightsSection />

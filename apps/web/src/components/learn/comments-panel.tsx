@@ -11,6 +11,8 @@ import { useRouter } from 'next/navigation';
 interface CommentsPanelProps {
   lessonId: string;
   lessonTitle?: string;
+  isEnrolled?: boolean;
+  courseSlug?: string;
   onClose?: () => void;
   className?: string;
 }
@@ -60,6 +62,7 @@ interface CommentThreadItemProps {
   comment: LessonComment;
   depth?: number;
   user: any;
+  canComment: boolean;
   replyingToItemId: string | null;
   replyTargetName: string;
   deletingId: string | null;
@@ -72,6 +75,7 @@ function CommentThreadItem({
   comment,
   depth = 0,
   user,
+  canComment,
   replyingToItemId,
   replyTargetName,
   deletingId,
@@ -160,8 +164,8 @@ function CommentThreadItem({
             {comment.content}
           </p>
 
-          {/* Reply Action Button (Comment Icon) */}
-          {!comment.isDeleted && !isAdmin && (
+          {/* Reply Action Button (only for enrolled students) */}
+          {!comment.isDeleted && !isAdmin && canComment && (
             <div className="flex items-center gap-2 pt-0.5">
               <button
                 type="button"
@@ -194,6 +198,7 @@ function CommentThreadItem({
                 comment={childReply}
                 depth={depth + 1}
                 user={user}
+                canComment={canComment}
                 replyingToItemId={replyingToItemId}
                 replyTargetName={replyTargetName}
                 deletingId={deletingId}
@@ -209,9 +214,19 @@ function CommentThreadItem({
   );
 }
 
-export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPanelProps) {
+export function CommentsPanel({
+  lessonId,
+  isEnrolled = true,
+  courseSlug,
+  onClose,
+  className = '',
+}: CommentsPanelProps) {
   const { user, isAuthenticated } = useAuth();
   const router = useRouter();
+  const canComment = isAuthenticated && isEnrolled && user?.role !== 'ADMIN';
+  const loginHref = courseSlug
+    ? `/login?redirect=${encodeURIComponent(`/learn/${courseSlug}`)}`
+    : '/login';
   const [comments, setComments] = useState<LessonComment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -272,7 +287,10 @@ export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPan
 
   const handleReplyClick = (itemId: string, authorName: string) => {
     if (!isAuthenticated) {
-      router.push('/login');
+      router.push(loginHref);
+      return;
+    }
+    if (!isEnrolled) {
       return;
     }
     if (replyingToItemId === itemId) {
@@ -397,15 +415,13 @@ export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPan
       {/* 2. Top Input Bar (Black charcoal fill, no bottom hints) */}
       <div className="p-3 bg-[#101012] shrink-0">
         {!isAuthenticated ? (
-          <div className="px-3.5 py-2 rounded-lg bg-[#0c0c0e] border border-white/[0.08] flex items-center justify-between gap-2">
-            <span className="text-[11px] text-white/50 truncate">Sign in to comment</span>
-            <Link
-              href="/login"
-              className="px-2.5 py-1 bg-[#337df6] hover:bg-[#2b6ad0] text-white text-[11px] font-semibold rounded transition-colors shrink-0 outline-none focus:outline-none focus-visible:outline-none"
-            >
-              Sign In
-            </Link>
-          </div>
+          <Link
+            href={loginHref}
+            className="w-full h-10 px-4 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] text-[13px] sm:text-[13.5px] font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 outline-none focus:outline-none focus-visible:outline-none"
+          >
+            <span>Log in to comment or reply</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
         ) : user?.role === 'ADMIN' ? (
           <div className="px-3.5 py-2 rounded-lg bg-[#0c0c0e] border border-white/[0.08] flex items-center justify-between gap-2">
             <span className="text-[11px] text-white/50 truncate">
@@ -418,6 +434,14 @@ export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPan
               Comments Tab
             </Link>
           </div>
+        ) : !isEnrolled ? (
+          <Link
+            href="/#pricing"
+            className="w-full h-10 px-4 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] text-[13px] sm:text-[13.5px] font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 outline-none focus:outline-none focus-visible:outline-none"
+          >
+            <span>Enroll to comment or reply</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="relative flex items-center">
@@ -490,6 +514,7 @@ export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPan
               comment={rootComment}
               depth={0}
               user={user}
+              canComment={canComment}
               replyingToItemId={replyingToItemId}
               replyTargetName={replyTargetName}
               deletingId={deletingId}

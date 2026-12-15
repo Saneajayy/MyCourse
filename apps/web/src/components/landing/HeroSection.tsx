@@ -9,7 +9,7 @@ interface HeroSectionProps {
   courseSlug?: string;
 }
 
-export function HeroSection(_props: HeroSectionProps = {}) {
+export function HeroSection({ courseSlug = 'hydraulic-system-basics' }: HeroSectionProps = {}) {
   return (
     <section className="relative w-full bg-white text-[#0A0A0A] font-geom pt-12 sm:pt-16 md:pt-20 pb-10 sm:pb-14 md:pb-16 select-none">
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 flex flex-col items-center text-center">
@@ -27,9 +27,9 @@ export function HeroSection(_props: HeroSectionProps = {}) {
 
         {/* Primary & Secondary Action Buttons */}
         <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
-          {/* Watch preview — intentionally unrouted for now */}
-          <button
-            type="button"
+          {/* Watch preview — opens the learn page directly on the free preview lesson */}
+          <Link
+            href={`/learn/${courseSlug}`}
             className="h-9 sm:h-[44px] md:h-[46px] px-4 sm:px-6 md:px-7 rounded-[5px] bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[13.5px] sm:text-[16px] md:text-[18px] tracking-[-0.01em] inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Watch preview</span>
@@ -37,7 +37,7 @@ export function HeroSection(_props: HeroSectionProps = {}) {
               className="w-4 h-4 sm:w-[18px] sm:h-[18px] md:w-5 md:h-5 shrink-0"
               strokeWidth={1.75}
             />
-          </button>
+          </Link>
 
           {/* Start learning */}
           <Link

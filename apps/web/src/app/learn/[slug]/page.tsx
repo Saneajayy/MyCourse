@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState, useCallback, use } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type Hls from 'hls.js';
 import { useAuth } from '../../../context/auth-context';
 import { apiClient, ApiError } from '../../../lib/api-client';
@@ -36,10 +35,40 @@ interface LessonProgressItem {
   title: string;
   durationSeconds: number;
   thumbnailUrl?: string | null;
+  isFreePreview?: boolean;
   isCompleted: boolean;
   completedAt: string | null;
   lastPositionSeconds: number;
   watchedSeconds: number;
+}
+
+interface PublicCoursePayload {
+  id: string;
+  slug: string;
+  title: string;
+  sections: Array<{
+    id: string;
+    title: string;
+    position: number;
+    lessons: Array<{
+      id: string;
+      title: string;
+      durationSeconds: number;
+      thumbnailUrl?: string | null;
+      isFreePreview?: boolean;
+    }>;
+  }>;
+}
+
+interface PreviewTokenPayload {
+  lessonId: string;
+  title: string;
+  durationSeconds?: number;
+  thumbnailUrl?: string | null;
+  token?: string;
+  expiresAt: number;
+  embedUrl: string;
+  playbackUrl: string;
 }
 
 interface SectionProgressItem {
@@ -69,7 +98,6 @@ interface PlaybackData {
 }
 
 export default function CoursePlayerPage({ params }: { params: Promise<{ slug: string }> }) {
-  const router = useRouter();
   const { slug } = use(params);
   const { isAuthenticated, isLoading: authLoading } = useAuth();
 
@@ -189,6 +217,8 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
 
   // Curriculum State
   const [sections, setSections] = useState<SectionProgressItem[]>([]);
+  const [courseTitle, setCourseTitle] = useState('Hydraulic System Basics');
+  const [isEnrolled, setIsEnrolled] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
   const [curriculumLoading, setCurriculumLoading] = useState(true);
   const [curriculumError, setCurriculumError] = useState<string | null>(null);
@@ -254,18 +284,12 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
     }
   }, []);
 
-  // 1. Auth Guard
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      router.push(`/login?redirect=/learn/${slug}`);
-    }
-  }, [authLoading, isAuthenticated, router, slug]);
-
-  // 2. Fetch Course Curriculum & Progress
+  // 1. Fetch Course Curriculum (enrolled progress if entitled, otherwise public catalog with free preview)
   const fetchCurriculum = useCallback(async () => {
-    try {
-      const data = await apiClient<SectionProgressItem[]>(`/courses/${slug}/progress`);
+    const applyLoadedSections = (data: SectionProgressItem[], enrolled: boolean) => {
       setSections(data);
+      setIsEnrolled(enrolled);
+      setCurriculumError(null);
 
       // Initialize all sections as expanded by default
       setExpandedSections((prev) => {
@@ -277,37 +301,77 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
         return initial;
       });
 
-      // Select first lesson or first uncompleted lesson if none selected
-      if (!selectedLessonId && data.length > 0) {
+      // Pick default lesson only when none is selected yet
+      setSelectedLessonId((prev) => {
+        if (prev || data.length === 0) return prev;
         let candidateId: string | null = null;
-        for (const sec of data) {
-          const uncompleted = sec.lessons.find((l) => !l.isCompleted);
-          if (uncompleted) {
-            candidateId = uncompleted.lessonId;
-            break;
+        if (enrolled) {
+          for (const sec of data) {
+            const uncompleted = sec.lessons.find((l) => !l.isCompleted);
+            if (uncompleted) {
+              candidateId = uncompleted.lessonId;
+              break;
+            }
+          }
+        } else {
+          // For guests / non-enrolled users, land directly on the first free preview lesson
+          for (const sec of data) {
+            const freeLesson = sec.lessons.find((l) => l.isFreePreview);
+            if (freeLesson) {
+              candidateId = freeLesson.lessonId;
+              break;
+            }
           }
         }
         if (!candidateId && data[0]?.lessons[0]) {
           candidateId = data[0].lessons[0].lessonId;
         }
-        if (candidateId) {
-          setSelectedLessonId(candidateId);
+        return candidateId;
+      });
+    };
+
+    try {
+      if (isAuthenticated) {
+        try {
+          const data = await apiClient<SectionProgressItem[]>(`/courses/${slug}/progress`);
+          applyLoadedSections(data, true);
+          return;
+        } catch (err: unknown) {
+          // If not enrolled (403) or expired session (401), gracefully fall back to public preview catalog
+          if (!(err instanceof ApiError && (err.status === 403 || err.status === 401))) {
+            throw err;
+          }
         }
       }
+
+      const publicCourse = await apiClient<PublicCoursePayload>(`/courses/${slug}`, {
+        skipAuth: true,
+      });
+      if (publicCourse.title) {
+        setCourseTitle(publicCourse.title);
+      }
+      const mappedSections: SectionProgressItem[] = (publicCourse.sections || []).map((sec) => ({
+        sectionId: sec.id,
+        title: sec.title,
+        lessons: (sec.lessons || []).map((l) => ({
+          lessonId: l.id,
+          title: l.title,
+          durationSeconds: l.durationSeconds,
+          thumbnailUrl: l.thumbnailUrl ?? null,
+          isFreePreview: Boolean(l.isFreePreview),
+          isCompleted: false,
+          completedAt: null,
+          lastPositionSeconds: 0,
+          watchedSeconds: 0,
+        })),
+      }));
+      applyLoadedSections(mappedSections, false);
     } catch (err: unknown) {
-      if (err instanceof ApiError && err.status === 401) {
-        router.push(`/login?redirect=/learn/${slug}&message=session-expired`);
-        return;
-      }
-      if (err instanceof ApiError && err.status === 403) {
-        setCurriculumError('You do not have an active enrollment for this course.');
-      } else {
-        setCurriculumError(err instanceof Error ? err.message : 'Failed to load course lessons');
-      }
+      setCurriculumError(err instanceof Error ? err.message : 'Failed to load course lessons');
     } finally {
       setCurriculumLoading(false);
     }
-  }, [slug, selectedLessonId, router]);
+  }, [slug, isAuthenticated]);
 
   // Ensure the section containing the active lesson is always expanded
   useEffect(() => {
@@ -332,39 +396,74 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (!authLoading) {
       fetchCurriculum();
     }
-  }, [isAuthenticated, fetchCurriculum]);
+  }, [authLoading, fetchCurriculum]);
 
-  // 3. Fetch Playback Token & Start HLS Stream
-  const loadLessonStream = useCallback(async (lessonId: string) => {
-    setStreamLoading(true);
-    setStreamError(null);
-    setIsEvicted(false);
+  // 2. Fetch Playback Token & Start HLS Stream
+  const loadLessonStream = useCallback(
+    async (lessonId: string) => {
+      setStreamLoading(true);
+      setStreamError(null);
+      setIsEvicted(false);
 
-    try {
-      const data = await apiClient<PlaybackData>(`/lessons/${lessonId}/playback`, {
-        method: 'POST',
-      });
-      setPlaybackData(data);
-    } catch (err: unknown) {
-      if (err instanceof ApiError && err.code === 'STREAM_SESSION_TERMINATED') {
-        setIsEvicted(true);
-      } else {
-        setStreamError(err instanceof Error ? err.message : 'Failed to initialize video player');
+      try {
+        if (isEnrolled) {
+          const data = await apiClient<PlaybackData>(`/lessons/${lessonId}/playback`, {
+            method: 'POST',
+          });
+          setPlaybackData(data);
+        } else {
+          const preview = await apiClient<PreviewTokenPayload>(
+            `/courses/${slug}/lessons/${lessonId}/preview-token`,
+            { skipAuth: true },
+          );
+          setPlaybackData({
+            sessionId: '',
+            lessonId: preview.lessonId,
+            title: preview.title,
+            thumbnailUrl: preview.thumbnailUrl ?? null,
+            durationSeconds: preview.durationSeconds ?? 0,
+            playbackUrl: preview.playbackUrl,
+            embedUrl: preview.embedUrl,
+            expiresAt: preview.expiresAt,
+            watermark: {
+              text: 'FREE PREVIEW',
+              userId: '',
+            },
+            progress: {
+              lastPositionSeconds: 0,
+              watchedSeconds: 0,
+              isCompleted: false,
+            },
+          });
+        }
+      } catch (err: unknown) {
+        if (err instanceof ApiError && err.code === 'STREAM_SESSION_TERMINATED') {
+          setIsEvicted(true);
+        } else {
+          setStreamError(err instanceof Error ? err.message : 'Failed to initialize video player');
+        }
+      } finally {
+        setStreamLoading(false);
       }
-    } finally {
-      setStreamLoading(false);
-    }
-  }, []);
+    },
+    [isEnrolled, slug],
+  );
 
   const handleStartWatching = useCallback(() => {
+    const activeLesson = sections
+      .flatMap((s) => s.lessons)
+      .find((l) => l.lessonId === selectedLessonId);
+    if (!isEnrolled && !activeLesson?.isFreePreview) {
+      return;
+    }
     setHasStartedWatching(true);
     if (selectedLessonId) {
       loadLessonStream(selectedLessonId);
     }
-  }, [selectedLessonId, loadLessonStream]);
+  }, [selectedLessonId, loadLessonStream, isEnrolled, sections]);
 
   const handleSelectLesson = useCallback(
     (newLessonId: string) => {
@@ -505,9 +604,9 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
     };
   }, [playbackData, selectedLessonId, loadLessonStream, useEmbed]);
 
-  // 5. Heartbeat loop (every 20s) - keeps session alive in Redis even when paused
+  // 5. Heartbeat loop (every 20s) - keeps session alive in Redis even when paused (enrolled only)
   useEffect(() => {
-    if (!playbackData || !selectedLessonId) return;
+    if (!isEnrolled || !playbackData || !playbackData.sessionId || !selectedLessonId) return;
 
     const interval = setInterval(async () => {
       const video = videoRef.current;
@@ -543,7 +642,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
       clearInterval(interval);
       heartbeatTimerRef.current = null;
     };
-  }, [playbackData, selectedLessonId, currentTime, duration, isPlaying]);
+  }, [isEnrolled, playbackData, selectedLessonId, currentTime, duration, isPlaying]);
 
   // 5b. Listen for Player.js postMessage events from Bunny Embed iframe
   useEffect(() => {
@@ -566,7 +665,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
           setIsPlaying(false);
         } else if (eventType === 'ended') {
           setIsPlaying(false);
-          if (selectedLessonId) {
+          if (isEnrolled && selectedLessonId) {
             setSections((prev) =>
               prev.map((sec) => ({
                 ...sec,
@@ -575,7 +674,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                 ),
               })),
             );
-            if (playbackData) {
+            if (playbackData?.sessionId) {
               apiClient(`/lessons/${selectedLessonId}/heartbeat`, {
                 method: 'POST',
                 body: JSON.stringify({
@@ -600,7 +699,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
     return () => {
       window.removeEventListener('message', handlePlayerMessage);
     };
-  }, [useEmbed, playbackData, selectedLessonId, duration, fetchCurriculum]);
+  }, [useEmbed, isEnrolled, playbackData, selectedLessonId, duration, fetchCurriculum]);
 
   // 6. Player Control Handlers & Auto-hide Timer
   const resetControlsTimeout = useCallback(() => {
@@ -1101,6 +1200,10 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
   }
 
   const isPageLoading = authLoading || curriculumLoading;
+  const isCurrentLessonLocked =
+    !isPageLoading && !isEnrolled && Boolean(currentLesson) && !currentLesson?.isFreePreview;
+  const backHref = isAuthenticated ? '/dashboard' : '/';
+  const loginHref = `/login?redirect=${encodeURIComponent(`/learn/${slug}`)}`;
 
   return (
     <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-satoshi select-none z-10 flex flex-col md:flex-row gap-2.5 sm:gap-3">
@@ -1114,6 +1217,8 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
             <CommentsPanel
               lessonId={selectedLessonId}
               lessonTitle={currentLessonTitle}
+              isEnrolled={isEnrolled}
+              courseSlug={slug}
               onClose={() => setShowMobileComments(false)}
               className="border-0 rounded-xl h-full"
             />
@@ -1123,9 +1228,9 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
         {/* Brand Logo: Top Left Corner HYDRO BASICS */}
         <div className="px-5 py-3.5 flex items-center justify-between shrink-0">
           <Link
-            href="/dashboard"
+            href={backHref}
             className="font-reddit flex flex-col select-none group"
-            title="Back to Dashboard"
+            title={isAuthenticated ? 'Back to Dashboard' : 'Back to Home'}
           >
             <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
               HYDRO
@@ -1135,12 +1240,12 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
             </span>
           </Link>
           <Link
-            href="/dashboard"
+            href={backHref}
             className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider text-[#c2c4cc]/70 hover:text-white transition-colors"
-            title="Back to Dashboard"
+            title={isAuthenticated ? 'Back to Dashboard' : 'Back to Home'}
           >
             <ArrowLeft className="w-3 h-3" />
-            <span>Courses</span>
+            <span>{isAuthenticated ? 'Courses' : 'Home'}</span>
           </Link>
         </div>
 
@@ -1156,11 +1261,11 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
             </>
           ) : (
             <>
-              <span className="text-[12px] font-medium text-[#c2c4cc] truncate">
-                Hydraulic System Basics
-              </span>
+              <span className="text-[12px] font-medium text-[#c2c4cc] truncate">{courseTitle}</span>
               <span className="text-[11px] font-mono text-[#c2c4cc]/50 shrink-0 ml-2">
-                {totalCompletedLessons}/{totalLessons}
+                {isEnrolled
+                  ? `${totalCompletedLessons}/${totalLessons}`
+                  : `${totalLessons} lessons`}
               </span>
             </>
           )}
@@ -1287,9 +1392,15 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                                   >
                                     {lesson.title}
                                   </span>
-                                  {lesson.isCompleted && (
+                                  {isEnrolled && lesson.isCompleted ? (
                                     <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 stroke-[2.5] mt-0.5" />
-                                  )}
+                                  ) : !isEnrolled && lesson.isFreePreview ? (
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[9.5px] font-semibold tracking-wider uppercase leading-none shrink-0 mt-0.5">
+                                      FREE
+                                    </span>
+                                  ) : !isEnrolled && !lesson.isFreePreview ? (
+                                    <Lock className="w-3 h-3 text-white/35 shrink-0 stroke-[2] mt-1" />
+                                  ) : null}
                                 </div>
                                 {lesson.durationSeconds > 0 && (
                                   <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#c2c4cc]/50 mt-1">
@@ -1331,7 +1442,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
           )}
 
           <div className="flex items-center gap-2 shrink-0">
-            {!isPageLoading && playbackData?.embedUrl && (
+            {!isPageLoading && !isCurrentLessonLocked && playbackData?.embedUrl && (
               <button
                 type="button"
                 onClick={() => setUseEmbed((prev) => !prev)}
@@ -1389,6 +1500,26 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
             >
               {isPageLoading ? (
                 <div className="relative w-full h-full bg-neutral-950 overflow-hidden" />
+              ) : isCurrentLessonLocked ? (
+                <div className="relative w-full h-full flex items-center justify-center bg-[#09090b] text-white p-5 select-none overflow-hidden">
+                  {isAuthenticated ? (
+                    <Link
+                      href="/#pricing"
+                      className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] font-medium text-[13px] sm:text-[13.5px] transition-colors inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>Enroll now</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={loginHref}
+                      className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] font-medium text-[13px] sm:text-[13.5px] transition-colors inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>Log in / Sign up</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  )}
+                </div>
               ) : !hasStartedWatching && !isEvicted && !streamError ? (
                 <div
                   className="relative w-full h-full flex items-center justify-center bg-neutral-950 overflow-hidden cursor-pointer group"
@@ -1475,11 +1606,15 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                             <span className="hidden sm:inline">Retry Playback</span>
                           </button>
                           <Link
-                            href="/dashboard"
+                            href={backHref}
                             className="h-8 sm:h-9 px-3 sm:px-4 rounded-lg border border-white/[0.08] hover:border-white/[0.14] bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white text-[11px] sm:text-xs font-medium flex items-center justify-center transition-colors shrink-0"
                           >
-                            <span className="sm:hidden">Dashboard</span>
-                            <span className="hidden sm:inline">Return to Dashboard</span>
+                            <span className="sm:hidden">
+                              {isAuthenticated ? 'Dashboard' : 'Home'}
+                            </span>
+                            <span className="hidden sm:inline">
+                              {isAuthenticated ? 'Return to Dashboard' : 'Return to Home'}
+                            </span>
                           </Link>
                         </div>
                       </div>
@@ -1510,11 +1645,15 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                             <span className="hidden sm:inline">Resume Watching Here &rarr;</span>
                           </button>
                           <Link
-                            href="/dashboard"
+                            href={backHref}
                             className="h-8 sm:h-9 px-3 sm:px-4 rounded-lg border border-white/[0.08] hover:border-white/[0.14] bg-[#1b1c20] hover:bg-[#22242a] text-[#c2c4cc] hover:text-white text-[11px] sm:text-xs font-medium flex items-center justify-center transition-colors shrink-0"
                           >
-                            <span className="sm:hidden">Dashboard</span>
-                            <span className="hidden sm:inline">Return to Dashboard</span>
+                            <span className="sm:hidden">
+                              {isAuthenticated ? 'Dashboard' : 'Home'}
+                            </span>
+                            <span className="hidden sm:inline">
+                              {isAuthenticated ? 'Return to Dashboard' : 'Return to Home'}
+                            </span>
                           </Link>
                         </div>
                       </div>
@@ -1549,7 +1688,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                         }}
                         onEnded={() => {
                           setIsPlaying(false);
-                          if (selectedLessonId) {
+                          if (isEnrolled && selectedLessonId) {
                             setSections((prev) =>
                               prev.map((sec) => ({
                                 ...sec,
@@ -1558,7 +1697,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                                 ),
                               })),
                             );
-                            if (playbackData) {
+                            if (playbackData?.sessionId) {
                               apiClient(`/lessons/${selectedLessonId}/heartbeat`, {
                                 method: 'POST',
                                 body: JSON.stringify({
@@ -1901,7 +2040,11 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
             {/* Independent Like/Unlike Button with right vertical separation line touching ends completely */}
             {selectedLessonId && (
               <div className="flex items-center h-full gap-2 sm:gap-3">
-                <LikeButton lessonId={selectedLessonId} isAuthenticated={isAuthenticated} />
+                <LikeButton
+                  lessonId={selectedLessonId}
+                  isAuthenticated={isAuthenticated}
+                  redirectPath={`/learn/${slug}`}
+                />
                 <div className="h-full w-px bg-white/[0.08]" />
               </div>
             )}
@@ -1956,7 +2099,12 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
       {/* ============================================================== */}
       <aside className="hidden md:flex md:w-80 lg:w-[350px] xl:w-[380px] md:h-full md:shrink-0 flex-col overflow-hidden order-3">
         {selectedLessonId && !isPageLoading ? (
-          <CommentsPanel lessonId={selectedLessonId} lessonTitle={currentLessonTitle} />
+          <CommentsPanel
+            lessonId={selectedLessonId}
+            lessonTitle={currentLessonTitle}
+            isEnrolled={isEnrolled}
+            courseSlug={slug}
+          />
         ) : (
           <div className="bg-[#101012] rounded-xl flex flex-col h-full overflow-hidden select-none animate-pulse">
             {/* Header skeleton */}

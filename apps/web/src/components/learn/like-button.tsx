@@ -8,9 +8,10 @@ import { useRouter } from 'next/navigation';
 interface LikeButtonProps {
   lessonId: string;
   isAuthenticated: boolean;
+  redirectPath?: string;
 }
 
-export function LikeButton({ lessonId, isAuthenticated }: LikeButtonProps) {
+export function LikeButton({ lessonId, isAuthenticated, redirectPath }: LikeButtonProps) {
   const router = useRouter();
   const [likesData, setLikesData] = useState<LikesData>({ likeCount: 0, hasLiked: false });
   const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +41,7 @@ export function LikeButton({ lessonId, isAuthenticated }: LikeButtonProps) {
 
   const handleToggleLike = async () => {
     if (!isAuthenticated) {
-      router.push('/login');
+      router.push(redirectPath ? `/login?redirect=${encodeURIComponent(redirectPath)}` : '/login');
       return;
     }
     if (isToggling) return;

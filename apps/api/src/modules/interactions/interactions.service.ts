@@ -2,6 +2,7 @@ import { prisma } from '../../common/db/prisma.js';
 import { NotFoundError, BadRequestError, ForbiddenError } from '../../common/errors/app-error.js';
 import { uuidv7 } from 'uuidv7';
 import { UserRole } from '@course/shared';
+import { entitlementService } from '../entitlements/entitlement.service.js';
 
 export interface CommentUser {
   id: string;
@@ -212,11 +213,16 @@ export class InteractionsService {
 
     const lesson = await prisma.lesson.findUnique({
       where: { id: lessonId },
-      select: { id: true },
+      select: { id: true, productId: true },
     });
 
     if (!lesson) {
       throw new NotFoundError('Lesson not found');
+    }
+
+    const hasAccess = await entitlementService.hasActiveAccess(userId, lesson.productId);
+    if (!hasAccess) {
+      throw new ForbiddenError('Only enrolled students can comment on lessons');
     }
 
     // Nested commenting: any authenticated user can reply to any comment

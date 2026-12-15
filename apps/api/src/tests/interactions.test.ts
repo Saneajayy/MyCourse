@@ -5,7 +5,14 @@ import { prisma } from '../common/db/prisma.js';
 import { uuidv7 } from 'uuidv7';
 import { hashPassword } from '../common/crypto/argon2.js';
 import { signAccessToken } from '../common/crypto/jwt.js';
-import { UserRole, UserStatus, ProductStatus, LessonStatus } from '@course/shared';
+import {
+  UserRole,
+  UserStatus,
+  ProductStatus,
+  LessonStatus,
+  EntitlementStatus,
+  EntitlementSource,
+} from '@course/shared';
 import { authService } from '../modules/auth/auth.service.js';
 import { redisClient } from '../common/redis/redis.js';
 
@@ -16,6 +23,8 @@ describe('Interactions (Likes & Comments) Test Suite', () => {
   let studentToken = '';
   let student2Id = '';
   let student2Token = '';
+  let unenrolledStudentId = '';
+  let unenrolledStudentToken = '';
   let adminId = '';
   let adminToken = '';
 
@@ -64,6 +73,25 @@ describe('Interactions (Likes & Comments) Test Suite', () => {
       student2Token = signAccessToken({
         sub: student2Id,
         email: 'student2@test.com',
+        role: UserRole.STUDENT,
+        tokenVersion: 0,
+      });
+
+      unenrolledStudentId = uuidv7();
+      await prisma.user.create({
+        data: {
+          id: unenrolledStudentId,
+          email: `unenrolled_likes_${Date.now()}@test.com`,
+          name: 'Unenrolled Student',
+          role: UserRole.STUDENT,
+          status: UserStatus.ACTIVE,
+          passwordHash: dummyPasswordHash,
+          tokenVersion: 0,
+        },
+      });
+      unenrolledStudentToken = signAccessToken({
+        sub: unenrolledStudentId,
+        email: 'unenrolled@test.com',
         role: UserRole.STUDENT,
         tokenVersion: 0,
       });
@@ -123,6 +151,30 @@ describe('Interactions (Likes & Comments) Test Suite', () => {
           isPublished: true,
         },
       });
+
+      // Grant active enrollments to student 1 and student 2 (enrolled-only commenting)
+      await prisma.entitlement.createMany({
+        data: [
+          {
+            id: uuidv7(),
+            userId: studentId,
+            productId,
+            source: EntitlementSource.PURCHASE,
+            startsAt: new Date(),
+            expiresAt: new Date(Date.now() + 365 * 86400 * 1000),
+            status: EntitlementStatus.ACTIVE,
+          },
+          {
+            id: uuidv7(),
+            userId: student2Id,
+            productId,
+            source: EntitlementSource.PURCHASE,
+            startsAt: new Date(),
+            expiresAt: new Date(Date.now() + 365 * 86400 * 1000),
+            status: EntitlementStatus.ACTIVE,
+          },
+        ],
+      });
     } catch (err) {
       console.error('ERROR in beforeAll:', err);
       throw err;
@@ -146,9 +198,10 @@ describe('Interactions (Likes & Comments) Test Suite', () => {
       await prisma.section.deleteMany({ where: { id: sectionId } });
     }
     if (productId) {
+      await prisma.entitlement.deleteMany({ where: { productId } });
       await prisma.product.deleteMany({ where: { id: productId } });
     }
-    const userIds = [studentId, student2Id, adminId].filter(Boolean);
+    const userIds = [studentId, student2Id, unenrolledStudentId, adminId].filter(Boolean);
     if (userIds.length > 0) {
       await prisma.user.deleteMany({ where: { id: { in: userIds } } });
     }
@@ -279,4 +332,30 @@ describe('Interactions (Likes & Comments) Test Suite', () => {
     expect(res.body.data.total).toBeGreaterThan(0);
     expect(res.body.data.comments[0].lesson.title).toBe('Gear Pump Basics');
   }, 15000);
+
+  it('8. Unenrolled students and guests cannot post comments or replies', async () => {
+    // Guest gets 401
+    const guestRes = await request(app)
+      .post(`/api/v1/lessons/${lessonId}/comments`)
+      .send({ content: 'Guest trying to comment' });
+    expect(guestRes.status).toBe(401);
+
+    // Logged-in unenrolled student gets 403
+    const unenrolledRes = await request(app)
+      .post(`/api/v1/lessons/${lessonId}/comments`)
+      .set('Authorization', `Bearer ${unenrolledStudentToken}`)
+      .send({ content: 'Unenrolled student trying to comment' });
+    expect(unenrolledRes.status).toBe(403);
+
+    // Logged-in unenrolled student replying also gets 403
+    const listRes = await request(app).get(`/api/v1/lessons/${lessonId}/comments`);
+    const parentId = listRes.body.data[0]?.id;
+    expect(parentId).toBeDefined();
+
+    const replyRes = await request(app)
+      .post(`/api/v1/lessons/${lessonId}/comments`)
+      .set('Authorization', `Bearer ${unenrolledStudentToken}`)
+      .send({ content: 'Unenrolled reply', parentId });
+    expect(replyRes.status).toBe(403);
+  });
 });

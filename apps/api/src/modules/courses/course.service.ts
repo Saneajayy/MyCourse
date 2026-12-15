@@ -986,20 +986,29 @@ export class CourseService {
     // Map curriculum with strict redaction of paid video identifiers
     // Note: Free preview playback tokens are NOT embedded here to ensure the public catalog is 100% cacheable.
     // Callers retrieve free preview playback tokens via the rate-limited /lessons/:id/preview-token endpoint.
+    const cdnHostname = env.BUNNY_STREAM_CDN_HOSTNAME || 'vz-2f983eda-800.b-cdn.net';
     const sanitizedSections = product.sections.map((section) => ({
       id: section.id,
       title: section.title,
       position: section.position,
-      lessons: section.lessons.map((lesson) => ({
-        id: lesson.id,
-        title: lesson.title,
-        description: lesson.description,
-        position: lesson.position,
-        durationSeconds: lesson.durationSeconds,
-        isFreePreview: lesson.isFreePreview,
-        thumbnailUrl: lesson.thumbnailUrl || product.thumbnailUrl,
-        status: lesson.status,
-      })),
+      lessons: section.lessons.map((lesson) => {
+        const safeThumb =
+          lesson.thumbnailUrl && !lesson.thumbnailUrl.startsWith('/uploads/')
+            ? lesson.thumbnailUrl
+            : lesson.isFreePreview && lesson.videoProviderId
+              ? `https://${cdnHostname}/${lesson.videoProviderId}/thumbnail.jpg`
+              : lesson.thumbnailUrl || product.thumbnailUrl;
+        return {
+          id: lesson.id,
+          title: lesson.title,
+          description: lesson.description,
+          position: lesson.position,
+          durationSeconds: lesson.durationSeconds,
+          isFreePreview: lesson.isFreePreview,
+          thumbnailUrl: safeThumb,
+          status: lesson.status,
+        };
+      }),
     }));
 
     let totalLessons = 0;
@@ -1041,7 +1050,7 @@ export class CourseService {
    * Isolated from the public catalog response to keep catalog caching fast and edge-compatible.
    */
   public async getLessonPreviewToken(slug: string, lessonId: string) {
-    const product = await prisma.product.findFirst({
+    let product = await prisma.product.findFirst({
       where: {
         slug,
         status: ProductStatus.PUBLISHED,
@@ -1058,6 +1067,29 @@ export class CourseService {
         },
       },
     });
+
+    if (
+      !product &&
+      (slug === 'hydraulic-engineering-mastery' || slug === 'hydraulic-system-basics')
+    ) {
+      product = await prisma.product.findFirst({
+        where: {
+          slug: { in: ['hydraulic-system-basics', 'hydraulic-engineering-mastery'] },
+          status: ProductStatus.PUBLISHED,
+          deletedAt: null,
+        },
+        include: {
+          sections: {
+            where: { isPublished: true },
+            include: {
+              lessons: {
+                where: { id: lessonId, isPublished: true },
+              },
+            },
+          },
+        },
+      });
+    }
 
     if (!product) {
       throw new NotFoundError('Course not found');
@@ -1085,11 +1117,17 @@ export class CourseService {
 
     const provider = getVideoProvider();
     const playback = await provider.generatePlaybackToken(foundLesson.videoProviderId, 3600);
+    const cdnHostname = env.BUNNY_STREAM_CDN_HOSTNAME || 'vz-2f983eda-800.b-cdn.net';
+    const resolvedThumbnail =
+      foundLesson.thumbnailUrl && !foundLesson.thumbnailUrl.startsWith('/uploads/')
+        ? foundLesson.thumbnailUrl
+        : `https://${cdnHostname}/${foundLesson.videoProviderId}/thumbnail.jpg`;
 
     return {
       lessonId: foundLesson.id,
       title: foundLesson.title,
-      thumbnailUrl: foundLesson.thumbnailUrl || product.thumbnailUrl,
+      durationSeconds: foundLesson.durationSeconds,
+      thumbnailUrl: resolvedThumbnail || product.thumbnailUrl,
       token: playback.token,
       expiresAt: playback.expiresAt,
       embedUrl: playback.embedUrl,

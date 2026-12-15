@@ -462,6 +462,7 @@ export class PlaybackService {
           title: lesson.title,
           durationSeconds: lesson.durationSeconds,
           thumbnailUrl: resolveLessonThumbnail(lesson.thumbnailUrl, lesson.videoProviderId),
+          isFreePreview: lesson.isFreePreview,
           isCompleted: !!prog?.completedAt,
           completedAt: prog?.completedAt ?? null,
           lastPositionSeconds: prog?.lastPositionSeconds ?? 0,
