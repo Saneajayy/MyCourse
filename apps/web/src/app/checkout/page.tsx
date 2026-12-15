@@ -97,7 +97,7 @@ function GPayLogo({ className = 'h-5 w-auto' }: { className?: string }) {
       <text
         x="19.5"
         y="14.5"
-        fill="#FFFFFF"
+        fill="#5F6368"
         fontSize="14"
         fontWeight="600"
         fontFamily="system-ui, -apple-system, 'Google Sans', Roboto, sans-serif"
@@ -120,7 +120,7 @@ function VisaLogo({ className = 'h-5 w-auto' }: { className?: string }) {
     >
       <path
         d="M19.4 16.5L21.8 1.5H25.6L23.2 16.5H19.4ZM35.8 1.8C35 1.5 33.7 1.2 32.1 1.2C28.4 1.2 25.8 3.2 25.8 6C25.8 8.1 27.6 9.3 28.9 10C30.2 10.7 30.7 11.1 30.7 11.8C30.7 12.9 29.5 13.4 28.3 13.4C26.8 13.4 25.9 13.1 24.6 12.4L24.1 12.1L23.4 15.3C24.4 15.8 26.2 16.2 28.1 16.2C32.1 16.2 34.7 14.2 34.7 11.4C34.7 9 32.7 7.7 31.1 6.9C29.9 6.3 29.4 5.9 29.4 5.2C29.4 4.5 30.1 3.9 31.5 3.9C32.7 3.9 33.7 4.2 34.6 4.6L35 4.8L35.8 1.8ZM43 1.5H40C39.1 1.5 38.3 1.8 38 2.6L32.4 16.5H36.4L37.2 14.1H42.1L42.6 16.5H46.3L43 1.5ZM38.3 11.1L40.3 5.3L41.5 11.1H38.3ZM16.2 1.5L12.5 11.8L12.1 9.9C11.4 7.5 10 5 8 3.7L11.5 16.5H15.5L20.2 1.5H16.2Z"
-        fill="#FFFFFF"
+        fill="#1A1F71"
       />
       <path
         d="M9.6 1.5H3.6L3.5 1.8C8.2 3 11.8 6.1 13.1 9.5L11.9 3.1C11.7 2 10.7 1.5 9.6 1.5Z"
@@ -161,7 +161,7 @@ function PaytmLogo({ className = 'h-5 w-auto' }: { className?: string }) {
       <text
         x="0"
         y="15.5"
-        fill="#FFFFFF"
+        fill="#002970"
         fontSize="17"
         fontWeight="900"
         fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
@@ -202,7 +202,7 @@ function RazorpayLogo({ className = 'h-3.5 w-auto' }: { className?: string }) {
       <text
         x="19"
         y="14.5"
-        fill="#FFFFFF"
+        fill="#072654"
         fontSize="13.5"
         fontWeight="800"
         fontFamily="system-ui, -apple-system, sans-serif"
@@ -805,9 +805,9 @@ function CheckoutContent() {
 
   if (courseLoading || authLoading) {
     return (
-      <div className="min-h-[100dvh] w-full bg-[#18181B] text-white flex flex-col items-center justify-center space-y-4 font-reddit select-none">
-        <Loader2 className="w-7 h-7 animate-spin text-white/80" />
-        <p className="text-[12px] tracking-[0.05em] uppercase text-[#A1A1AA]">
+      <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] flex flex-col items-center justify-center space-y-4 font-geom select-none">
+        <Loader2 className="w-7 h-7 animate-spin text-[#0A0A0A]" />
+        <p className="text-[12px] tracking-[0.05em] uppercase text-[#71717A]">
           Securing checkout session
         </p>
       </div>
@@ -815,11 +815,11 @@ function CheckoutContent() {
   }
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#18181B] text-white font-reddit selection:bg-white/15 selection:text-white grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] font-geom selection:bg-black/10 selection:text-[#0A0A0A] grid grid-cols-1 lg:grid-cols-2">
       {/* ============================================================== */}
       {/* 1. LEFT SPLIT PANEL (Desktop): Fractal Glass + Course Summary  */}
       {/* ============================================================== */}
-      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-white/15 p-10 xl:p-14 select-none lg:sticky lg:top-0 lg:h-[100dvh]">
+      <div className="hidden lg:flex lg:flex-col lg:justify-between relative overflow-hidden border-r border-black/15 p-10 xl:p-14 select-none lg:sticky lg:top-0 lg:h-[100dvh]">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -833,7 +833,7 @@ function CheckoutContent() {
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/50 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"
           aria-hidden="true"
         />
 
@@ -944,7 +944,7 @@ function CheckoutContent() {
       {/* ============================================================== */}
       {/* 2. MOBILE TOP SUMMARY BAND (Fractal Glass)                     */}
       {/* ============================================================== */}
-      <div className="lg:hidden relative w-full border-b border-white/15 overflow-hidden select-none px-5 py-5 sm:px-8 sm:py-6 space-y-5">
+      <div className="lg:hidden relative w-full min-h-[190px] sm:min-h-[215px] border-b border-black/15 overflow-hidden select-none px-5 py-5 sm:px-8 sm:py-6 flex flex-col">
         <Image
           src="/fractal-glass-5.jpg"
           alt="HydroBasics Industrial Hydraulic Engineer"
@@ -954,47 +954,38 @@ function CheckoutContent() {
           className="object-cover object-center select-none"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/60 to-black/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30"
           aria-hidden="true"
         />
 
-        {/* Mobile Top Header Row */}
-        <div className="relative z-10 flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
-            aria-label="HYDRO BASICS Home"
-          >
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
-              HYDRO
-            </span>
-            <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
-              BASICS
-            </span>
-          </Link>
+        <div className="relative z-10 flex-1 flex flex-col justify-between gap-8">
+          {/* Mobile Top Header Row */}
+          <div className="flex items-center justify-between">
+            <Link
+              href="/"
+              className="font-reddit inline-flex flex-col justify-center -space-y-0.5 leading-[0.92] text-white hover:opacity-85 transition-opacity"
+              aria-label="HYDRO BASICS Home"
+            >
+              <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+                HYDRO
+              </span>
+              <span className="font-reddit font-extrabold text-[18px] tracking-[0.01em] uppercase leading-[0.92]">
+                BASICS
+              </span>
+            </Link>
 
-          <Link
-            href={isAuthenticated ? '/dashboard' : '/'}
-            className="uppercase inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.05em] text-white/80 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>{isAuthenticated ? 'Dashboard' : 'Back to home'}</span>
-          </Link>
-        </div>
-
-        {/* Mobile Course Title + Coupon & Final Price */}
-        <div className="relative z-10 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-[20px] sm:text-[22px] font-medium text-white tracking-[-0.02em] leading-snug">
-              {course?.title || 'Hydraulic System Basics'}
-            </h2>
-            <span className="text-[10.5px] uppercase tracking-[0.05em] text-white/90 px-2 py-0.5 rounded-[4px] bg-white/10 border border-white/15">
-              12 Months Access
-            </span>
+            <Link
+              href={isAuthenticated ? '/dashboard' : '/'}
+              className="uppercase inline-flex items-center gap-1.5 text-[11.5px] tracking-[0.05em] text-white/80 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>{isAuthenticated ? 'Dashboard' : 'Back to home'}</span>
+            </Link>
           </div>
 
+          {/* Mobile Coupon & Final Price (anchored to bottom of image) */}
           <div className="flex items-end justify-between gap-3">
-            <div className="flex-1 min-w-0">
+            <div className="w-full max-w-[205px] sm:max-w-[240px] min-w-0">
               {appliedCoupon ? (
                 <div className="h-9 flex items-center gap-1.5 px-3 rounded-[4px] bg-emerald-500/20 border border-emerald-400/30 backdrop-blur-md text-emerald-300 text-[12px]">
                   <Tag className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -1012,13 +1003,13 @@ function CheckoutContent() {
                 </div>
               ) : (
                 <form onSubmit={handleApplyCoupon} className="w-full">
-                  <div className="flex items-center gap-2 w-full">
+                  <div className="flex items-center gap-1.5 w-full">
                     <input
                       type="text"
                       placeholder="COUPON CODE"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      className="h-9 flex-1 min-w-0 rounded-[4px] border border-white/20 bg-[#1B1C20]/85 backdrop-blur-md px-3 text-[12px] uppercase tracking-[0.04em] text-white placeholder:text-[#A1A1AA] focus:border-white/50 focus:outline-none transition-colors"
+                      className="h-9 flex-1 min-w-0 rounded-[4px] border border-white/20 bg-[#1B1C20]/85 backdrop-blur-md px-2.5 text-[12px] uppercase tracking-[0.04em] text-white placeholder:text-[#A1A1AA] focus:border-white/50 focus:outline-none transition-colors"
                     />
                     <button
                       type="submit"
@@ -1044,14 +1035,14 @@ function CheckoutContent() {
 
             <div className="flex flex-col items-end shrink-0 text-right">
               {discountPaise > 0 && (
-                <span className="text-[11px] line-through tabular-nums text-white/60">
+                <span className="text-[12px] line-through tabular-nums text-white/60">
                   ₹{(basePricePaise / 100).toLocaleString('en-IN')}
                 </span>
               )}
-              <span className="text-[10px] uppercase font-medium tracking-[0.05em] text-white/75">
+              <span className="text-[10.5px] uppercase font-medium tracking-[0.05em] text-white/75 mb-0.5">
                 Final Price
               </span>
-              <span className="text-[26px] sm:text-[30px] font-semibold tabular-nums tracking-[-0.025em] text-white leading-none">
+              <span className="text-[32px] sm:text-[36px] font-semibold tabular-nums tracking-[-0.03em] text-white leading-none">
                 ₹{(finalPricePaise / 100).toLocaleString('en-IN')}
               </span>
             </div>
@@ -1060,20 +1051,20 @@ function CheckoutContent() {
       </div>
 
       {/* ============================================================== */}
-      {/* 3. RIGHT SPLIT PANEL: Charcoal Dark Billing & Payment Form     */}
+      {/* 3. RIGHT SPLIT PANEL: Crisp White Billing & Payment Form       */}
       {/* ============================================================== */}
-      <div className="min-h-0 lg:min-h-[100dvh] flex flex-col bg-[#18181B] font-reddit">
+      <div className="min-h-0 lg:min-h-[100dvh] flex flex-col bg-white font-geom">
         {/* Top Row (Account Status + Desktop Back Link) */}
         <div className="px-5 py-4 sm:px-8 lg:px-10 lg:py-6 flex items-center justify-between select-none">
           <div>
             {!isAuthenticated ? (
-              <div className="text-[13px] text-[#A1A1AA]">
+              <div className="text-[13px] text-[#52525B]">
                 Already enrolled?{' '}
                 <Link
                   href="/login?redirect=/checkout"
-                  className="inline-flex items-center gap-1 font-medium text-white hover:opacity-80 transition-opacity ml-0.5"
+                  className="inline-flex items-center gap-1 font-medium text-[#0033FF] hover:opacity-80 transition-opacity ml-0.5"
                 >
-                  <span className="underline underline-offset-[3px] decoration-white/60">
+                  <span className="underline underline-offset-[3px] decoration-[#0033FF]/70">
                     Sign in
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -1081,12 +1072,12 @@ function CheckoutContent() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <span className="text-[13px] text-[#A1A1AA]">Signed in as</span>
-                <span className="text-[13px] font-medium text-white truncate max-w-[160px] sm:max-w-[240px]">
+                <span className="text-[13px] text-[#52525B]">Signed in as</span>
+                <span className="text-[13px] font-medium text-[#0A0A0A] truncate max-w-[160px] sm:max-w-[240px]">
                   {user?.name || user?.email}
                 </span>
                 {user?.emailVerifiedAt && (
-                  <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-400 shrink-0" />
+                  <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-600 shrink-0" />
                 )}
               </div>
             )}
@@ -1094,7 +1085,7 @@ function CheckoutContent() {
 
           <Link
             href={isAuthenticated ? '/dashboard' : '/'}
-            className="hidden lg:inline-flex items-center gap-1.5 uppercase text-[11.5px] sm:text-[12px] tracking-[0.05em] text-[#A1A1AA] hover:text-white transition-colors"
+            className="hidden lg:inline-flex items-center gap-1.5 text-[13.5px] font-normal text-[#52525B] hover:text-[#0A0A0A] transition-colors"
             title={isAuthenticated ? 'Back to Dashboard' : 'Back to Home'}
           >
             <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -1107,15 +1098,15 @@ function CheckoutContent() {
           <div className="w-full max-w-[440px] space-y-6 text-left">
             {/* Email Verification Warning Alert Gate */}
             {isAuthenticated && !user?.emailVerifiedAt && (
-              <div className="w-full bg-amber-500/10 border border-amber-500/25 rounded-[5px] p-4 sm:p-5 text-amber-200 space-y-3">
-                <div className="flex items-center gap-2 font-medium text-[14px] text-amber-300">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="w-full bg-amber-50 border border-amber-200 rounded-[4px] p-4 sm:p-5 text-amber-900 space-y-3">
+                <div className="flex items-center gap-2 font-medium text-[14px] text-amber-900">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>Action Required: Email Verification</span>
                 </div>
-                <p className="text-[13px] text-amber-200/90 leading-relaxed">
+                <p className="text-[13px] text-amber-800 leading-relaxed">
                   Before purchasing, RBI/tax compliance requires a verified email address. We sent a
                   verification code to{' '}
-                  <strong className="font-medium text-white">{user?.email}</strong>.
+                  <strong className="font-medium text-amber-950">{user?.email}</strong>.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <Link
@@ -1124,7 +1115,7 @@ function CheckoutContent() {
                         ? `/verify-email?email=${encodeURIComponent(user.email)}`
                         : '/verify-email'
                     }
-                    className="h-9 px-3.5 bg-amber-400 hover:bg-amber-300 text-[#0A0A0A] font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center justify-center cursor-pointer"
+                    className="h-9 px-3.5 bg-[#0A0A0A] hover:bg-neutral-800 text-white font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center justify-center cursor-pointer"
                   >
                     Enter 6-Digit OTP
                   </Link>
@@ -1132,7 +1123,7 @@ function CheckoutContent() {
                     type="button"
                     onClick={handleResendVerification}
                     disabled={resendingVerification}
-                    className="h-9 px-3 bg-[#222327] hover:bg-[#2A2B30] text-white border border-white/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
+                    className="h-9 px-3 bg-white hover:bg-neutral-50 text-[#0A0A0A] border border-black/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
                   >
                     {resendingVerification ? (
                       <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
@@ -1145,7 +1136,7 @@ function CheckoutContent() {
                     type="button"
                     onClick={handleCheckVerification}
                     disabled={checkingVerification}
-                    className="h-9 px-3 bg-[#222327] hover:bg-[#2A2B30] text-white border border-white/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
+                    className="h-9 px-3 bg-white hover:bg-neutral-50 text-[#0A0A0A] border border-black/15 font-medium text-[12.5px] rounded-[4px] transition-colors flex items-center cursor-pointer disabled:opacity-60"
                   >
                     {checkingVerification ? (
                       <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
@@ -1160,10 +1151,10 @@ function CheckoutContent() {
 
             {/* Billing Headline */}
             <div className="space-y-1.5">
-              <h1 className="text-[26px] sm:text-[32px] font-medium text-white tracking-[-0.025em] leading-[1.12]">
+              <h1 className="text-[26px] sm:text-[32px] font-medium text-[#0A0A0A] tracking-[-0.025em] leading-[1.12]">
                 Billing details.
               </h1>
-              <p className="text-[14px] text-[#A1A1AA] leading-relaxed">
+              <p className="text-[14px] text-[#52525B] leading-relaxed">
                 Enter your contact and tax invoice information.
               </p>
             </div>
@@ -1175,9 +1166,9 @@ function CheckoutContent() {
                 <div>
                   <label
                     htmlFor="checkout-first-name"
-                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#52525B] block mb-2"
                   >
-                    First Name <span className="text-rose-400">*</span>
+                    First Name <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="checkout-first-name"
@@ -1186,15 +1177,15 @@ function CheckoutContent() {
                     placeholder="Ramesh"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                    className="w-full h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="checkout-last-name"
-                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#52525B] block mb-2"
                   >
-                    Last Name <span className="text-rose-400">*</span>
+                    Last Name <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="checkout-last-name"
@@ -1203,7 +1194,7 @@ function CheckoutContent() {
                     placeholder="Kumar"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                    className="w-full h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]"
                   />
                 </div>
               </div>
@@ -1212,9 +1203,9 @@ function CheckoutContent() {
               <div>
                 <label
                   htmlFor="checkout-email"
-                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#52525B] block mb-2"
                 >
-                  Email Address <span className="text-rose-400">*</span>
+                  Email Address <span className="text-rose-600">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -1226,15 +1217,15 @@ function CheckoutContent() {
                     placeholder="engineer@plant.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={`w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors ${
+                    className={`w-full h-11 px-3.5 border border-black/15 rounded-[4px] text-[14.5px] font-normal outline-none focus:outline-none focus:ring-0 transition-colors ${
                       isAuthenticated
-                        ? 'text-[#A1A1AA] cursor-not-allowed select-none pr-10'
-                        : 'text-white placeholder:text-[#71717A]'
+                        ? 'bg-[#FAFAFA] text-[#71717A] cursor-not-allowed select-none pr-10'
+                        : 'bg-white hover:border-black/35 focus:border-[#0033FF] text-[#0A0A0A] placeholder:text-[#A1A1AA]'
                     }`}
                   />
                   {isAuthenticated && user?.emailVerifiedAt && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <Check className="w-4 h-4 stroke-[2.5] text-emerald-400" />
+                      <Check className="w-4 h-4 stroke-[2.5] text-emerald-600" />
                     </div>
                   )}
                 </div>
@@ -1244,9 +1235,9 @@ function CheckoutContent() {
               <div>
                 <label
                   htmlFor="checkout-phone"
-                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block mb-2"
+                  className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#52525B] block mb-2"
                 >
-                  Phone Number <span className="text-rose-400">*</span>
+                  Phone Number <span className="text-rose-600">*</span>
                 </label>
                 <input
                   id="checkout-phone"
@@ -1255,7 +1246,7 @@ function CheckoutContent() {
                   placeholder="+91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] tabular-nums font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                  className="w-full h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] tabular-nums font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]"
                 />
               </div>
 
@@ -1264,7 +1255,7 @@ function CheckoutContent() {
                 <div className="flex items-center justify-between mb-2">
                   <label
                     htmlFor="checkout-gstin"
-                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#A1A1AA] block"
+                    className="uppercase text-[11px] font-medium tracking-[0.05em] text-[#52525B] block"
                   >
                     Company GSTIN
                   </label>
@@ -1276,7 +1267,7 @@ function CheckoutContent() {
                   placeholder="22AAAAA0000A1Z5"
                   value={gstin}
                   onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                  className="w-full h-11 px-3.5 bg-[#1B1C20] border border-white/15 hover:border-white/25 focus:border-white/50 rounded-[4px] text-white text-[14.5px] uppercase tracking-[0.02em] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#71717A]"
+                  className="w-full h-11 px-3.5 bg-white border border-black/15 hover:border-black/35 focus:border-[#0033FF] rounded-[4px] text-[#0A0A0A] text-[14.5px] uppercase tracking-[0.02em] font-normal outline-none focus:outline-none focus:ring-0 transition-colors placeholder:text-[#A1A1AA]"
                 />
               </div>
             </div>
@@ -1285,7 +1276,7 @@ function CheckoutContent() {
             {checkoutError && (
               <div
                 role="alert"
-                className="p-3.5 rounded-[4px] bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[13.5px] font-normal text-center"
+                className="p-3.5 rounded-[4px] bg-rose-50 border border-rose-200 text-rose-700 text-[13.5px] font-normal text-center"
               >
                 <span>{checkoutError}</span>
               </div>
@@ -1296,7 +1287,7 @@ function CheckoutContent() {
               {!isAuthenticated ? (
                 <Link
                   href="/login?redirect=/checkout"
-                  className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer select-none"
+                  className="w-full h-11 sm:h-12 px-6 bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer select-none"
                 >
                   <span>Sign in to continue checkout</span>
                   <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.75} />
@@ -1305,7 +1296,7 @@ function CheckoutContent() {
                 <button
                   type="button"
                   disabled
-                  className="w-full h-11 sm:h-12 px-6 bg-[#222327] text-[#71717A] font-medium text-[13.5px] uppercase tracking-[0.04em] rounded-[5px] opacity-80 cursor-not-allowed flex items-center justify-center text-center select-none border border-white/10"
+                  className="w-full h-11 sm:h-12 px-6 bg-neutral-100 text-[#71717A] font-medium text-[13.5px] uppercase tracking-[0.04em] rounded-[5px] opacity-80 cursor-not-allowed flex items-center justify-center text-center select-none border border-black/10"
                 >
                   Verify email to enable payment
                 </button>
@@ -1314,11 +1305,11 @@ function CheckoutContent() {
                   type="button"
                   onClick={handleProceedToPayment}
                   disabled={quoteLoading || isSubmitting}
-                  className="w-full h-11 sm:h-12 px-6 bg-white hover:bg-neutral-200 active:bg-neutral-300 text-[#0A0A0A] font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer select-none"
+                  className="w-full h-11 sm:h-12 px-6 bg-[#0A0A0A] hover:bg-neutral-800 active:bg-neutral-900 text-white font-medium text-[15px] tracking-[-0.01em] rounded-[5px] transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer select-none"
                 >
                   {isSubmitting || quoteLoading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#0A0A0A]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
                       <span>Processing</span>
                     </>
                   ) : (
@@ -1332,13 +1323,17 @@ function CheckoutContent() {
             </div>
 
             {/* Payment Methods & Security Guarantee */}
-            <div className="border-t border-white/15 pt-5 space-y-4 text-center select-none">
-              <div className="flex items-center justify-center gap-1.5 text-[#A1A1AA] text-[12.5px] font-medium">
+            <div className="border-t border-black/15 pt-5 flex flex-col items-center gap-3.5 text-center select-none">
+              <div className="flex items-center justify-center gap-1.5 text-[#71717A] text-[12.5px] font-medium">
                 <span>Secured by</span>
                 <RazorpayLogo className="h-4 w-auto" />
               </div>
 
-              <div className="flex items-center justify-center gap-6 sm:gap-7 pt-1 flex-nowrap">
+              <p className="text-[11.5px] text-[#71717A] font-normal leading-none">
+                Accepted payment methods
+              </p>
+
+              <div className="mt-1 flex items-center justify-center gap-6 sm:gap-7 flex-nowrap">
                 <div
                   title="Google Pay (GPay)"
                   className="shrink-0 flex items-center justify-center translate-x-1.5"
@@ -1377,9 +1372,9 @@ export default function CheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100dvh] w-full bg-[#18181B] text-white flex flex-col items-center justify-center space-y-4 font-reddit select-none">
-          <Loader2 className="w-7 h-7 animate-spin text-white/80" />
-          <p className="text-[12px] tracking-[0.05em] uppercase text-[#A1A1AA]">
+        <div className="min-h-[100dvh] w-full bg-white text-[#0A0A0A] flex flex-col items-center justify-center space-y-4 font-geom select-none">
+          <Loader2 className="w-7 h-7 animate-spin text-[#0A0A0A]" />
+          <p className="text-[12px] tracking-[0.05em] uppercase text-[#71717A]">
             Loading checkout session
           </p>
         </div>
