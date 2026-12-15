@@ -4,6 +4,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { MessageSquare, SendHorizontal, Trash2, X, Loader2, AlertCircle } from 'lucide-react';
 import { interactionsApi, LessonComment } from '../../lib/interactions';
 import { useAuth } from '../../context/auth-context';
+import { UserAvatar } from '../ui/user-avatar';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -89,20 +90,29 @@ function CommentThreadItem({
     >
       {/* Left: Avatar & Continuous Vertical Thread Line */}
       <div className="flex flex-col items-center shrink-0">
-        <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center shrink-0 select-none bg-white/[0.08] text-white/60">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="w-full h-full"
-          >
-            <circle cx="12" cy="7.5" r="3.5" />
-            <path d="M1.5 22.5c0-4.8 4.7-8 10.5-8s10.5 3.2 10.5 8" />
-          </svg>
-        </div>
+        {comment.isDeleted ? (
+          <div className="w-6 h-6 rounded-full overflow-hidden flex items-center justify-center shrink-0 select-none bg-white/[0.08] text-white/60">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-full h-full"
+            >
+              <circle cx="12" cy="7.5" r="3.5" />
+              <path d="M1.5 22.5c0-4.8 4.7-8 10.5-8s10.5 3.2 10.5 8" />
+            </svg>
+          </div>
+        ) : (
+          <UserAvatar
+            seed={comment.user.id || comment.userId}
+            avatarUrl={comment.user.avatarUrl}
+            name={isCommentAdmin ? 'Instructor' : comment.user.name}
+            size={24}
+          />
+        )}
         <div className="w-[1.5px] bg-white/15 flex-1 my-1" />
       </div>
 
@@ -363,7 +373,7 @@ export function CommentsPanel({ lessonId, onClose, className = '' }: CommentsPan
 
   return (
     <div
-      className={`bg-[#101012] rounded-xl flex flex-col overflow-hidden h-full select-text font-reddit ${className}`}
+      className={`bg-[#101012] rounded-xl flex flex-col overflow-hidden h-full select-text font-satoshi ${className}`}
     >
       {/* 1. Header */}
       <div className="h-12 px-4 border-b border-white/[0.08] flex items-center justify-between shrink-0 bg-[#101012]">

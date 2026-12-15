@@ -86,6 +86,7 @@ model User {
   status                 UserStatus              @default(ACTIVE)
   emailVerifiedAt        DateTime?               @db.Timestamptz
   googleId               String?                 @unique
+  avatarUrl              String?
   tokenVersion           Int                     @default(0)
   twoFactorSecretEncrypted String?
   twoFactorEnrolledAt    DateTime?               @db.Timestamptz

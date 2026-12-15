@@ -7,6 +7,7 @@ export interface CommentUser {
   id: string;
   name: string;
   role: UserRole;
+  avatarUrl?: string | null;
 }
 
 export interface CommentItem {
@@ -128,6 +129,7 @@ export class InteractionsService {
             id: true,
             name: true,
             role: true,
+            avatarUrl: true,
           },
         },
       },
@@ -150,6 +152,7 @@ export class InteractionsService {
           id: c.user.id,
           name: c.isDeleted ? 'Deleted User' : c.user.name,
           role: c.user.role,
+          avatarUrl: c.isDeleted ? null : (c.user.avatarUrl ?? null),
         },
         replies: [],
       };
@@ -242,6 +245,7 @@ export class InteractionsService {
             id: true,
             name: true,
             role: true,
+            avatarUrl: true,
           },
         },
       },
@@ -260,6 +264,7 @@ export class InteractionsService {
         id: created.user.id,
         name: created.user.name,
         role: created.user.role,
+        avatarUrl: created.user.avatarUrl ?? null,
       },
       replies: [],
     };
@@ -367,6 +372,7 @@ export class InteractionsService {
             id: true,
             name: true,
             role: true,
+            avatarUrl: true,
           },
         },
       },
@@ -385,6 +391,7 @@ export class InteractionsService {
         id: created.user.id,
         name: created.user.name,
         role: created.user.role,
+        avatarUrl: created.user.avatarUrl ?? null,
       },
       replies: [],
     };

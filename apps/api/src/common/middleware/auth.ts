@@ -10,6 +10,7 @@ export interface AuthenticatedUser {
   email: string;
   name: string;
   phone?: string | null;
+  avatarUrl?: string | null;
   role: UserRole;
   status: UserStatus;
   emailVerifiedAt: Date | null;
@@ -50,6 +51,7 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
         email: true,
         name: true,
         phone: true,
+        avatarUrl: true,
         role: true,
         status: true,
         emailVerifiedAt: true,
@@ -175,6 +177,7 @@ export async function optionalAuth(
         email: true,
         name: true,
         phone: true,
+        avatarUrl: true,
         role: true,
         status: true,
         emailVerifiedAt: true,

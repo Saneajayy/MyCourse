@@ -4,6 +4,7 @@ export interface CommentUser {
   id: string;
   name: string;
   role: 'STUDENT' | 'ADMIN' | 'SUPPORT';
+  avatarUrl?: string | null;
 }
 
 export interface LessonComment {

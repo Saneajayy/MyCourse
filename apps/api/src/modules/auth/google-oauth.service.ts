@@ -127,6 +127,10 @@ export class GoogleOAuthService {
     }
 
     const normalizedEmail = profile.email.trim().toLowerCase();
+    const pictureUrl =
+      typeof profile.picture === 'string' && /^https:\/\//i.test(profile.picture)
+        ? profile.picture.slice(0, 1000)
+        : null;
 
     // Link by verified email or Google ID
     let user = await prisma.user.findFirst({
@@ -157,6 +161,7 @@ export class GoogleOAuthService {
             tokenVersion: { increment: 1 },
             emailVerifiedAt: new Date(),
             lastLoginAt: new Date(),
+            ...(pictureUrl ? { avatarUrl: pictureUrl } : {}),
           },
         });
 
@@ -179,6 +184,7 @@ export class GoogleOAuthService {
           data: {
             googleId: user.googleId ?? profile.sub,
             lastLoginAt: new Date(),
+            ...(pictureUrl ? { avatarUrl: pictureUrl } : {}),
           },
         });
       }
@@ -195,6 +201,7 @@ export class GoogleOAuthService {
           status: UserStatus.ACTIVE,
           emailVerifiedAt: new Date(),
           lastLoginAt: new Date(),
+          avatarUrl: pictureUrl,
         },
       });
     }

@@ -8,6 +8,7 @@ import { apiClient, ApiError, getAccessToken } from '../../lib/api-client';
 import { formatDisplayOrderId } from '../../lib/order';
 import { siteConfig } from '../../config/site';
 import { useToast } from '../../components/ui';
+import { UserAvatar } from '../../components/ui/user-avatar';
 import {
   User as UserIcon,
   Menu,
@@ -23,19 +24,14 @@ import {
   Lock,
   ArrowLeft,
   ArrowRight,
-  Sigma,
-  LogOut,
   Layers,
   Files,
   IndianRupee,
   Settings,
   Award,
-  ChevronDown,
-  Shapes,
 } from 'lucide-react';
 import {
   HydraulicCalculator,
-  CALCULATOR_SUB_SECTIONS,
   type CalculatorSection,
 } from '../../components/calculator/HydraulicCalculator';
 
@@ -110,18 +106,38 @@ function CloseBarsProgressBar({ percent = 0 }: { percent: number }) {
       aria-valuemax={100}
     >
       {/* Percentage on Left Side Only */}
-      <span className="text-[#0A0A0A] font-medium text-[12.5px] tabular-nums leading-none shrink-0 select-none">
+      <span className="text-white font-medium text-[12.5px] tabular-nums leading-none shrink-0 select-none">
         {clamped}%
       </span>
 
       {/* Sleek Progress Bar Track */}
-      <div className="flex-1 h-1.5 bg-black/10 rounded-full overflow-hidden">
+      <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
         <div
-          className="h-full bg-[#0A0A0A] rounded-full transition-all duration-300"
+          className="h-full bg-white rounded-full transition-all duration-300"
           style={{ width: `${clamped}%` }}
         />
       </div>
     </div>
+  );
+}
+
+function TbLogout2({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.85}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M10 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+      <path d="M15 12h-12l3 -3" />
+      <path d="M6 15l-3 -3" />
+    </svg>
   );
 }
 
@@ -155,7 +171,6 @@ function StudentDashboardContent() {
     }
     return 'cylinder';
   });
-  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
 
   useEffect(() => {
     const tab = searchParams.get('tab');
@@ -166,12 +181,8 @@ function StudentDashboardContent() {
     const preview = searchParams.get('preview_unlocked') === 'true';
     if (tab === 'tools') {
       setActiveTab('calculator');
-      setIsCalculatorOpen(true);
     } else if (tab && VALID_TABS.includes(tab as DashboardTab)) {
       setActiveTab(tab as DashboardTab);
-      if (tab === 'calculator') {
-        setIsCalculatorOpen(true);
-      }
     } else if (preview) {
       setActiveTab('certificates');
     }
@@ -216,34 +227,6 @@ function StudentDashboardContent() {
     }
   }, []);
 
-  const desktopNavRef = useRef<HTMLElement | null>(null);
-  const tabRefs = useRef<{ [key in DashboardTab]?: HTMLButtonElement | null }>({});
-  const [mounted, setMounted] = useState(false);
-  const prevSectionRef = useRef<'main' | 'tool' | 'profile' | null>(null);
-  const [slideEnabledSection, setSlideEnabledSection] = useState<
-    'main' | 'tool' | 'profile' | null
-  >(null);
-  const [sectionIndicators, setSectionIndicators] = useState<{
-    main: { top: number; height: number };
-    tool: { top: number; height: number };
-    profile: { top: number; height: number };
-  }>({
-    main: { top: 0, height: 0 },
-    tool: { top: 0, height: 0 },
-    profile: { top: 0, height: 0 },
-  });
-
-  const currentSection: 'main' | 'tool' | 'profile' =
-    activeTab === 'courses' || activeTab === 'certificates'
-      ? 'main'
-      : activeTab === 'calculator' || activeTab === 'symbols'
-        ? 'tool'
-        : 'profile';
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Courses state
   const [courses, setCourses] = useState<EnrolledCourse[]>([]);
   const [coursesLoading, setCoursesLoading] = useState(true);
@@ -254,7 +237,6 @@ function StudentDashboardContent() {
     if (isTouchDraggingRef.current) return;
     setActiveTab('calculator');
     setActiveCalculatorSection(subSection);
-    setIsCalculatorOpen(true);
     setIsMobileMenuOpen(false);
 
     const url = new URL(window.location.href);
@@ -269,9 +251,6 @@ function StudentDashboardContent() {
       if (isTouchDraggingRef.current) return;
       setActiveTab(newTab);
       setIsMobileMenuOpen(false);
-      if (newTab === 'calculator') {
-        setIsCalculatorOpen(true);
-      }
       const url = new URL(window.location.href);
       url.searchParams.set('tab', newTab);
       if (newTab === 'calculator') {
@@ -283,69 +262,6 @@ function StudentDashboardContent() {
     },
     [activeCalculatorSection],
   );
-
-  useEffect(() => {
-    if (activeTab === 'calculator') {
-      setIsCalculatorOpen(true);
-    }
-  }, [activeTab]);
-
-  // Smoothly move highlight pill to active tab within its own section
-  const updateIndicator = useCallback(() => {
-    const isMainTab = activeTab === 'courses' || activeTab === 'certificates';
-    const isToolTab = activeTab === 'calculator' || activeTab === 'symbols';
-
-    const targetSection: 'main' | 'tool' | 'profile' = isMainTab
-      ? 'main'
-      : isToolTab
-        ? 'tool'
-        : 'profile';
-
-    const activeEl = tabRefs.current[activeTab];
-    if (!activeEl) return;
-
-    const isSameSection = prevSectionRef.current === targetSection;
-
-    if (targetSection === 'main') {
-      setSectionIndicators((prev) => ({
-        ...prev,
-        main: { top: activeEl.offsetTop, height: activeEl.offsetHeight },
-      }));
-    } else if (targetSection === 'tool') {
-      setSectionIndicators((prev) => ({
-        ...prev,
-        tool: { top: activeEl.offsetTop, height: activeEl.offsetHeight },
-      }));
-    } else if (targetSection === 'profile') {
-      setSectionIndicators((prev) => ({
-        ...prev,
-        profile: { top: activeEl.offsetTop, height: activeEl.offsetHeight },
-      }));
-    }
-
-    if (isSameSection) {
-      setSlideEnabledSection(targetSection);
-    } else {
-      // Cross-section switch: immediately disable transition so the previous section doesn't leave a ghost shadow
-      setSlideEnabledSection(null);
-      requestAnimationFrame(() => {
-        setSlideEnabledSection(targetSection);
-      });
-      prevSectionRef.current = targetSection;
-    }
-  }, [activeTab]);
-
-  useEffect(() => {
-    updateIndicator();
-    const rafId = requestAnimationFrame(updateIndicator);
-    const timer = setTimeout(updateIndicator, 310);
-    window.addEventListener('resize', updateIndicator);
-    return () => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateIndicator);
-    };
-  }, [updateIndicator, isCalculatorOpen, coursesLoading, authLoading]);
 
   // Profile state
   const [name, setName] = useState('');
@@ -636,44 +552,76 @@ function StudentDashboardContent() {
     };
   }, [studentFirstName]);
 
+  const navTabs = [...mainNavTabs, ...profileNavTabs];
+
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-[#F4F4F5] text-[#0A0A0A] p-2 sm:p-2.5 overflow-hidden font-geom select-none z-10 flex">
-      <div className="w-full h-full bg-white rounded-xl overflow-hidden flex flex-col md:flex-row">
+    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-satoshi select-none z-10 flex gap-1.5">
+      {/* ============================================================== */}
+      {/* 0. LEFT STRIP: USER AVATAR (top) + LOG OUT (bottom)            */}
+      {/* ============================================================== */}
+      <aside className="hidden md:flex w-[72px] shrink-0 h-full bg-[#101012] rounded-xl flex-col items-center justify-between py-4">
+        <button
+          type="button"
+          onClick={() => handleTabChange('profile')}
+          title={user?.name ? `${user.name} — Settings` : 'Settings'}
+          aria-label="Open account settings"
+          className="rounded-full cursor-pointer transition-opacity hover:opacity-85 focus:outline-none"
+        >
+          <UserAvatar
+            seed={user?.id || user?.email || user?.name}
+            avatarUrl={user?.avatarUrl}
+            name={user?.name}
+            size={38}
+          />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => logout()}
+          title="Log out"
+          aria-label="Log out"
+          className="w-10 h-10 rounded-[8px] flex items-center justify-center text-[#c2c4cc] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+        >
+          <TbLogout2 className="w-[21px] h-[21px]" />
+        </button>
+      </aside>
+
+      <div className="flex-1 min-w-0 h-full flex flex-col md:flex-row gap-1.5">
         {/* ============================================================== */}
-        {/* 1. LEFT SIDEBAR: NAVIGATION TABS                               */}
+        {/* 1. SIDEBAR: BRAND HEADER + BORDERED TAB ROWS                   */}
         {/* ============================================================== */}
-        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-black/15 flex flex-col overflow-hidden font-satoshi">
-          {/* Top Header: Brand Logo HYDRO BASICS + Back / Home Link + Mobile Sandwich Button */}
-          <div className="px-4 py-3.5 flex items-center justify-between shrink-0">
+        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden font-satoshi">
+          {/* Header: Brand Logo + Back to Home + Mobile Sandwich Button */}
+          <div className="px-4 h-[60px] flex items-center justify-between shrink-0 border-b border-white/[0.08]">
             <Link
               href="/"
-              className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-[#0033FF] hover:opacity-90 transition-opacity select-none"
+              className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-white hover:text-white/80 transition-colors select-none"
               title="HYDRO BASICS Home"
             >
-              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
                 HYDRO
               </span>
-              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
                 BASICS
               </span>
             </Link>
             <div className="flex items-center gap-2.5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-[12.5px] text-[#71717A] hover:text-[#0A0A0A] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[13px] text-[#c2c4cc]/70 hover:text-white transition-colors"
                 title="Back to Home"
               >
                 <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
                 <span>Home</span>
               </Link>
 
-              {/* Sandwich Toggle Button on right of Home (Mobile only) */}
+              {/* Sandwich Toggle Button (Mobile only) */}
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Menu'}
                 aria-expanded={isMobileMenuOpen}
-                className="md:hidden w-8 h-8 relative flex items-center justify-center text-[#52525B] hover:text-[#0A0A0A] hover:bg-black/[0.04] rounded-[5px] transition-colors cursor-pointer select-none"
+                className="md:hidden w-8 h-8 relative flex items-center justify-center text-[#c2c4cc] hover:text-white hover:bg-white/[0.06] rounded-[5px] transition-colors cursor-pointer select-none"
               >
                 <Menu
                   className={`w-4 h-4 stroke-[2] absolute transition-all duration-200 ${
@@ -693,473 +641,74 @@ function StudentDashboardContent() {
             </div>
           </div>
 
-          {/* Thin Stroke Separation Line */}
-          <div className="border-b border-black/15 w-full shrink-0" />
-
-          {/* Mobile Expandable Tabs Stack (Sandwich Dropdown) */}
-          <div
-            className={`md:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
-              isMobileMenuOpen
-                ? 'grid-rows-[1fr] opacity-100'
-                : 'grid-rows-[0fr] opacity-0 pointer-events-none'
-            }`}
-          >
-            <div className="max-h-[min(72vh,calc(100dvh-120px))] overflow-y-auto custom-scrollbar overscroll-contain [touch-action:pan-y]">
-              <nav
-                aria-label="Student Navigation Mobile"
-                onTouchStart={handleMobileNavTouchStart}
-                onTouchMove={handleMobileNavTouchMove}
-                onTouchEnd={handleMobileNavTouchEnd}
-                onTouchCancel={handleMobileNavTouchEnd}
-                onClickCapture={handleMobileNavClickCapture}
-                className="flex flex-col px-2.5 py-3 select-none [-webkit-tap-highlight-color:transparent]"
-              >
-                {/* SECTION 1: Main */}
-                <div className="px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-                  Main
-                </div>
-                <div className="flex flex-col gap-[3px]">
-                  {mainNavTabs.map((tab) => {
-                    const isActive = activeTab === tab.id;
-                    const Icon = tab.icon;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => handleTabChange(tab.id)}
-                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none [-webkit-tap-highlight-color:transparent] ${
-                          isActive ? 'bg-black/[0.06]' : 'hover:bg-black/[0.03]'
-                        }`}
-                      >
-                        <Icon
-                          strokeWidth={1.85}
-                          className="w-[17px] h-[17px] shrink-0 text-black"
-                        />
-                        <span className="truncate">{tab.label}</span>
-                      </button>
-                    );
-                  })}
-
-                  {user?.role === 'ADMIN' && (
-                    <Link
-                      href="/admin"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] rounded-[7px] text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer select-none [-webkit-tap-highlight-color:transparent]"
-                    >
-                      <ShieldCheck
-                        strokeWidth={1.85}
-                        className="w-[17px] h-[17px] shrink-0 text-emerald-600"
-                      />
-                      <span>Admin Console</span>
-                    </Link>
-                  )}
-                </div>
-
-                {/* SECTION 2: Tools */}
-                <div className="mt-5 px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-                  Tools
-                </div>
-                <div className="flex flex-col gap-[3px]">
-                  {/* Item 1: Calculator with expandable nested sub-sections */}
-                  <div className="flex flex-col gap-[3px]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsCalculatorOpen((prev) => !prev);
-                      }}
-                      className={`w-full flex items-center justify-between px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none group [-webkit-tap-highlight-color:transparent] ${
-                        activeTab === 'calculator' && !isCalculatorOpen
-                          ? 'bg-black/[0.06]'
-                          : 'hover:bg-black/[0.03]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Sigma
-                          strokeWidth={1.85}
-                          className="w-[17px] h-[17px] shrink-0 text-black"
-                        />
-                        <span className="truncate">Calculator</span>
-                      </div>
-                      <ChevronDown
-                        strokeWidth={1.75}
-                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                          isCalculatorOpen ? 'rotate-180 text-[#52525B]' : 'rotate-0 text-[#71717A]'
-                        }`}
-                      />
-                    </button>
-
-                    {/* Nested Sub-sections with Tree Line */}
-                    <div
-                      className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
-                        isCalculatorOpen
-                          ? 'max-h-[200px] opacity-100'
-                          : 'max-h-0 opacity-0 pointer-events-none'
-                      }`}
-                    >
-                      <div className="flex flex-col pt-0.5">
-                        {CALCULATOR_SUB_SECTIONS.map((sub, idx) => {
-                          const isSubActive =
-                            activeTab === 'calculator' && activeCalculatorSection === sub.id;
-                          const isLast = idx === CALCULATOR_SUB_SECTIONS.length - 1;
-
-                          return (
-                            <div key={sub.id} className="relative flex items-center h-[34px]">
-                              <svg
-                                className="absolute left-0 top-0 w-7 h-full pointer-events-none"
-                                viewBox="0 0 28 34"
-                                fill="none"
-                              >
-                                {!isLast && (
-                                  <line
-                                    x1="20"
-                                    y1="0"
-                                    x2="20"
-                                    y2="34"
-                                    stroke="rgba(0, 0, 0, 0.14)"
-                                    strokeWidth="1.25"
-                                  />
-                                )}
-                                <path
-                                  d="M 20 0 V 9 C 20 14, 23 17, 28 17"
-                                  stroke={isSubActive ? '#0A0A0A' : 'rgba(0, 0, 0, 0.14)'}
-                                  strokeWidth="1.25"
-                                  fill="none"
-                                />
-                              </svg>
-                              <button
-                                type="button"
-                                onClick={() => handleCalculatorSubSectionChange(sub.id)}
-                                className={`ml-7 w-full flex items-center px-3 py-1 text-[14px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none truncate [-webkit-tap-highlight-color:transparent] ${
-                                  isSubActive ? 'bg-black/[0.06]' : 'hover:bg-black/[0.03]'
-                                }`}
-                              >
-                                <span className="truncate">{sub.label}</span>
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Item 2: Symbols */}
-                  <button
-                    type="button"
-                    onClick={() => handleTabChange('symbols')}
-                    className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none [-webkit-tap-highlight-color:transparent] ${
-                      activeTab === 'symbols' ? 'bg-black/[0.06]' : 'hover:bg-black/[0.03]'
-                    }`}
-                  >
-                    <Shapes strokeWidth={1.85} className="w-[17px] h-[17px] shrink-0 text-black" />
-                    <span className="truncate">Symbols</span>
-                  </button>
-                </div>
-
-                {/* SECTION 3: Profile */}
-                <div className="mt-5 px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-                  Profile
-                </div>
-                <div className="flex flex-col gap-[3px]">
-                  {profileNavTabs.map((tab) => {
-                    const isActive = activeTab === tab.id;
-                    const Icon = tab.icon;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => handleTabChange(tab.id)}
-                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none [-webkit-tap-highlight-color:transparent] ${
-                          isActive ? 'bg-black/[0.06]' : 'hover:bg-black/[0.03]'
-                        }`}
-                      >
-                        <Icon
-                          strokeWidth={1.85}
-                          className="w-[17px] h-[17px] shrink-0 text-black"
-                        />
-                        <span className="truncate">{tab.label}</span>
-                      </button>
-                    );
-                  })}
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      logout();
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] rounded-[7px] text-black hover:text-rose-600 hover:bg-rose-50/70 transition-colors cursor-pointer select-none text-left group [-webkit-tap-highlight-color:transparent]"
-                  >
-                    <LogOut
-                      strokeWidth={1.85}
-                      className="w-[17px] h-[17px] shrink-0 text-black group-hover:text-rose-600 transition-colors"
-                    />
-                    <span>Log Out</span>
-                  </button>
-                </div>
-              </nav>
-            </div>
-          </div>
-
-          {/* Desktop Vertical Tabs Stack with Smooth Sliding Highlight Pill */}
+          {/* Tab rows — desktop always visible, mobile toggled by sandwich button */}
           <nav
-            ref={desktopNavRef}
-            aria-label="Student Navigation Desktop"
-            style={{ overflowAnchor: 'none' }}
-            className="relative hidden md:flex flex-1 flex-col overflow-y-auto custom-scrollbar px-2.5 py-4"
+            aria-label="Student Navigation"
+            onTouchStart={handleMobileNavTouchStart}
+            onTouchMove={handleMobileNavTouchMove}
+            onTouchEnd={handleMobileNavTouchEnd}
+            onTouchCancel={handleMobileNavTouchEnd}
+            onClickCapture={handleMobileNavClickCapture}
+            className={`${
+              isMobileMenuOpen ? 'flex' : 'hidden'
+            } md:flex flex-col flex-1 overflow-y-auto custom-scrollbar select-none [-webkit-tap-highlight-color:transparent]`}
           >
-            {/* SECTION 1: Main */}
-            <div className="px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-              Main
-            </div>
-            <div className="relative flex flex-col gap-[3px]">
-              {/* Smooth Sliding Highlight Pill for Main */}
-              <div
-                className="absolute left-0 right-0 rounded-[7px] bg-black/[0.06] pointer-events-none z-0"
-                style={{
-                  top: sectionIndicators.main.top,
-                  height: sectionIndicators.main.height,
-                  opacity: currentSection === 'main' ? 1 : 0,
-                  transition:
-                    slideEnabledSection === 'main'
-                      ? 'top 200ms cubic-bezier(0.4, 0, 0.2, 1), height 200ms cubic-bezier(0.4, 0, 0.2, 1)'
-                      : 'none',
-                }}
-              />
-
-              {mainNavTabs.map((tab) => {
-                const isActive = activeTab === tab.id;
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[tab.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => handleTabChange(tab.id)}
-                    className={`relative z-10 w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none group ${
-                      isActive ? (!mounted ? 'bg-black/[0.06]' : '') : 'hover:bg-black/[0.03]'
-                    }`}
-                  >
-                    <Icon strokeWidth={1.85} className="w-[17px] h-[17px] shrink-0 text-black" />
-                    <span className="truncate">{tab.label}</span>
-                  </button>
-                );
-              })}
-
-              {user?.role === 'ADMIN' && (
-                <Link
-                  href="/admin"
-                  className="relative z-10 w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] rounded-[7px] transition-colors text-left text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 cursor-pointer select-none group"
-                >
-                  <ShieldCheck
-                    strokeWidth={1.85}
-                    className="w-[17px] h-[17px] shrink-0 text-emerald-600 transition-colors"
-                  />
-                  <span className="truncate">Admin Console</span>
-                </Link>
-              )}
-            </div>
-
-            {/* SECTION 2: Tools */}
-            <div className="mt-5 px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-              Tools
-            </div>
-            <div className="relative flex flex-col gap-[3px]">
-              {/* Smooth Sliding Highlight Pill for Tools */}
-              <div
-                className="absolute left-0 right-0 rounded-[7px] bg-black/[0.06] pointer-events-none z-0"
-                style={{
-                  top: sectionIndicators.tool.top,
-                  height: sectionIndicators.tool.height,
-                  opacity:
-                    currentSection === 'tool' && (activeTab === 'symbols' || !isCalculatorOpen)
-                      ? 1
-                      : 0,
-                  transition:
-                    slideEnabledSection === 'tool'
-                      ? 'top 200ms cubic-bezier(0.4, 0, 0.2, 1), height 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 150ms ease-out'
-                      : 'opacity 150ms ease-out',
-                }}
-              />
-
-              {/* Item 1: Calculator with expandable nested sub-sections */}
-              <div className="flex flex-col">
+            {navTabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
                 <button
-                  ref={(el) => {
-                    tabRefs.current['calculator'] = el;
-                  }}
+                  key={tab.id}
                   type="button"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    const nav = desktopNavRef.current;
-                    const currentScroll = nav?.scrollTop ?? 0;
-                    setIsCalculatorOpen((prev) => !prev);
-                    if (nav) {
-                      requestAnimationFrame(() => {
-                        nav.scrollTop = currentScroll;
-                      });
-                    }
-                  }}
-                  className={`relative z-10 w-full flex items-center justify-between px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none group ${
-                    activeTab === 'calculator' && !isCalculatorOpen
-                      ? !mounted
-                        ? 'bg-black/[0.06]'
-                        : ''
-                      : 'hover:bg-black/[0.03]'
+                  onClick={() => handleTabChange(tab.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`w-full text-left px-5 py-[13px] text-[14.5px] font-[470] border-b border-white/[0.08] transition-colors cursor-pointer select-none [-webkit-tap-highlight-color:transparent] ${
+                    isActive
+                      ? 'bg-[#1f2023] text-white'
+                      : 'text-[#c2c4cc] hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Sigma strokeWidth={1.85} className="w-[17px] h-[17px] shrink-0 text-black" />
-                    <span className="truncate">Calculator</span>
-                  </div>
-                  <ChevronDown
-                    strokeWidth={1.75}
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                      isCalculatorOpen ? 'rotate-180 text-[#52525B]' : 'rotate-0 text-[#71717A]'
-                    }`}
-                  />
+                  {tab.label}
                 </button>
+              );
+            })}
 
-                {/* Nested Dropdown Sub-sections with Tree Line */}
-                <div
-                  className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
-                    isCalculatorOpen
-                      ? 'max-h-[200px] opacity-100'
-                      : 'max-h-0 opacity-0 pointer-events-none'
-                  }`}
-                >
-                  <div className="flex flex-col pt-0.5">
-                    {CALCULATOR_SUB_SECTIONS.map((sub, idx) => {
-                      const isSubActive =
-                        activeTab === 'calculator' && activeCalculatorSection === sub.id;
-                      const isLast = idx === CALCULATOR_SUB_SECTIONS.length - 1;
-
-                      return (
-                        <div key={sub.id} className="relative flex items-center h-[34px]">
-                          {/* Tree Branch Connector SVG */}
-                          <svg
-                            className="absolute left-0 top-0 w-7 h-full pointer-events-none"
-                            viewBox="0 0 28 34"
-                            fill="none"
-                            preserveAspectRatio="none"
-                          >
-                            {!isLast && (
-                              <line
-                                x1="20"
-                                y1="0"
-                                x2="20"
-                                y2="34"
-                                stroke="rgba(0, 0, 0, 0.14)"
-                                strokeWidth="1.25"
-                              />
-                            )}
-                            <path
-                              d="M 20 0 V 9 C 20 14, 23 17, 28 17"
-                              stroke={isSubActive ? '#0A0A0A' : 'rgba(0, 0, 0, 0.14)'}
-                              strokeWidth="1.25"
-                              fill="none"
-                            />
-                          </svg>
-
-                          {/* Sub-item button */}
-                          <button
-                            type="button"
-                            onClick={() => handleCalculatorSubSectionChange(sub.id)}
-                            className={`ml-7 w-full flex items-center px-3 py-1 text-[14px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none truncate ${
-                              isSubActive ? 'bg-black/[0.06]' : 'hover:bg-black/[0.03]'
-                            }`}
-                          >
-                            <span className="truncate">{sub.label}</span>
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-
-              {/* Item 2: Symbols */}
-              <button
-                key="symbols"
-                ref={(el) => {
-                  tabRefs.current['symbols'] = el;
-                }}
-                type="button"
-                onClick={() => handleTabChange('symbols')}
-                className={`relative z-10 w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none group ${
-                  activeTab === 'symbols'
-                    ? !mounted
-                      ? 'bg-black/[0.06]'
-                      : ''
-                    : 'hover:bg-black/[0.03]'
-                }`}
+            {user?.role === 'ADMIN' && (
+              <Link
+                href="/admin"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full text-left px-5 py-[13px] text-[14.5px] font-[470] text-emerald-400 border-b border-white/[0.08] hover:bg-emerald-500/10 transition-colors cursor-pointer select-none"
               >
-                <Shapes strokeWidth={1.85} className="w-[17px] h-[17px] shrink-0 text-black" />
-                <span className="truncate">Symbols</span>
-              </button>
-            </div>
+                Admin Console
+              </Link>
+            )}
 
-            {/* SECTION 3: Profile */}
-            <div className="mt-5 px-3 pb-1.5 text-[13.5px] font-normal text-[#3F3F46] select-none">
-              Profile
-            </div>
-            <div className="relative flex flex-col gap-[3px]">
-              {/* Smooth Sliding Highlight Pill for Profile */}
-              <div
-                className="absolute left-0 right-0 rounded-[7px] bg-black/[0.06] pointer-events-none z-0"
-                style={{
-                  top: sectionIndicators.profile.top,
-                  height: sectionIndicators.profile.height,
-                  opacity: currentSection === 'profile' ? 1 : 0,
-                  transition:
-                    slideEnabledSection === 'profile'
-                      ? 'top 200ms cubic-bezier(0.4, 0, 0.2, 1), height 200ms cubic-bezier(0.4, 0, 0.2, 1)'
-                      : 'none',
-                }}
-              />
+            {/* Mobile-only Log Out row (desktop uses the icon in the left strip) */}
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                logout();
+              }}
+              className="md:hidden w-full text-left px-5 py-[13px] text-[14.5px] font-[470] text-[#c2c4cc] border-b border-white/[0.08] hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer select-none"
+            >
+              Log Out
+            </button>
 
-              {profileNavTabs.map((tab) => {
-                const isActive = activeTab === tab.id;
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[tab.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => handleTabChange(tab.id)}
-                    className={`relative z-10 w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] text-black rounded-[7px] transition-colors text-left cursor-pointer select-none group ${
-                      isActive ? (!mounted ? 'bg-black/[0.06]' : '') : 'hover:bg-black/[0.03]'
-                    }`}
-                  >
-                    <Icon strokeWidth={1.85} className="w-[17px] h-[17px] shrink-0 text-black" />
-                    <span className="truncate">{tab.label}</span>
-                  </button>
-                );
-              })}
+            {/*
+              TEMPORARILY HIDDEN — Tools section (Calculator + Symbols).
+              The tab content below (activeTab === 'calculator' / 'symbols') and all
+              calculator state/handlers are intact; restore these rows to re-enable:
 
-              {/* Log Out Button */}
-              <button
-                type="button"
-                onClick={() => logout()}
-                className="relative z-10 w-full flex items-center gap-2.5 px-3 py-1.5 text-[14.5px] font-[470] rounded-[7px] transition-colors text-left text-black hover:text-rose-600 hover:bg-rose-50/70 cursor-pointer select-none group"
-              >
-                <LogOut
-                  strokeWidth={1.85}
-                  className="w-[17px] h-[17px] shrink-0 text-black group-hover:text-rose-600 transition-colors"
-                />
-                <span className="truncate">Log Out</span>
-              </button>
-            </div>
+              <button onClick={() => handleTabChange('calculator')}>Calculator</button>
+              <button onClick={() => handleTabChange('symbols')}>Symbols</button>
+            */}
           </nav>
         </aside>
 
         {/* ============================================================== */}
         {/* 2. RIGHT WORKSPACE: CONTENT                                    */}
         {/* ============================================================== */}
-        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-white flex flex-col overflow-hidden relative">
+        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden relative">
           {/* Scrollable Tab Content Workspace */}
           <div className="flex-1 overflow-y-auto custom-scrollbar px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-8 md:px-9 md:pt-7 md:pb-9">
             <div className="w-full max-w-5xl space-y-6 text-left">
@@ -1168,61 +717,61 @@ function StudentDashboardContent() {
                 <div className="space-y-6 text-left">
                   {/* Welcome Header */}
                   <div className="text-left">
-                    <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
+                    <h1 className="text-[22px] sm:text-[26px] font-medium text-white tracking-[-0.02em] leading-tight">
                       {greeting.title}
                     </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
+                    <p className="text-[13.5px] sm:text-[14px] text-[#c2c4cc] mt-1 font-normal">
                       {greeting.subtitle}
                     </p>
                   </div>
 
                   {/* Error Notice */}
                   {coursesError && (
-                    <div className="p-3.5 rounded-[4px] bg-rose-50 border border-rose-200 text-rose-700 text-[13px] sm:text-[13.5px] font-normal flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" strokeWidth={1.75} />
+                    <div className="p-3.5 rounded-[6px] bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[13px] sm:text-[13.5px] font-normal flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" strokeWidth={1.75} />
                       <span>{coursesError}</span>
                     </div>
                   )}
 
                   {/* Courses Loading Skeleton */}
                   {(coursesLoading || authLoading) && courses.length === 0 ? (
-                    <div className="relative w-full md:w-fit max-w-full bg-white border border-black/15 rounded-[4px] p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+                    <div className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
                       {/* Desktop Status Badge Placeholder */}
-                      <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-black/[0.06] rounded-[4px] shrink-0" />
+                      <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/[0.08] rounded-[4px] shrink-0" />
 
                       {/* Course Thumbnail Skeleton */}
-                      <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-black/[0.06] border border-black/10 rounded-[4px] shrink-0 self-start" />
+                      <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/[0.06] border border-white/[0.08] rounded-lg shrink-0 self-start" />
 
                       {/* Course Content Details Skeleton */}
                       <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
                         <div>
                           <div className="flex items-start justify-between gap-3 md:pr-20">
-                            <div className="h-6 w-44 sm:w-52 bg-black/[0.08] rounded-[4px]" />
-                            <div className="md:hidden h-5 w-16 bg-black/[0.06] rounded-[4px] shrink-0" />
+                            <div className="h-6 w-44 sm:w-52 bg-white/[0.1] rounded-[4px]" />
+                            <div className="md:hidden h-5 w-16 bg-white/[0.08] rounded-[4px] shrink-0" />
                           </div>
-                          <div className="h-4 w-full bg-black/[0.05] rounded-[4px] mt-1.5 sm:mt-2" />
+                          <div className="h-4 w-full bg-white/[0.06] rounded-[4px] mt-1.5 sm:mt-2" />
                         </div>
 
                         <div className="flex flex-col gap-3">
                           <div className="w-full flex items-center gap-2.5">
-                            <div className="h-3 w-7 bg-black/[0.06] rounded shrink-0" />
-                            <div className="flex-1 h-1.5 bg-black/[0.06] rounded-full" />
+                            <div className="h-3 w-7 bg-white/[0.08] rounded shrink-0" />
+                            <div className="flex-1 h-1.5 bg-white/[0.08] rounded-full" />
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                            <div className="h-9 sm:h-10 w-36 bg-black/10 rounded-[5px]" />
-                            <div className="h-9 sm:h-10 w-32 bg-black/[0.04] border border-black/10 rounded-[5px]" />
+                            <div className="h-9 sm:h-10 w-36 bg-white/[0.12] rounded-lg" />
+                            <div className="h-9 sm:h-10 w-32 bg-white/[0.05] border border-white/[0.08] rounded-lg" />
                           </div>
                         </div>
                       </div>
                     </div>
                   ) : courses.length === 0 && !coursesError ? (
-                    <div className="relative w-fit max-w-full bg-white border border-black/15 rounded-[4px] p-5 sm:p-6 text-left space-y-4 select-none">
+                    <div className="relative w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-5 sm:p-6 text-left space-y-4 select-none">
                       <div className="space-y-1.5">
-                        <h2 className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] tracking-[-0.01em]">
+                        <h2 className="text-[15px] sm:text-[16px] font-medium text-white tracking-[-0.01em]">
                           No active courses
                         </h2>
-                        <p className="text-[13.5px] text-[#52525B] leading-relaxed font-normal">
+                        <p className="text-[13.5px] text-[#c2c4cc] leading-relaxed font-normal">
                           You are not currently enrolled in any courses. Explore our masterclass to
                           start learning.
                         </p>
@@ -1230,7 +779,7 @@ function StudentDashboardContent() {
                       <div>
                         <Link
                           href="/#pricing"
-                          className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] transition-colors select-none"
+                          className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg transition-colors select-none"
                         >
                           <span>Explore Masterclass</span>
                           <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -1251,15 +800,15 @@ function StudentDashboardContent() {
                         return (
                           <div
                             key={c.product.id}
-                            className="relative w-full md:w-fit max-w-full bg-white border border-black/15 hover:border-black/25 rounded-[4px] p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
+                            className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] hover:border-white/[0.16] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
                           >
                             {/* Desktop Active Status Badge */}
-                            <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-[4px] shrink-0 select-none z-10">
+                            <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none z-10">
                               {c.entitlement?.status || 'ACTIVE'}
                             </span>
 
                             {/* Course Thumbnail */}
-                            <div className="relative w-full aspect-square md:w-[135px] md:h-[135px] shrink-0 self-start rounded-[4px] overflow-hidden bg-neutral-100 border border-black/10 flex items-center justify-center">
+                            <div className="relative w-full aspect-square md:w-[135px] md:h-[135px] shrink-0 self-start rounded-lg overflow-hidden bg-black/40 border border-white/[0.08] flex items-center justify-center">
                               <img
                                 src="/HYDRAULIC.png"
                                 alt={c.product.title}
@@ -1272,21 +821,21 @@ function StudentDashboardContent() {
                               <div>
                                 {/* Course Title with mobile status badge and desktop right padding */}
                                 <div className="flex items-start justify-between gap-3 md:pr-20">
-                                  <h2 className="text-[18px] sm:text-[20px] font-medium text-[#0A0A0A] tracking-[-0.015em] leading-snug">
+                                  <h2 className="text-[18px] sm:text-[20px] font-medium text-white tracking-[-0.015em] leading-snug">
                                     <Link
                                       href={`/learn/${c.product.slug}`}
-                                      className="hover:text-[#0033FF] transition-colors"
+                                      className="hover:text-white/80 transition-colors"
                                     >
                                       {c.product.title}
                                     </Link>
                                   </h2>
-                                  <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-[4px] shrink-0 select-none">
+                                  <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none">
                                     {c.entitlement?.status || 'ACTIVE'}
                                   </span>
                                 </div>
 
                                 {/* Dynamic Course Description */}
-                                <p className="text-[13px] sm:text-[13.5px] text-[#52525B] leading-relaxed mt-1.5 font-normal line-clamp-2 md:line-clamp-none">
+                                <p className="text-[13px] sm:text-[13.5px] text-[#c2c4cc] leading-relaxed mt-1.5 font-normal line-clamp-2 md:line-clamp-none">
                                   {c.product.description &&
                                   !c.product.description.includes(
                                     'working principles of hydraulics',
@@ -1308,7 +857,7 @@ function StudentDashboardContent() {
                                   <Link
                                     href={`/learn/${c.product.slug}`}
                                     aria-label={percent > 0 ? 'Resume Learning' : 'Start Learning'}
-                                    className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center gap-1.5 transition-colors select-none"
+                                    className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
                                   >
                                     <span>
                                       {percent > 0
@@ -1324,7 +873,7 @@ function StudentDashboardContent() {
                                   </Link>
                                   <Link
                                     href={`/learn/${c.product.slug}`}
-                                    className="h-9 sm:h-10 px-4 sm:px-5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] border border-black/15 hover:border-black/35 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center gap-1.5 transition-colors select-none"
+                                    className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
                                   >
                                     <span>View Syllabus</span>
                                     <ArrowRight
@@ -1347,10 +896,10 @@ function StudentDashboardContent() {
               {activeTab === 'certificates' && (
                 <div className="space-y-6 text-left">
                   <div className="text-left">
-                    <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
+                    <h1 className="text-[22px] sm:text-[26px] font-medium text-white tracking-[-0.02em] leading-tight">
                       Credentials
                     </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
+                    <p className="text-[13.5px] sm:text-[14px] text-[#c2c4cc] mt-1 font-normal">
                       Official verified credentials of completion signed by instructor.
                     </p>
                   </div>
@@ -1358,12 +907,12 @@ function StudentDashboardContent() {
                   {completedCourses.length === 0 ? (
                     <div className="w-full flex flex-col gap-5 items-start text-left">
                       {/* Clean No-Credentials Card */}
-                      <div className="relative w-fit max-w-full bg-white border border-black/15 rounded-[4px] p-5 sm:p-6 text-left space-y-4 select-none">
+                      <div className="relative w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-5 sm:p-6 text-left space-y-4 select-none">
                         <div className="space-y-1.5">
-                          <h2 className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] tracking-[-0.01em]">
+                          <h2 className="text-[15px] sm:text-[16px] font-medium text-white tracking-[-0.01em]">
                             No credentials earned yet
                           </h2>
-                          <p className="text-[13.5px] text-[#52525B] leading-relaxed font-normal">
+                          <p className="text-[13.5px] text-[#c2c4cc] leading-relaxed font-normal">
                             Complete all lesson modules in your enrolled courses to unlock your
                             verified certificates.
                           </p>
@@ -1373,7 +922,7 @@ function StudentDashboardContent() {
                           <button
                             type="button"
                             onClick={() => handleTabChange('courses')}
-                            className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none"
+                            className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none"
                           >
                             <span>Go to My Courses</span>
                             <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -1386,45 +935,45 @@ function StudentDashboardContent() {
                       {completedCourses.map((c) => (
                         <div
                           key={c.product.id}
-                          className="relative w-full md:w-fit max-w-full bg-white border border-black/15 hover:border-black/25 rounded-[4px] p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
+                          className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] hover:border-white/[0.16] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
                         >
                           {/* Desktop Verified Badge */}
-                          <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-[4px] shrink-0 select-none z-10">
+                          <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none z-10">
                             VERIFIED
                           </span>
 
                           {/* Certificate Miniature Preview Graphic */}
-                          <div className="relative w-full aspect-[4/3] md:w-[180px] md:h-[135px] shrink-0 self-start rounded-[4px] overflow-hidden bg-[#FAFAFA] border border-black/15 flex flex-col justify-between p-3.5">
-                            <div className="absolute inset-0 bg-[radial-gradient(#00000010_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
+                          <div className="relative w-full aspect-[4/3] md:w-[180px] md:h-[135px] shrink-0 self-start rounded-lg overflow-hidden bg-[#101012] border border-white/[0.1] flex flex-col justify-between p-3.5">
+                            <div className="absolute inset-0 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
 
                             {/* Top Row: Mini Certificate Header */}
                             <div className="relative z-10 flex items-center justify-between">
                               <div className="flex items-center gap-1.5">
-                                <Award className="w-3.5 h-3.5 text-[#0033FF]" strokeWidth={1.75} />
-                                <span className="text-[10px] font-medium tracking-[0.08em] text-[#0033FF] uppercase">
+                                <Award className="w-3.5 h-3.5 text-[#337df6]" strokeWidth={1.75} />
+                                <span className="text-[10px] font-medium tracking-[0.08em] text-[#337df6] uppercase">
                                   OFFICIAL
                                 </span>
                               </div>
                               <ShieldCheck
-                                className="w-3.5 h-3.5 text-black/25"
+                                className="w-3.5 h-3.5 text-white/30"
                                 strokeWidth={1.75}
                               />
                             </div>
 
                             {/* Center: Certificate Title in Miniature */}
                             <div className="relative z-10 text-center py-1">
-                              <p className="text-[9px] uppercase tracking-[0.1em] text-[#71717A]">
+                              <p className="text-[9px] uppercase tracking-[0.1em] text-[#c2c4cc]/60">
                                 CERTIFICATE OF COMPLETION
                               </p>
-                              <p className="text-[12px] font-medium text-[#0A0A0A] truncate mt-0.5 px-1">
+                              <p className="text-[12px] font-medium text-white truncate mt-0.5 px-1">
                                 {c.product.title}
                               </p>
                             </div>
 
                             {/* Bottom Row: Verification Code & Status */}
-                            <div className="relative z-10 flex items-center justify-between pt-1.5 border-t border-black/10 text-[9px] text-[#71717A] tabular-nums">
+                            <div className="relative z-10 flex items-center justify-between pt-1.5 border-t border-white/[0.08] text-[9px] text-[#c2c4cc]/60 tabular-nums">
                               <span>ID: CERT-{c.product.slug.slice(0, 6).toUpperCase()}</span>
-                              <span className="text-emerald-700 font-medium">SIGNED</span>
+                              <span className="text-emerald-400 font-medium">SIGNED</span>
                             </div>
                           </div>
 
@@ -1433,36 +982,40 @@ function StudentDashboardContent() {
                             <div>
                               {/* Title with mobile status badge and desktop right padding */}
                               <div className="flex items-start justify-between gap-3 md:pr-20">
-                                <h2 className="text-[18px] sm:text-[20px] font-medium text-[#0A0A0A] tracking-[-0.015em] leading-snug">
+                                <h2 className="text-[18px] sm:text-[20px] font-medium text-white tracking-[-0.015em] leading-snug">
                                   <Link
                                     href={`/learn/${c.product.slug}`}
-                                    className="hover:text-[#0033FF] transition-colors"
+                                    className="hover:text-white/80 transition-colors"
                                   >
                                     {c.product.title}
                                   </Link>
                                 </h2>
-                                <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-[4px] shrink-0 select-none">
+                                <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none">
                                   VERIFIED
                                 </span>
                               </div>
 
                               {/* Credential Specifications */}
-                              <div className="mt-2.5 space-y-1.5 text-[13px] sm:text-[13.5px] text-[#52525B]">
+                              <div className="mt-2.5 space-y-1.5 text-[13px] sm:text-[13.5px] text-[#c2c4cc]">
                                 <p className="flex items-center gap-2">
-                                  <span className="text-[#71717A] w-20 shrink-0">Credential:</span>
-                                  <span className="text-[#0A0A0A] font-medium truncate">
+                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">
+                                    Credential:
+                                  </span>
+                                  <span className="text-white font-medium truncate">
                                     Verified Certificate of Completion
                                   </span>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                  <span className="text-[#71717A] w-20 shrink-0">Instructor:</span>
-                                  <span className="text-[#0A0A0A] font-medium">
+                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">
+                                    Instructor:
+                                  </span>
+                                  <span className="text-white font-medium">
                                     {siteConfig.instructor.name}
                                   </span>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                  <span className="text-[#71717A] w-20 shrink-0">Status:</span>
-                                  <span className="text-emerald-700 font-medium flex items-center gap-1">
+                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">Status:</span>
+                                  <span className="text-emerald-400 font-medium flex items-center gap-1">
                                     <CheckCircle2
                                       className="w-3.5 h-3.5 shrink-0"
                                       strokeWidth={1.75}
@@ -1474,17 +1027,17 @@ function StudentDashboardContent() {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                            <div className="mt-4 pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5 sm:gap-3">
                               <Link
                                 href={`/learn/${c.product.slug}`}
-                                className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center gap-1.5 transition-colors select-none"
+                                className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
                               >
                                 <span>Download Certificate</span>
                                 <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                               </Link>
                               <Link
                                 href={`/learn/${c.product.slug}`}
-                                className="h-9 sm:h-10 px-4 sm:px-5 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] border border-black/15 hover:border-black/35 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center transition-colors select-none"
+                                className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center transition-colors select-none"
                               >
                                 <span>Review Lessons</span>
                               </Link>
@@ -1509,26 +1062,26 @@ function StudentDashboardContent() {
               {activeTab === 'symbols' && (
                 <div className="space-y-6 text-left">
                   <div className="text-left">
-                    <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
+                    <h1 className="text-[22px] sm:text-[26px] font-medium text-white tracking-[-0.02em] leading-tight">
                       Symbols
                     </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
+                    <p className="text-[13.5px] sm:text-[14px] text-[#c2c4cc] mt-1 font-normal">
                       Standard ISO 1219 hydraulic circuit symbols library and schematic reference.
                     </p>
                   </div>
 
                   <div className="w-full flex flex-col gap-5 items-start text-left">
-                    <div className="relative w-fit max-w-full bg-white border border-black/15 rounded-[4px] p-5 sm:p-6 text-left space-y-4 select-none">
+                    <div className="relative w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-5 sm:p-6 text-left space-y-4 select-none">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-amber-700 bg-amber-50 border border-amber-200 rounded-[4px] shrink-0 select-none">
+                        <span className="px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-[4px] shrink-0 select-none">
                           COMING SOON
                         </span>
                       </div>
                       <div className="space-y-1.5">
-                        <h2 className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] tracking-[-0.01em]">
+                        <h2 className="text-[15px] sm:text-[16px] font-medium text-white tracking-[-0.01em]">
                           Hydraulic Circuit Symbols
                         </h2>
-                        <p className="text-[13.5px] text-[#52525B] leading-relaxed font-normal max-w-md">
+                        <p className="text-[13.5px] text-[#c2c4cc] leading-relaxed font-normal max-w-md">
                           Coming soon. We are building the interactive ISO 1219 hydraulic symbols
                           library and schematic reading tools.
                         </p>
@@ -1542,10 +1095,10 @@ function StudentDashboardContent() {
               {activeTab === 'profile' && (
                 <div className="space-y-6 text-left">
                   <div className="text-left">
-                    <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
+                    <h1 className="text-[22px] sm:text-[26px] font-medium text-white tracking-[-0.02em] leading-tight">
                       Settings
                     </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
+                    <p className="text-[13.5px] sm:text-[14px] text-[#c2c4cc] mt-1 font-normal">
                       Manage your personal details, email verification, and security credentials.
                     </p>
                   </div>
@@ -1553,11 +1106,11 @@ function StudentDashboardContent() {
                   {/* 2-Column Responsive Grid: Profile on Left, Password on Right */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-start w-full max-w-md lg:max-w-[740px]">
                     {/* Personal Details Card (Left) */}
-                    <div className="relative w-full lg:max-w-[355px] bg-white border border-black/15 rounded-[4px] overflow-hidden text-left select-none">
+                    <div className="relative w-full lg:max-w-[355px] bg-[#151518] border border-white/[0.08] rounded-xl overflow-hidden text-left select-none">
                       {/* Header */}
-                      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-black/15 flex items-center gap-2.5 bg-[#FAFAFA]">
-                        <UserIcon className="w-4 h-4 text-[#52525B]" strokeWidth={1.75} />
-                        <h2 className="text-[14.5px] sm:text-[15px] font-medium text-[#0A0A0A]">
+                      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.08] flex items-center gap-2.5 bg-white/[0.02]">
+                        <UserIcon className="w-4 h-4 text-[#c2c4cc]" strokeWidth={1.75} />
+                        <h2 className="text-[14.5px] sm:text-[15px] font-medium text-white">
                           Personal Information
                         </h2>
                       </div>
@@ -1568,7 +1121,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-name"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               Full Name
                             </label>
@@ -1578,7 +1131,7 @@ function StudentDashboardContent() {
                               value={name}
                               onChange={(e) => setName(e.target.value)}
                               placeholder="Your name"
-                              className="w-full h-10 px-3.5 bg-white border border-black/15 hover:border-black/35 rounded-[4px] text-[14px] text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] outline-none focus:outline-none focus:ring-0 transition-colors"
+                              className="w-full h-10 px-3.5 bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] rounded-lg text-[14px] text-white placeholder:text-white/30 focus:border-white/40 outline-none focus:outline-none focus:ring-0 transition-colors"
                             />
                           </div>
 
@@ -1586,7 +1139,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-email"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               Email Address
                             </label>
@@ -1597,11 +1150,11 @@ function StudentDashboardContent() {
                                 readOnly
                                 tabIndex={-1}
                                 value={user?.email || ''}
-                                className="w-full h-10 px-3.5 pr-10 bg-[#FAFAFA] border border-black/15 rounded-[4px] text-[14px] text-[#71717A] cursor-not-allowed select-none focus:outline-none"
+                                className="w-full h-10 px-3.5 pr-10 bg-white/[0.03] border border-white/[0.08] rounded-lg text-[14px] text-[#c2c4cc]/60 cursor-not-allowed select-none focus:outline-none"
                               />
                               {user?.emailVerifiedAt && (
                                 <div
-                                  className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center text-emerald-600 select-none pointer-events-none"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center text-emerald-400 select-none pointer-events-none"
                                   title="Verified"
                                 >
                                   <Check className="w-4 h-4 stroke-[2.25]" />
@@ -1616,9 +1169,9 @@ function StudentDashboardContent() {
                                       ? `/verify-email?email=${encodeURIComponent(user.email)}`
                                       : '/verify-email'
                                   }
-                                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#0033FF] hover:opacity-80 transition-opacity"
+                                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#337df6] hover:opacity-80 transition-opacity"
                                 >
-                                  <span className="underline underline-offset-[3px] decoration-[#0033FF]/70">
+                                  <span className="underline underline-offset-[3px] decoration-[#337df6]/70">
                                     Enter 6-digit OTP
                                   </span>
                                   <ArrowRight className="w-3 h-3 shrink-0" strokeWidth={1.75} />
@@ -1627,7 +1180,7 @@ function StudentDashboardContent() {
                                   type="button"
                                   onClick={handleResendVerification}
                                   disabled={resendingVerification}
-                                  className="text-[12.5px] font-medium text-[#52525B] hover:text-[#0A0A0A] underline underline-offset-[3px] cursor-pointer disabled:opacity-50 transition-colors"
+                                  className="text-[12.5px] font-medium text-[#c2c4cc] hover:text-white underline underline-offset-[3px] cursor-pointer disabled:opacity-50 transition-colors"
                                 >
                                   {resendingVerification ? 'Sending' : 'Resend OTP'}
                                 </button>
@@ -1639,7 +1192,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-phone"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               Phone Number
                             </label>
@@ -1649,7 +1202,7 @@ function StudentDashboardContent() {
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
                               placeholder="+91 98765 43210"
-                              className="w-full h-10 px-3.5 bg-white border border-black/15 hover:border-black/35 rounded-[4px] text-[14px] tabular-nums text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] outline-none focus:outline-none focus:ring-0 transition-colors"
+                              className="w-full h-10 px-3.5 bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] rounded-lg text-[14px] tabular-nums text-white placeholder:text-white/30 focus:border-white/40 outline-none focus:outline-none focus:ring-0 transition-colors"
                             />
                           </div>
 
@@ -1657,7 +1210,7 @@ function StudentDashboardContent() {
                             <button
                               type="submit"
                               disabled={profileSaving}
-                              className="w-full h-10 px-4 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13.5px] rounded-[5px] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                              className="w-full h-10 px-4 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13.5px] rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                             >
                               {profileSaving ? (
                                 <>
@@ -1677,11 +1230,11 @@ function StudentDashboardContent() {
                     </div>
 
                     {/* Change Password Card (Right) */}
-                    <div className="relative w-full lg:max-w-[355px] bg-white border border-black/15 rounded-[4px] overflow-hidden text-left select-none">
+                    <div className="relative w-full lg:max-w-[355px] bg-[#151518] border border-white/[0.08] rounded-xl overflow-hidden text-left select-none">
                       {/* Header */}
-                      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-black/15 flex items-center gap-2.5 bg-[#FAFAFA]">
-                        <Lock className="w-4 h-4 text-[#52525B]" strokeWidth={1.75} />
-                        <h2 className="text-[14.5px] sm:text-[15px] font-medium text-[#0A0A0A]">
+                      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-white/[0.08] flex items-center gap-2.5 bg-white/[0.02]">
+                        <Lock className="w-4 h-4 text-[#c2c4cc]" strokeWidth={1.75} />
+                        <h2 className="text-[14.5px] sm:text-[15px] font-medium text-white">
                           Security &amp; Password
                         </h2>
                       </div>
@@ -1689,7 +1242,7 @@ function StudentDashboardContent() {
                       <div className="p-5 sm:p-6">
                         <form onSubmit={handleChangePassword} className="space-y-4">
                           {passwordError && (
-                            <div className="p-3 rounded-[4px] bg-rose-50 border border-rose-200 text-rose-700 text-[12.5px] font-normal">
+                            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[12.5px] font-normal">
                               {passwordError}
                             </div>
                           )}
@@ -1698,7 +1251,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-current-password"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               Current Password
                             </label>
@@ -1710,12 +1263,12 @@ function StudentDashboardContent() {
                                 onChange={(e) => setCurrentPassword(e.target.value)}
                                 required
                                 placeholder="Your current password"
-                                className="w-full h-10 px-3.5 pr-10 bg-white border border-black/15 hover:border-black/35 rounded-[4px] text-[14px] text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] outline-none focus:outline-none focus:ring-0 transition-colors"
+                                className="w-full h-10 px-3.5 pr-10 bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] rounded-lg text-[14px] text-white placeholder:text-white/30 focus:border-white/40 outline-none focus:outline-none focus:ring-0 transition-colors"
                               />
                               <button
                                 type="button"
                                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0A0A0A] p-1 cursor-pointer transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#c2c4cc]/60 hover:text-white p-1 cursor-pointer transition-colors"
                                 aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
                               >
                                 {showCurrentPassword ? (
@@ -1731,7 +1284,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-new-password"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               New Password
                             </label>
@@ -1743,12 +1296,12 @@ function StudentDashboardContent() {
                                 onChange={(e) => setNewPassword(e.target.value)}
                                 required
                                 placeholder="At least 8 characters"
-                                className="w-full h-10 px-3.5 pr-10 bg-white border border-black/15 hover:border-black/35 rounded-[4px] text-[14px] text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] outline-none focus:outline-none focus:ring-0 transition-colors"
+                                className="w-full h-10 px-3.5 pr-10 bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] rounded-lg text-[14px] text-white placeholder:text-white/30 focus:border-white/40 outline-none focus:outline-none focus:ring-0 transition-colors"
                               />
                               <button
                                 type="button"
                                 onClick={() => setShowNewPassword(!showNewPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0A0A0A] p-1 cursor-pointer transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#c2c4cc]/60 hover:text-white p-1 cursor-pointer transition-colors"
                                 aria-label={showNewPassword ? 'Hide password' : 'Show password'}
                               >
                                 {showNewPassword ? (
@@ -1764,7 +1317,7 @@ function StudentDashboardContent() {
                           <div className="space-y-1.5 text-left">
                             <label
                               htmlFor="profile-confirm-password"
-                              className="text-[13px] font-medium text-[#18181B] block"
+                              className="text-[13px] font-medium text-[#c2c4cc] block"
                             >
                               Confirm New Password
                             </label>
@@ -1776,12 +1329,12 @@ function StudentDashboardContent() {
                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                 required
                                 placeholder="Repeat new password"
-                                className="w-full h-10 px-3.5 pr-10 bg-white border border-black/15 hover:border-black/35 rounded-[4px] text-[14px] text-[#0A0A0A] placeholder:text-[#A1A1AA] focus:border-[#0033FF] outline-none focus:outline-none focus:ring-0 transition-colors"
+                                className="w-full h-10 px-3.5 pr-10 bg-[#101012] border border-white/[0.1] hover:border-white/[0.2] rounded-lg text-[14px] text-white placeholder:text-white/30 focus:border-white/40 outline-none focus:outline-none focus:ring-0 transition-colors"
                               />
                               <button
                                 type="button"
                                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#0A0A0A] p-1 cursor-pointer transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#c2c4cc]/60 hover:text-white p-1 cursor-pointer transition-colors"
                                 aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                               >
                                 {showConfirmPassword ? (
@@ -1797,7 +1350,7 @@ function StudentDashboardContent() {
                             <button
                               type="submit"
                               disabled={passwordSaving}
-                              className="w-full h-10 px-4 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13.5px] rounded-[5px] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                              className="w-full h-10 px-4 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13.5px] rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                             >
                               {passwordSaving ? (
                                 <>
@@ -1823,10 +1376,10 @@ function StudentDashboardContent() {
               {activeTab === 'orders' && (
                 <div className="space-y-6 text-left">
                   <div className="text-left">
-                    <h1 className="text-[22px] sm:text-[26px] font-medium text-[#0A0A0A] tracking-[-0.02em] leading-tight">
+                    <h1 className="text-[22px] sm:text-[26px] font-medium text-white tracking-[-0.02em] leading-tight">
                       Payments &amp; Invoices
                     </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#52525B] mt-1 font-normal">
+                    <p className="text-[13.5px] sm:text-[14px] text-[#c2c4cc] mt-1 font-normal">
                       Download official GST tax invoices in PDF format for company or personal
                       reimbursement.
                     </p>
@@ -1834,28 +1387,28 @@ function StudentDashboardContent() {
 
                   {ordersLoading ? (
                     <div className="w-full flex flex-col items-start text-left">
-                      <div className="relative w-full max-w-[520px] bg-white border border-black/15 rounded-[4px] overflow-hidden animate-pulse select-none">
+                      <div className="relative w-full max-w-[520px] bg-[#151518] border border-white/[0.08] rounded-xl overflow-hidden animate-pulse select-none">
                         {/* Header Bar Skeleton */}
-                        <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-black/10 flex items-center justify-between gap-3 bg-[#FAFAFA]">
-                          <div className="h-3.5 w-32 bg-black/[0.08] rounded" />
-                          <div className="h-3.5 w-16 bg-black/[0.08] rounded" />
+                        <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-white/[0.02]">
+                          <div className="h-3.5 w-32 bg-white/[0.08] rounded" />
+                          <div className="h-3.5 w-16 bg-white/[0.08] rounded" />
                         </div>
 
                         {/* Card Body Skeleton */}
                         <div className="p-4 sm:p-5 space-y-2.5">
-                          <div className="h-4 w-3/5 bg-black/[0.08] rounded" />
-                          <div className="h-3 w-28 bg-black/[0.05] rounded" />
+                          <div className="h-4 w-3/5 bg-white/[0.08] rounded" />
+                          <div className="h-3 w-28 bg-white/[0.05] rounded" />
                         </div>
                       </div>
                     </div>
                   ) : orders.length === 0 ? (
                     <div className="w-full flex flex-col gap-5 items-start text-left">
-                      <div className="relative w-fit max-w-full bg-white border border-black/15 rounded-[4px] p-5 sm:p-6 text-left space-y-4 select-none">
+                      <div className="relative w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-5 sm:p-6 text-left space-y-4 select-none">
                         <div className="space-y-1.5">
-                          <h2 className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] tracking-[-0.01em]">
+                          <h2 className="text-[15px] sm:text-[16px] font-medium text-white tracking-[-0.01em]">
                             No payment history yet
                           </h2>
-                          <p className="text-[13.5px] text-[#52525B] leading-relaxed font-normal">
+                          <p className="text-[13.5px] text-[#c2c4cc] leading-relaxed font-normal">
                             Once you enroll in a course, your official GST tax invoices and payment
                             receipts will appear here.
                           </p>
@@ -1863,7 +1416,7 @@ function StudentDashboardContent() {
                         <div>
                           <Link
                             href="/#pricing"
-                            className="h-9 sm:h-10 px-4 sm:px-5 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] inline-flex items-center justify-center gap-1.5 transition-colors select-none"
+                            className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
                           >
                             <span>Explore Masterclass</span>
                             <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -1885,17 +1438,17 @@ function StudentDashboardContent() {
                         return (
                           <div
                             key={ord.id}
-                            className="relative w-full max-w-[520px] bg-white border border-black/15 hover:border-black/25 rounded-[4px] overflow-hidden transition-colors duration-200 select-none text-left"
+                            className="relative w-full max-w-[520px] bg-[#151518] border border-white/[0.08] hover:border-white/[0.16] rounded-xl overflow-hidden transition-colors duration-200 select-none text-left"
                           >
                             {/* Header Bar: Order reference, date, status, and total amount */}
-                            <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-black/10 flex items-center justify-between gap-3 bg-[#FAFAFA]">
+                            <div className="px-4 sm:px-5 py-3 sm:py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-white/[0.02]">
                               {/* Order ID & Date */}
-                              <div className="flex items-center gap-2 sm:gap-2.5 text-[12.5px] text-[#52525B] min-w-0">
-                                <span className="font-medium text-[#0A0A0A] tabular-nums tracking-tight">
+                              <div className="flex items-center gap-2 sm:gap-2.5 text-[12.5px] text-[#c2c4cc] min-w-0">
+                                <span className="font-medium text-white tabular-nums tracking-tight">
                                   {formatDisplayOrderId(ord.orderNumber || ord.id)}
                                 </span>
-                                <span className="text-black/20">&bull;</span>
-                                <span className="text-[#52525B] font-normal whitespace-nowrap">
+                                <span className="text-white/20">&bull;</span>
+                                <span className="text-[#c2c4cc]/80 font-normal whitespace-nowrap">
                                   {new Date(ord.createdAt).toLocaleDateString('en-IN', {
                                     day: 'numeric',
                                     month: 'short',
@@ -1909,15 +1462,15 @@ function StudentDashboardContent() {
                                 <span
                                   className={`px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase rounded-[4px] shrink-0 select-none ${
                                     ord.status === 'PAID'
-                                      ? 'text-emerald-700 bg-emerald-50 border border-emerald-200'
+                                      ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20'
                                       : ord.status === 'FAILED'
-                                        ? 'text-rose-700 bg-rose-50 border border-rose-200'
-                                        : 'text-[#52525B] bg-black/[0.04] border border-black/10'
+                                        ? 'text-rose-400 bg-rose-500/10 border border-rose-500/20'
+                                        : 'text-[#c2c4cc] bg-white/[0.06] border border-white/[0.1]'
                                   }`}
                                 >
                                   {ord.status === 'PAID' ? 'PAID' : ord.status}
                                 </span>
-                                <span className="font-medium text-[13px] sm:text-[14px] text-[#0A0A0A] tabular-nums whitespace-nowrap">
+                                <span className="font-medium text-[13px] sm:text-[14px] text-white tabular-nums whitespace-nowrap">
                                   ₹{amountFormatted}
                                 </span>
                               </div>
@@ -1926,10 +1479,10 @@ function StudentDashboardContent() {
                             {/* Card Body: Course title and action buttons */}
                             <div className="p-4 sm:p-5 space-y-4">
                               <div className="space-y-1 min-w-0">
-                                <h2 className="text-[15px] sm:text-[16px] font-medium text-[#0A0A0A] leading-snug">
+                                <h2 className="text-[15px] sm:text-[16px] font-medium text-white leading-snug">
                                   {ord.product.title}
                                 </h2>
-                                <p className="text-[12.5px] text-[#52525B] font-normal">
+                                <p className="text-[12.5px] text-[#c2c4cc]/80 font-normal">
                                   12 Months Access
                                 </p>
                               </div>
@@ -1946,13 +1499,13 @@ function StudentDashboardContent() {
                                       )
                                     }
                                     disabled={downloadingInvoiceId === ord.invoice.id}
-                                    className="h-9 sm:h-10 px-3 bg-white hover:bg-neutral-50 active:bg-neutral-100 text-[#0A0A0A] border border-black/15 hover:border-black/35 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] transition-colors inline-flex items-center justify-center gap-2 select-none cursor-pointer disabled:opacity-60"
+                                    className="h-9 sm:h-10 px-3 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-[13px] sm:text-[13.5px] rounded-lg transition-colors inline-flex items-center justify-center gap-2 select-none cursor-pointer disabled:opacity-60"
                                   >
                                     {downloadingInvoiceId === ord.invoice.id ? (
-                                      <Loader2 className="w-3.5 h-3.5 text-[#52525B] animate-spin shrink-0" />
+                                      <Loader2 className="w-3.5 h-3.5 text-[#c2c4cc] animate-spin shrink-0" />
                                     ) : (
                                       <Download
-                                        className="w-3.5 h-3.5 text-[#52525B] shrink-0"
+                                        className="w-3.5 h-3.5 text-[#c2c4cc] shrink-0"
                                         strokeWidth={1.75}
                                       />
                                     )}
@@ -1963,14 +1516,14 @@ function StudentDashboardContent() {
                                     </span>
                                   </button>
                                 ) : (
-                                  <div className="h-9 sm:h-10 px-3 bg-[#FAFAFA] text-[#71717A] border border-black/10 font-medium text-[12.5px] rounded-[5px] inline-flex items-center justify-center text-center w-full select-none">
+                                  <div className="h-9 sm:h-10 px-3 bg-white/[0.03] text-[#c2c4cc]/60 border border-white/[0.08] font-medium text-[12.5px] rounded-lg inline-flex items-center justify-center text-center w-full select-none">
                                     <span className="truncate">Generating Invoice</span>
                                   </div>
                                 )}
 
                                 <Link
                                   href={`/learn/${ord.product.slug}`}
-                                  className="h-9 sm:h-10 px-4 bg-[#0A0A0A] text-white hover:bg-neutral-800 active:bg-neutral-900 font-medium text-[13px] sm:text-[13.5px] rounded-[5px] transition-colors inline-flex items-center justify-center gap-1.5 text-center select-none"
+                                  className="h-9 sm:h-10 px-4 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg transition-colors inline-flex items-center justify-center gap-1.5 text-center select-none"
                                 >
                                   <span className="truncate">Go to Course</span>
                                   <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -1994,76 +1547,66 @@ function StudentDashboardContent() {
 
 function DashboardShellSkeleton() {
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-[#F4F4F5] text-[#0A0A0A] p-2 sm:p-2.5 overflow-hidden font-geom select-none z-10 flex">
-      <div className="w-full h-full bg-white rounded-xl overflow-hidden flex flex-col md:flex-row">
-        {/* Left Sidebar Skeleton */}
-        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-black/15 flex flex-col overflow-hidden font-satoshi">
-          <div className="px-4 py-3.5 flex items-center justify-between shrink-0">
-            <div className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-[#0033FF] select-none">
-              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
+    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-satoshi select-none z-10 flex gap-1.5">
+      {/* Left Strip Skeleton */}
+      <aside className="hidden md:flex w-[72px] shrink-0 h-full bg-[#101012] rounded-xl flex-col items-center justify-between py-4">
+        <div className="w-[38px] h-[38px] rounded-full bg-white/[0.08] animate-pulse" />
+        <div className="w-10 h-10 rounded-[8px] bg-white/[0.05]" />
+      </aside>
+
+      <div className="flex-1 min-w-0 h-full flex flex-col md:flex-row gap-1.5">
+        {/* Sidebar Skeleton */}
+        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden font-satoshi">
+          <div className="px-4 h-[60px] flex items-center justify-between shrink-0 border-b border-white/[0.08]">
+            <div className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-white select-none">
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
                 HYDRO
               </span>
-              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
                 BASICS
               </span>
             </div>
-            <span className="text-[12px] text-[#71717A]">Home</span>
+            <span className="text-[13px] text-[#c2c4cc]/70">Home</span>
           </div>
-          <div className="border-b border-black/15 w-full shrink-0" />
-          <div className="hidden md:block p-2.5 space-y-1.5 animate-pulse">
-            <div className="h-9 w-full bg-black/[0.06] rounded-[6px] flex items-center px-3 gap-2.5">
-              <div className="w-4 h-4 bg-black/10 rounded" />
-              <div className="h-3.5 w-20 bg-black/10 rounded" />
-            </div>
-            <div className="h-9 w-full bg-transparent rounded-[6px] flex items-center px-3 gap-2.5">
-              <div className="w-4 h-4 bg-black/[0.06] rounded" />
-              <div className="h-3.5 w-24 bg-black/[0.06] rounded" />
-            </div>
-            <div className="h-9 w-full bg-transparent rounded-[6px] flex items-center px-3 gap-2.5">
-              <div className="w-4 h-4 bg-black/[0.06] rounded" />
-              <div className="h-3.5 w-20 bg-black/[0.06] rounded" />
-            </div>
-            <div className="h-9 w-full bg-transparent rounded-[6px] flex items-center px-3 gap-2.5">
-              <div className="w-4 h-4 bg-black/[0.06] rounded" />
-              <div className="h-3.5 w-16 bg-black/[0.06] rounded" />
-            </div>
-            <div className="h-9 w-full bg-transparent rounded-[6px] flex items-center px-3 gap-2.5">
-              <div className="w-4 h-4 bg-black/[0.06] rounded" />
-              <div className="h-3.5 w-28 bg-black/[0.06] rounded" />
-            </div>
+          <div className="hidden md:flex flex-col animate-pulse">
+            {[84, 100, 72, 88].map((w) => (
+              <div key={w} className="px-5 py-[13px] border-b border-white/[0.08]">
+                <div className="h-3.5 bg-white/[0.08] rounded" style={{ width: w }} />
+              </div>
+            ))}
           </div>
         </aside>
 
         {/* Right Workspace Skeleton */}
-        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-white flex flex-col overflow-hidden relative">
+        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden relative">
           <div className="flex-1 overflow-y-auto custom-scrollbar px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-8 md:px-9 md:pt-7 md:pb-9 space-y-6">
             <div className="space-y-2 animate-pulse">
-              <div className="h-6 w-44 bg-black/[0.08] rounded-md" />
-              <div className="h-3.5 w-60 bg-black/[0.05] rounded-md" />
+              <div className="h-6 w-44 bg-white/[0.1] rounded-md" />
+              <div className="h-3.5 w-60 bg-white/[0.06] rounded-md" />
             </div>
 
-            <div className="relative w-full md:w-fit max-w-full bg-white border border-black/15 rounded-[6px] p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
-              <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-black/[0.06] rounded-md shrink-0" />
-              <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-black/[0.06] border border-black/10 rounded-[4px] shrink-0 self-start" />
+            <div className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+              <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/[0.08] rounded-md shrink-0" />
+              <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/[0.06] border border-white/[0.08] rounded-lg shrink-0 self-start" />
 
               <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
                 <div>
                   <div className="flex items-start justify-between gap-3 md:pr-20">
-                    <div className="h-6 w-44 sm:w-52 bg-black/[0.08] rounded-md" />
-                    <div className="md:hidden h-5 w-16 bg-black/[0.06] rounded-md shrink-0" />
+                    <div className="h-6 w-44 sm:w-52 bg-white/[0.1] rounded-md" />
+                    <div className="md:hidden h-5 w-16 bg-white/[0.08] rounded-md shrink-0" />
                   </div>
-                  <div className="h-4 w-full bg-black/[0.05] rounded-md mt-1.5 sm:mt-2" />
+                  <div className="h-4 w-full bg-white/[0.06] rounded-md mt-1.5 sm:mt-2" />
                 </div>
 
                 <div className="flex flex-col gap-3">
                   <div className="w-full flex items-center gap-2">
-                    <div className="h-3 w-7 bg-black/[0.06] rounded shrink-0" />
-                    <div className="flex-1 h-1 sm:h-1.5 bg-black/[0.06] rounded-full" />
+                    <div className="h-3 w-7 bg-white/[0.08] rounded shrink-0" />
+                    <div className="flex-1 h-1 sm:h-1.5 bg-white/[0.08] rounded-full" />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                    <div className="h-9 sm:h-10 w-36 bg-black/10 rounded-[5px]" />
-                    <div className="h-9 sm:h-10 w-32 bg-black/[0.04] border border-black/10 rounded-[5px]" />
+                    <div className="h-9 sm:h-10 w-36 bg-white/[0.12] rounded-lg" />
+                    <div className="h-9 sm:h-10 w-32 bg-white/[0.05] border border-white/[0.08] rounded-lg" />
                   </div>
                 </div>
               </div>

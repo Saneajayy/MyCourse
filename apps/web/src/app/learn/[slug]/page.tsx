@@ -1066,7 +1066,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
 
   if (curriculumError) {
     return (
-      <div className="fixed inset-0 w-full h-[100dvh] bg-black text-white flex flex-col items-center justify-center p-6 text-center select-none font-reddit z-50">
+      <div className="fixed inset-0 w-full h-[100dvh] bg-black text-white flex flex-col items-center justify-center p-6 text-center select-none font-satoshi z-50">
         <div className="max-w-md w-full space-y-4">
           <div className="w-12 h-12 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto">
             <Lock className="w-5 h-5 stroke-[2.2]" />
@@ -1103,7 +1103,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
   const isPageLoading = authLoading || curriculumLoading;
 
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-reddit select-none z-10 flex flex-col md:flex-row gap-2.5 sm:gap-3">
+    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-satoshi select-none z-10 flex flex-col md:flex-row gap-2.5 sm:gap-3">
       {/* ============================================================== */}
       {/* 1. LEFT CARD: SYLLABUS                                        */}
       {/* ============================================================== */}
@@ -1124,13 +1124,13 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
         <div className="px-5 py-3.5 flex items-center justify-between shrink-0">
           <Link
             href="/dashboard"
-            className="flex flex-col select-none group"
+            className="font-reddit flex flex-col select-none group"
             title="Back to Dashboard"
           >
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+            <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
               HYDRO
             </span>
-            <span className="font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
+            <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] text-white leading-[1.05] tracking-wider uppercase group-hover:text-white/80 transition-colors">
               BASICS
             </span>
           </Link>
@@ -1453,7 +1453,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
 
                   {/* Error Overlay */}
                   {streamError && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/95 backdrop-blur-md text-white p-3 sm:p-6 z-20 text-center select-none font-reddit">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/95 backdrop-blur-md text-white p-3 sm:p-6 z-20 text-center select-none font-satoshi">
                       <div className="max-w-md w-full space-y-2 sm:space-y-3 flex flex-col items-center justify-center">
                         <div className="space-y-1 sm:space-y-1.5 flex flex-col items-center justify-center">
                           <h3 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight">
@@ -1488,7 +1488,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
 
                   {/* Session Eviction Overlay */}
                   {isEvicted && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/95 backdrop-blur-md text-white p-3 sm:p-6 z-30 text-center select-none font-reddit">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/95 backdrop-blur-md text-white p-3 sm:p-6 z-30 text-center select-none font-satoshi">
                       <div className="max-w-md w-full space-y-2 sm:space-y-3 flex flex-col items-center justify-center">
                         <div className="space-y-1 sm:space-y-1.5 flex flex-col items-center justify-center">
                           <h3 className="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight">

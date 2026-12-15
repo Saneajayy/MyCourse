@@ -14,6 +14,7 @@ export interface User {
   email: string;
   name: string;
   phone?: string | null;
+  avatarUrl?: string | null;
   role: string;
   emailVerifiedAt: string | null;
   twoFactorEnabled?: boolean;

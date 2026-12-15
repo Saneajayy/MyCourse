@@ -43,6 +43,7 @@ export interface UserSummary {
   status: UserStatus;
   emailVerifiedAt: Date | null;
   twoFactorEnabled: boolean;
+  avatarUrl?: string | null;
 }
 
 export interface AuthSuccessResult {
@@ -67,6 +68,7 @@ function sanitizeUser(user: {
   status: UserStatus;
   emailVerifiedAt: Date | null;
   twoFactorEnabled: boolean;
+  avatarUrl?: string | null;
 }): UserSummary {
   return {
     id: user.id,
@@ -76,6 +78,7 @@ function sanitizeUser(user: {
     status: user.status,
     emailVerifiedAt: user.emailVerifiedAt,
     twoFactorEnabled: user.twoFactorEnabled,
+    avatarUrl: user.avatarUrl ?? null,
   };
 }
 

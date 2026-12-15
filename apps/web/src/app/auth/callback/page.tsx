@@ -10,83 +10,68 @@ import { AlertCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 
 function DashboardSkeleton() {
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-[#F4F4F5] text-[#0A0A0A] p-2 sm:p-2.5 overflow-hidden font-geom select-none z-10 flex">
-      <div className="w-full h-full bg-white rounded-xl overflow-hidden flex flex-col md:flex-row">
-        {/* Left Sidebar Skeleton */}
-        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-black/15 flex flex-col overflow-hidden font-satoshi">
-          <div>
-            {/* Logo Header */}
-            <div className="px-4 py-3.5 flex items-center justify-between shrink-0">
-              <div className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-[#0033FF] select-none">
-                <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
-                  HYDRO
-                </span>
-                <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.01em] uppercase">
-                  BASICS
-                </span>
-              </div>
-              <span className="text-[12px] text-[#71717A]">Home</span>
+    <div className="fixed inset-0 w-full h-[100dvh] max-h-[100dvh] bg-black text-white p-2.5 sm:p-3 overflow-hidden font-satoshi select-none z-10 flex gap-1.5">
+      {/* Left Strip Skeleton */}
+      <aside className="hidden md:flex w-[72px] shrink-0 h-full bg-[#101012] rounded-xl flex-col items-center justify-between py-4">
+        <div className="w-[38px] h-[38px] rounded-full bg-white/[0.08] animate-pulse" />
+        <div className="w-10 h-10 rounded-[8px] bg-white/[0.05]" />
+      </aside>
+
+      <div className="flex-1 min-w-0 h-full flex flex-col md:flex-row gap-1.5">
+        {/* Sidebar Skeleton */}
+        <aside className="w-full shrink-0 md:flex-none md:w-60 lg:w-64 md:h-full md:shrink-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden font-satoshi">
+          <div className="px-4 h-[60px] flex items-center justify-between shrink-0 border-b border-white/[0.08]">
+            <div className="font-reddit flex flex-col -space-y-0.5 leading-[0.92] text-white select-none">
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
+                HYDRO
+              </span>
+              <span className="font-reddit font-extrabold text-[15px] sm:text-[16px] leading-[0.92] tracking-[0.04em] uppercase">
+                BASICS
+              </span>
             </div>
-
-            <div className="border-b border-black/15 w-full shrink-0" />
-
-            {/* Navigation Items Skeleton */}
-            <div className="hidden md:block p-2.5 space-y-1.5 animate-pulse">
-              <div className="px-3 pb-1 text-[14px] font-normal text-[#3F3F46]">Main</div>
-              <div className="h-9 w-full bg-black/[0.06] rounded-[6px] flex items-center px-3 gap-2.5">
-                <div className="w-3.5 h-3.5 bg-black/10 rounded" />
-                <div className="h-3.5 w-20 bg-black/10 rounded" />
+            <span className="text-[13px] text-[#c2c4cc]/70">Home</span>
+          </div>
+          <div className="hidden md:flex flex-col animate-pulse">
+            {[84, 100, 72, 88].map((w) => (
+              <div key={w} className="px-5 py-[13px] border-b border-white/[0.08]">
+                <div className="h-3.5 bg-white/[0.08] rounded" style={{ width: w }} />
               </div>
-              <div className="h-9 w-full bg-black/[0.03] rounded-[6px] flex items-center px-3 gap-2.5">
-                <div className="w-3.5 h-3.5 bg-black/[0.06] rounded" />
-                <div className="h-3.5 w-24 bg-black/[0.06] rounded" />
-              </div>
-
-              <div className="pt-4 px-3 pb-1 text-[14px] font-normal text-[#3F3F46]">Tools</div>
-              <div className="h-9 w-full bg-black/[0.03] rounded-[6px] flex items-center px-3 gap-2.5">
-                <div className="w-3.5 h-3.5 bg-black/[0.06] rounded" />
-                <div className="h-3.5 w-28 bg-black/[0.06] rounded" />
-              </div>
-              <div className="h-9 w-full bg-black/[0.03] rounded-[6px] flex items-center px-3 gap-2.5">
-                <div className="w-3.5 h-3.5 bg-black/[0.06] rounded" />
-                <div className="h-3.5 w-20 bg-black/[0.06] rounded" />
-              </div>
-            </div>
+            ))}
           </div>
         </aside>
 
         {/* Right Workspace Skeleton */}
-        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-white flex flex-col overflow-hidden relative">
+        <main className="w-full flex-1 min-h-0 md:h-full md:min-w-0 bg-[#101012] rounded-xl flex flex-col overflow-hidden relative">
           <div className="flex-1 overflow-y-auto custom-scrollbar px-6 pt-5 pb-6 sm:px-8 sm:pt-6 sm:pb-8 md:px-9 md:pt-7 md:pb-9 space-y-6">
             {/* Greeting Header Skeleton */}
             <div className="space-y-2 animate-pulse">
-              <div className="h-6 w-44 bg-black/[0.08] rounded-md" />
-              <div className="h-3.5 w-60 bg-black/[0.05] rounded-md" />
+              <div className="h-6 w-44 bg-white/[0.1] rounded-md" />
+              <div className="h-3.5 w-60 bg-white/[0.06] rounded-md" />
             </div>
 
             {/* Course Card Skeleton */}
-            <div className="relative w-full md:w-fit max-w-full bg-white border border-black/15 rounded-[6px] p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
-              <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-black/[0.06] rounded-md shrink-0" />
-              <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-black/[0.06] border border-black/10 rounded-[4px] shrink-0 self-start" />
+            <div className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 animate-pulse select-none">
+              <div className="hidden md:block absolute top-5 right-5 h-5 w-16 bg-white/[0.08] rounded-md shrink-0" />
+              <div className="w-full aspect-square md:w-[135px] md:h-[135px] bg-white/[0.06] border border-white/[0.08] rounded-lg shrink-0 self-start" />
 
               <div className="w-full md:w-[530px] max-w-full flex-1 flex flex-col justify-start gap-3.5 min-w-0">
                 <div>
                   <div className="flex items-start justify-between gap-3 md:pr-20">
-                    <div className="h-6 w-44 sm:w-52 bg-black/[0.08] rounded-md" />
-                    <div className="md:hidden h-5 w-16 bg-black/[0.06] rounded-md shrink-0" />
+                    <div className="h-6 w-44 sm:w-52 bg-white/[0.1] rounded-md" />
+                    <div className="md:hidden h-5 w-16 bg-white/[0.08] rounded-md shrink-0" />
                   </div>
-                  <div className="h-4 w-full bg-black/[0.05] rounded-md mt-1.5 sm:mt-2" />
+                  <div className="h-4 w-full bg-white/[0.06] rounded-md mt-1.5 sm:mt-2" />
                 </div>
 
                 <div className="flex flex-col gap-3">
                   <div className="w-full flex items-center gap-2">
-                    <div className="h-3 w-7 bg-black/[0.06] rounded shrink-0" />
-                    <div className="flex-1 h-1 sm:h-1.5 bg-black/[0.06] rounded-full" />
+                    <div className="h-3 w-7 bg-white/[0.08] rounded shrink-0" />
+                    <div className="flex-1 h-1 sm:h-1.5 bg-white/[0.08] rounded-full" />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                    <div className="h-9 sm:h-10 w-36 bg-black/10 rounded-[5px]" />
-                    <div className="h-9 sm:h-10 w-32 bg-black/[0.04] border border-black/10 rounded-[5px]" />
+                    <div className="h-9 sm:h-10 w-36 bg-white/[0.12] rounded-lg" />
+                    <div className="h-9 sm:h-10 w-32 bg-white/[0.05] border border-white/[0.08] rounded-lg" />
                   </div>
                 </div>
               </div>
