@@ -332,6 +332,44 @@ export class CourseController {
     }
   }
 
+  public async getLessonThumbnail(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const upstreamUrl = await courseService.getLessonThumbnailUrl(
+        req.params.slug as string,
+        req.params.lessonId as string,
+      );
+
+      let upstreamRes: globalThis.Response;
+      try {
+        upstreamRes = await fetch(upstreamUrl, {
+          signal: AbortSignal.timeout(8000),
+        });
+      } catch {
+        res.status(404).end();
+        return;
+      }
+
+      if (!upstreamRes.ok) {
+        res.status(404).end();
+        return;
+      }
+
+      const contentType = upstreamRes.headers.get('content-type') || 'image/jpeg';
+      if (!contentType.toLowerCase().startsWith('image/')) {
+        res.status(404).end();
+        return;
+      }
+
+      const buffer = Buffer.from(await upstreamRes.arrayBuffer());
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+      res.status(200).send(buffer);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   public async uploadThumbnail(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       if (!req.file) {

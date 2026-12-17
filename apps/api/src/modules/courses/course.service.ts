@@ -997,7 +997,9 @@ export class CourseService {
             ? lesson.thumbnailUrl
             : lesson.isFreePreview && lesson.videoProviderId
               ? `https://${cdnHostname}/${lesson.videoProviderId}/thumbnail.jpg`
-              : lesson.thumbnailUrl || product.thumbnailUrl;
+              : lesson.videoProviderId
+                ? `/api/v1/courses/${product.slug}/lessons/${lesson.id}/thumbnail`
+                : lesson.thumbnailUrl || product.thumbnailUrl;
         return {
           id: lesson.id,
           title: lesson.title,
@@ -1133,6 +1135,82 @@ export class CourseService {
       embedUrl: playback.embedUrl,
       playbackUrl: playback.playbackUrl,
     };
+  }
+
+  /**
+   * Resolves the upstream thumbnail URL for a published lesson without exposing
+   * paid Bunny videoProviderIds to public clients. Intended for server-side image proxying.
+   */
+  public async getLessonThumbnailUrl(slug: string, lessonId: string): Promise<string> {
+    let product = await prisma.product.findFirst({
+      where: {
+        slug,
+        status: ProductStatus.PUBLISHED,
+        deletedAt: null,
+      },
+      include: {
+        sections: {
+          where: { isPublished: true },
+          include: {
+            lessons: {
+              where: { id: lessonId, isPublished: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (
+      !product &&
+      (slug === 'hydraulic-engineering-mastery' || slug === 'hydraulic-system-basics')
+    ) {
+      product = await prisma.product.findFirst({
+        where: {
+          slug: { in: ['hydraulic-system-basics', 'hydraulic-engineering-mastery'] },
+          status: ProductStatus.PUBLISHED,
+          deletedAt: null,
+        },
+        include: {
+          sections: {
+            where: { isPublished: true },
+            include: {
+              lessons: {
+                where: { id: lessonId, isPublished: true },
+              },
+            },
+          },
+        },
+      });
+    }
+
+    if (!product) {
+      throw new NotFoundError('Course not found');
+    }
+
+    let foundLesson: (typeof product.sections)[0]['lessons'][0] | null = null;
+    for (const section of product.sections) {
+      if (section.lessons.length > 0 && section.lessons[0]) {
+        foundLesson = section.lessons[0];
+        break;
+      }
+    }
+
+    if (!foundLesson) {
+      throw new NotFoundError('Lesson not found in this course');
+    }
+
+    const cdnHostname = env.BUNNY_STREAM_CDN_HOSTNAME || 'vz-2f983eda-800.b-cdn.net';
+    if (foundLesson.thumbnailUrl && !foundLesson.thumbnailUrl.startsWith('/uploads/')) {
+      return foundLesson.thumbnailUrl;
+    }
+    if (foundLesson.videoProviderId) {
+      return `https://${cdnHostname}/${foundLesson.videoProviderId}/thumbnail.jpg`;
+    }
+    if (product.thumbnailUrl && !product.thumbnailUrl.startsWith('/uploads/')) {
+      return product.thumbnailUrl;
+    }
+
+    throw new NotFoundError('Lesson thumbnail not found');
   }
 
   private validateImageMagicBytes(

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type Hls from 'hls.js';
 import { useAuth } from '../../../context/auth-context';
 import { apiClient, ApiError } from '../../../lib/api-client';
+import { siteConfig } from '../../../config/site';
 import {
   Play,
   Pause,
@@ -1129,7 +1130,17 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
     currentLessonIndex >= 0 && currentLessonIndex < allFlattenedLessons.length - 1;
 
   const currentLessonTitle = currentLesson?.title || playbackData?.title || 'Video Lesson';
-  const activeThumbnailUrl = currentLesson?.thumbnailUrl || playbackData?.thumbnailUrl || null;
+  const rawThumbnailUrl =
+    currentLesson?.thumbnailUrl ||
+    playbackData?.thumbnailUrl ||
+    (currentLesson?.lessonId
+      ? `/api/v1/courses/${slug}/lessons/${currentLesson.lessonId}/thumbnail`
+      : null);
+  const activeThumbnailUrl = rawThumbnailUrl
+    ? rawThumbnailUrl.startsWith('/api/v1/')
+      ? `${siteConfig.urls.api}${rawThumbnailUrl}`
+      : rawThumbnailUrl
+    : null;
 
   const totalLessons = sections.reduce((acc, s) => acc + s.lessons.length, 0);
   const totalCompletedLessons = sections.reduce(
@@ -1502,23 +1513,40 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ slug: s
                 <div className="relative w-full h-full bg-neutral-950 overflow-hidden" />
               ) : isCurrentLessonLocked ? (
                 <div className="relative w-full h-full flex items-center justify-center bg-[#09090b] text-white p-5 select-none overflow-hidden">
-                  {isAuthenticated ? (
-                    <Link
-                      href="/#pricing"
-                      className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] font-medium text-[13px] sm:text-[13.5px] transition-colors inline-flex items-center justify-center gap-1.5"
-                    >
-                      <span>Enroll now</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </Link>
-                  ) : (
-                    <Link
-                      href={loginHref}
-                      className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.05] hover:border-white/[0.10] font-medium text-[13px] sm:text-[13.5px] transition-colors inline-flex items-center justify-center gap-1.5"
-                    >
-                      <span>Log in / Sign up</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </Link>
+                  {activeThumbnailUrl && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        key={activeThumbnailUrl}
+                        src={activeThumbnailUrl}
+                        alt={currentLessonTitle}
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.opacity = '0';
+                        }}
+                        className="absolute inset-0 w-full h-full object-cover scale-105 blur-[4px] opacity-85 transition-opacity duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/50" />
+                    </>
                   )}
+                  <div className="relative z-10">
+                    {isAuthenticated ? (
+                      <Link
+                        href="/#pricing"
+                        className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20]/95 hover:bg-[#22242a] active:bg-[#282b32] text-[#e2e4ec] hover:text-white border border-white/[0.12] hover:border-white/[0.20] font-medium text-[13px] sm:text-[13.5px] shadow-lg backdrop-blur-sm transition-colors inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>Enroll now</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={loginHref}
+                        className="h-9 sm:h-10 px-4 sm:px-5 rounded-lg bg-[#1b1c20]/95 hover:bg-[#22242a] active:bg-[#282b32] text-[#e2e4ec] hover:text-white border border-white/[0.12] hover:border-white/[0.20] font-medium text-[13px] sm:text-[13.5px] shadow-lg backdrop-blur-sm transition-colors inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>Log in / Sign up</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    )}
+                  </div>
                 </div>
               ) : !hasStartedWatching && !isEvicted && !streamError ? (
                 <div

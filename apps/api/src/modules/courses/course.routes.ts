@@ -4,7 +4,7 @@ import { courseController } from './course.controller.js';
 import { requireAuth, requireRole, requireAdmin2FA } from '../../common/middleware/auth.js';
 import { UserRole } from '@course/shared';
 import { BadRequestError } from '../../common/errors/app-error.js';
-import { createRateLimiter } from '../../common/middleware/rate-limiter.js';
+import { createRateLimiter, standardRateLimiter } from '../../common/middleware/rate-limiter.js';
 
 // Multer memory storage configured with 5MB max size and MIME type filter
 const thumbnailUpload = multer({
@@ -125,4 +125,9 @@ publicCourseRouter.get(
     keyPrefix: 'rl:preview_token',
   }),
   (req, res, next) => courseController.getLessonPreviewToken(req, res, next),
+);
+publicCourseRouter.get(
+  '/:slug/lessons/:lessonId/thumbnail',
+  standardRateLimiter,
+  (req, res, next) => courseController.getLessonThumbnail(req, res, next),
 );
