@@ -107,14 +107,14 @@ export function PricingSection({ priceFormatted = '₹4,999' }: PricingSectionPr
             </div>
 
             {/* Bottom New Year Sale Strip */}
-            <div className="border-t border-black/20 bg-[#0A0A0A] px-6 py-3.5 sm:px-8 lg:px-10 flex items-center justify-center text-center">
-              <span className="text-[12px] sm:text-[12.5px] text-white/95 font-normal leading-snug">
+            <div className="border-t border-black/20 bg-white px-6 py-3.5 sm:px-8 lg:px-10 flex items-center justify-center text-center">
+              <span className="text-[12px] sm:text-[12.5px] text-[#52525B] font-normal leading-snug">
                 Use coupon{' '}
-                <span className="mx-1 font-semibold text-[#D4FF00] tracking-[0.04em] select-text">
+                <span className="mx-1 font-semibold text-[#0A0A0A] tracking-[0.04em] select-text">
                   NEWYEAR27
                 </span>{' '}
                 to get course at{' '}
-                <span className="ml-1 font-semibold text-[#D4FF00] tracking-[0.04em]">₹3,999</span>
+                <span className="ml-1 font-semibold text-[#0A0A0A] tracking-[0.04em]">₹3,999</span>
               </span>
             </div>
           </div>
