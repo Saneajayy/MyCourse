@@ -1094,11 +1094,6 @@ function CheckoutContent() {
             </div>
 
             <div className="flex flex-col items-end shrink-0 text-right">
-              {discountPaise > 0 && (
-                <span className="text-[13px] line-through tabular-nums text-white/60">
-                  ₹{(basePricePaise / 100).toLocaleString('en-IN')}
-                </span>
-              )}
               <span className="text-[11px] uppercase font-medium tracking-[0.06em] text-white/75 mb-1">
                 Final Price
               </span>
@@ -1216,11 +1211,6 @@ function CheckoutContent() {
             </div>
 
             <div className="flex flex-col items-end shrink-0 text-right">
-              {discountPaise > 0 && (
-                <span className="text-[12px] line-through tabular-nums text-white/60">
-                  ₹{(basePricePaise / 100).toLocaleString('en-IN')}
-                </span>
-              )}
               <span className="text-[10.5px] uppercase font-medium tracking-[0.05em] text-white/75 mb-0.5">
                 Final Price
               </span>
