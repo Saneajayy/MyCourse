@@ -14,9 +14,9 @@ interface HighlightMetric {
 
 const HIGHLIGHTS: HighlightMetric[] = [
   {
-    value: '50+ videos',
-    start: 12,
-    end: 50,
+    value: '60+ videos',
+    start: 15,
+    end: 60,
     suffix: '+ videos',
     duration: 1350,
     desc: 'Learn at your own pace, in Hindi, with clear examples from real plants.',
