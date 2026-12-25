@@ -55,7 +55,7 @@ export function HeroSection({ courseSlug = 'hydraulic-system-basics' }: HeroSect
 
       {/* Halftone Dot Effect Hero Image (/login.jpg) — aligned 1:1 with Outcomes border rails */}
       <div className="mt-10 sm:mt-12 md:mt-14 w-[92%] sm:w-[90%] lg:w-[86%] max-w-[1360px] mx-auto">
-        <HalftoneImage />
+        <HalftoneImage gridCols={12} gridRows={6} />
       </div>
     </section>
   );
