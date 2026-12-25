@@ -1,12 +1,50 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { MessageSquare, SendHorizontal, Trash2, X, Loader2, AlertCircle } from 'lucide-react';
+import { MessageSquare, SendHorizontal, Trash2, X, Loader2, AlertCircle, Pin } from 'lucide-react';
 import { interactionsApi, LessonComment } from '../../lib/interactions';
 import { useAuth } from '../../context/auth-context';
 import { UserAvatar } from '../ui/user-avatar';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+
+const INSTRUCTOR_REFERENCE_BOOK_URL =
+  'https://yuken-usa.com/pdf/special/Basic_Hydraulic_And_Components_(Pub._ES-100-2)_.pdf';
+
+function PinnedInstructorComment() {
+  return (
+    <div className="relative flex gap-2.5 pb-2">
+      {/* Left: Instructor Avatar & Vertical Thread Line */}
+      <div className="flex flex-col items-center shrink-0">
+        <UserAvatar seed="hydrobasics-instructor" name="Instructor" size={24} />
+        <div className="w-[1.5px] bg-white/15 flex-1 my-1" />
+      </div>
+
+      {/* Right Column: Header & Pinned Message */}
+      <div className="flex-1 min-w-0 space-y-1.5 pb-1">
+        <div className="flex items-center gap-2 h-6">
+          <span className="text-xs font-semibold text-[#337df6] truncate">INSTRUCTOR</span>
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono text-white/40 shrink-0">
+            <Pin className="w-2.5 h-2.5" />
+            Pinned
+          </span>
+        </div>
+
+        <p className="text-xs leading-relaxed text-white/80 break-words">
+          Hope you like this video, thanks for watching. Reference Book -{' '}
+          <a
+            href={INSTRUCTOR_REFERENCE_BOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#337df6] hover:text-[#5293f8] underline underline-offset-2 decoration-[#337df6]/60 hover:decoration-[#5293f8] transition-colors"
+          >
+            Basic Hydraulics PDF
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}
 
 interface CommentsPanelProps {
   lessonId: string;
@@ -508,21 +546,24 @@ export function CommentsPanel({
             </button>
           </div>
         ) : (
-          comments.map((rootComment) => (
-            <CommentThreadItem
-              key={rootComment.id}
-              comment={rootComment}
-              depth={0}
-              user={user}
-              canComment={canComment}
-              replyingToItemId={replyingToItemId}
-              replyTargetName={replyTargetName}
-              deletingId={deletingId}
-              onReplyClick={handleReplyClick}
-              onDelete={handleDelete}
-              renderReplyForm={renderReplyForm}
-            />
-          ))
+          <>
+            <PinnedInstructorComment />
+            {comments.map((rootComment) => (
+              <CommentThreadItem
+                key={rootComment.id}
+                comment={rootComment}
+                depth={0}
+                user={user}
+                canComment={canComment}
+                replyingToItemId={replyingToItemId}
+                replyTargetName={replyTargetName}
+                deletingId={deletingId}
+                onReplyClick={handleReplyClick}
+                onDelete={handleDelete}
+                renderReplyForm={renderReplyForm}
+              />
+            ))}
+          </>
         )}
       </div>
     </div>
