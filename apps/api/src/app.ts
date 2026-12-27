@@ -17,6 +17,7 @@ import { adminCourseRouter, publicCourseRouter } from './modules/courses/course.
 import { orderRouter, adminOrderRouter } from './modules/orders/order.routes.js';
 import { couponRouter, adminCouponRouter } from './modules/coupons/coupon.routes.js';
 import { invoiceRouter } from './modules/invoices/invoice.routes.js';
+import { certificateRouter } from './modules/certificates/certificate.routes.js';
 import { bunnyWebhookController } from './modules/webhooks/bunny.webhook.js';
 import { razorpayWebhookController } from './modules/webhooks/razorpay.webhook.js';
 import { playbackRouter, studentCourseRouter } from './modules/video/playback.routes.js';
@@ -203,6 +204,7 @@ export function createApp(): Express {
   v1Router.use(orderRouter);
   v1Router.use(couponRouter);
   v1Router.use(invoiceRouter);
+  v1Router.use(certificateRouter);
 
   // Student video playback, heartbeat, and course progress
   v1Router.use(playbackRouter);

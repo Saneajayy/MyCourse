@@ -108,6 +108,7 @@ model User {
   emailLogs              EmailLog[]
   lessonLikes            LessonLike[]
   lessonComments         LessonComment[]
+  certificates           Certificate[]
 
   @@index([role, status])
   @@index([email])
@@ -180,6 +181,7 @@ model Product {
   orders              Order[]
   entitlements        Entitlement[]
   coupons             Coupon[]
+  certificates        Certificate[]
 
   @@index([status])
   @@index([slug])
@@ -337,6 +339,28 @@ model LessonProgress {
   @@unique([userId, lessonId])
   @@index([userId])
   @@index([lessonId])
+}
+
+model Certificate {
+  id                String   @id @db.Uuid
+  certificateNumber String   @unique
+  userId            String   @db.Uuid
+  productId         String   @db.Uuid
+  recipientName     String
+  courseTitle       String
+  instructorName    String
+  totalLessons      Int      @default(0)
+  totalDurationSecs Int      @default(0)
+  issuedAt          DateTime @default(now()) @db.Timestamptz
+  createdAt         DateTime @default(now()) @db.Timestamptz
+  updatedAt         DateTime @updatedAt @db.Timestamptz
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, productId])
+  @@index([certificateNumber])
+  @@index([userId])
 }
 
 model Coupon {

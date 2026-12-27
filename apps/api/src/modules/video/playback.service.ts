@@ -4,6 +4,7 @@ import { env } from '../../config/env.js';
 import { getVideoProvider } from './video.service.js';
 import { streamService } from './stream.service.js';
 import { entitlementService } from '../entitlements/entitlement.service.js';
+import { certificateService } from '../certificates/certificate.service.js';
 import {
   EntitlementStatus,
   LessonStatus,
@@ -276,6 +277,13 @@ export class PlaybackService {
         completedAt,
       },
     });
+
+    // 6. Auto-issue completion certificate if this lesson newly crossed >= 90% course progress
+    if (!prev?.completedAt && updated.completedAt) {
+      certificateService.ensureCertificateIfEligible(userId, lesson.productId).catch(() => {
+        // Non-blocking: certificate is also lazily issued on GET /certificates
+      });
+    }
 
     return {
       isCompleted: !!updated.completedAt,

@@ -28,7 +28,7 @@ import {
   Files,
   IndianRupee,
   Settings,
-  Award,
+  ExternalLink,
 } from 'lucide-react';
 import {
   HydraulicCalculator,
@@ -91,6 +91,21 @@ interface OrderHistoryItem {
     amountPaise: number;
     status: string;
   }>;
+}
+
+interface CertificateItem {
+  id: string;
+  certificateNumber: string;
+  productId: string;
+  courseSlug: string;
+  courseTitle: string;
+  recipientName: string;
+  instructorName: string;
+  totalLessons: number;
+  totalDurationSecs: number;
+  issuedAt: string;
+  verifyPath: string;
+  verifyUrl: string;
 }
 
 function CloseBarsProgressBar({ percent = 0 }: { percent: number }) {
@@ -284,6 +299,54 @@ function StudentDashboardContent() {
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [downloadingInvoiceId, setDownloadingInvoiceId] = useState<string | null>(null);
 
+  // Certificates state
+  const [certificates, setCertificates] = useState<CertificateItem[]>([]);
+  const [certificatesLoading, setCertificatesLoading] = useState(false);
+  const [certificatesLoaded, setCertificatesLoaded] = useState(false);
+  const [downloadingCertId, setDownloadingCertId] = useState<string | null>(null);
+
+  const handleDownloadCertificate = async (certId: string, certificateNumber: string) => {
+    if (certId.startsWith('demo-')) {
+      toastError(
+        'Preview Mode',
+        'Complete at least 90% of your enrolled course lessons to generate your official PDF certificate.',
+      );
+      return;
+    }
+
+    try {
+      setDownloadingCertId(certId);
+      const token = getAccessToken();
+      const certUrl = `${siteConfig.urls.api}/api/v1/certificates/${certId}/download`;
+
+      const res = await fetch(certUrl, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        credentials: 'include',
+      });
+
+      if (!res.ok) {
+        throw new Error('Could not download certificate PDF');
+      }
+
+      const blob = await res.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `HydroBasics-Certificate-${certificateNumber.replace(/[^A-Za-z0-9_-]/g, '_')}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      toastError(
+        'Download Failed',
+        err instanceof Error ? err.message : 'Unable to download certificate PDF right now.',
+      );
+    } finally {
+      setDownloadingCertId(null);
+    }
+  };
+
   const handleDownloadInvoice = async (invoiceId: string, invoiceNumber?: string) => {
     try {
       setDownloadingInvoiceId(invoiceId);
@@ -377,6 +440,20 @@ function StudentDashboardContent() {
     }
   }, [toastError]);
 
+  // Fetch Certificates
+  const loadCertificates = useCallback(async () => {
+    setCertificatesLoading(true);
+    try {
+      const data = await apiClient<CertificateItem[]>('/certificates');
+      setCertificates(data);
+    } catch (err: unknown) {
+      console.error('Failed to load certificates:', err);
+    } finally {
+      setCertificatesLoading(false);
+      setCertificatesLoaded(true);
+    }
+  }, []);
+
   useEffect(() => {
     if (isAuthenticated) {
       fetchMyCourses();
@@ -388,8 +465,11 @@ function StudentDashboardContent() {
       if (activeTab === 'orders' && orders.length === 0) {
         loadOrders();
       }
+      if (activeTab === 'certificates' && !certificatesLoaded) {
+        loadCertificates();
+      }
     }
-  }, [activeTab, isAuthenticated, orders.length, loadOrders]);
+  }, [activeTab, isAuthenticated, orders.length, loadOrders, certificatesLoaded, loadCertificates]);
 
   // Profile save
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -463,50 +543,32 @@ function StudentDashboardContent() {
     }
   };
 
-  // Completed courses eligible for certificate (unlocks at >= 90% or with preview_unlocked=true)
-  const completedCourses = useMemo(() => {
-    if (courses.length > 0) {
-      const realCompleted = courses.filter((c) => (c.progress?.percentComplete ?? 0) >= 90);
-      if (realCompleted.length > 0 && !isPreviewUnlocked) return realCompleted;
-      if (isPreviewUnlocked) {
-        // Treat enrolled courses as 100% completed
-        return courses.map((c) => ({
-          ...c,
-          progress: {
-            ...c.progress,
-            percentComplete: 100,
-            completedLessons: c.progress?.totalLessons || 16,
-            totalLessons: c.progress?.totalLessons || 16,
-          },
-        }));
-      }
-    } else if (isPreviewUnlocked) {
-      // Mock sample course for instant preview
+  // Displayed certificates: real backend certificates, or preview sample when preview_unlocked=true
+  const displayedCertificates = useMemo<CertificateItem[]>(() => {
+    if (certificates.length > 0) {
+      return certificates;
+    }
+    if (isPreviewUnlocked) {
+      const firstCourse = courses[0]?.product;
       return [
         {
-          product: {
-            id: 'demo-unlocked-course',
-            title: 'Hydraulic System Basics',
-            slug: 'hydraulic-system-basics',
-            shortDescription: 'Industrial hydraulic engineering fundamentals and circuit design.',
-          },
-          progress: {
-            percentComplete: 100,
-            completedLessons: 16,
-            totalLessons: 16,
-            lastAccessedAt: new Date().toISOString(),
-          },
-          enrollment: {
-            id: 'enr-demo-unlocked',
-            enrolledAt: new Date().toISOString(),
-            status: 'ACTIVE',
-            expiresAt: new Date(Date.now() + 365 * 86400000).toISOString(),
-          },
-        } as unknown as EnrolledCourse,
+          id: 'demo-unlocked-cert',
+          certificateNumber: `HB-${new Date().getFullYear()}-SAMPLE`,
+          productId: firstCourse?.id || 'demo-unlocked-course',
+          courseSlug: firstCourse?.slug || 'hydraulic-system-basics',
+          courseTitle: firstCourse?.title || 'Hydraulic System Basics',
+          recipientName: user?.name || 'Student Name',
+          instructorName: siteConfig.instructor.name,
+          totalLessons: courses[0]?.progress?.totalLessons || 60,
+          totalDurationSecs: 0,
+          issuedAt: new Date().toISOString(),
+          verifyPath: `/verify/HB-${new Date().getFullYear()}-SAMPLE`,
+          verifyUrl: `${siteConfig.urls.app}/verify/HB-${new Date().getFullYear()}-SAMPLE`,
+        },
       ];
     }
     return [];
-  }, [courses, isPreviewUnlocked]);
+  }, [certificates, isPreviewUnlocked, courses, user?.name]);
 
   const mainNavTabs: {
     id: DashboardTab;
@@ -911,7 +973,17 @@ function StudentDashboardContent() {
                     </p>
                   </div>
 
-                  {completedCourses.length === 0 ? (
+                  {certificatesLoading && !certificatesLoaded ? (
+                    <div className="w-full max-w-[680px] bg-[#151518] border border-white/[0.08] rounded-xl p-5 animate-pulse flex flex-col md:flex-row gap-5">
+                      <div className="w-full md:w-[190px] aspect-[1.414/1] bg-white/[0.06] rounded-lg shrink-0" />
+                      <div className="flex-1 space-y-3 py-1">
+                        <div className="h-5 w-48 bg-white/[0.08] rounded" />
+                        <div className="h-3.5 w-64 bg-white/[0.06] rounded" />
+                        <div className="h-3.5 w-44 bg-white/[0.06] rounded" />
+                        <div className="h-9 w-40 bg-white/[0.08] rounded-lg mt-4" />
+                      </div>
+                    </div>
+                  ) : displayedCertificates.length === 0 ? (
                     <div className="w-full flex flex-col gap-5 items-start text-left">
                       {/* Clean No-Credentials Card */}
                       <div className="relative w-fit max-w-full bg-[#151518] border border-white/[0.08] rounded-xl p-5 sm:p-6 text-left space-y-4 select-none">
@@ -920,8 +992,8 @@ function StudentDashboardContent() {
                             No credentials earned yet
                           </h2>
                           <p className="text-[13.5px] text-[#c2c4cc] leading-relaxed font-normal">
-                            Complete all lesson modules in your enrolled courses to unlock your
-                            verified certificates.
+                            Complete at least 90% of lessons in your enrolled course to unlock and
+                            download your official verified PDF certificate.
                           </p>
                         </div>
 
@@ -939,119 +1011,150 @@ function StudentDashboardContent() {
                     </div>
                   ) : (
                     <div className="w-full flex flex-col gap-5 items-start text-left">
-                      {completedCourses.map((c) => (
-                        <div
-                          key={c.product.id}
-                          className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] hover:border-white/[0.16] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
-                        >
-                          {/* Desktop Verified Badge */}
-                          <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none z-10">
-                            VERIFIED
-                          </span>
+                      {displayedCertificates.map((cert) => {
+                        const isDownloading = downloadingCertId === cert.id;
+                        const issuedDateFormatted = new Date(cert.issuedAt).toLocaleDateString(
+                          'en-IN',
+                          { day: '2-digit', month: 'short', year: 'numeric' },
+                        );
 
-                          {/* Certificate Miniature Preview Graphic */}
-                          <div className="relative w-full aspect-[4/3] md:w-[180px] md:h-[135px] shrink-0 self-start rounded-lg overflow-hidden bg-[#101012] border border-white/[0.1] flex flex-col justify-between p-3.5">
-                            <div className="absolute inset-0 bg-[radial-gradient(#ffffff14_1px,transparent_1px)] [background-size:8px_8px] pointer-events-none" />
+                        return (
+                          <div
+                            key={cert.id}
+                            className="relative w-full md:w-fit max-w-full bg-[#151518] border border-white/[0.08] hover:border-white/[0.16] rounded-xl p-4 sm:p-5 flex flex-col md:flex-row items-start gap-5 lg:gap-6 transition-colors duration-200 select-none"
+                          >
+                            {/* Desktop Verified Badge */}
+                            <span className="hidden md:inline-flex absolute top-5 right-5 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none z-10">
+                              VERIFIED
+                            </span>
 
-                            {/* Top Row: Mini Certificate Header */}
-                            <div className="relative z-10 flex items-center justify-between">
-                              <div className="flex items-center gap-1.5">
-                                <Award className="w-3.5 h-3.5 text-[#337df6]" strokeWidth={1.75} />
-                                <span className="text-[10px] font-medium tracking-[0.08em] text-[#337df6] uppercase">
-                                  OFFICIAL
-                                </span>
-                              </div>
-                              <ShieldCheck
-                                className="w-3.5 h-3.5 text-white/30"
-                                strokeWidth={1.75}
-                              />
-                            </div>
-
-                            {/* Center: Certificate Title in Miniature */}
-                            <div className="relative z-10 text-center py-1">
-                              <p className="text-[9px] uppercase tracking-[0.1em] text-[#c2c4cc]/60">
-                                CERTIFICATE OF COMPLETION
-                              </p>
-                              <p className="text-[12px] font-medium text-white truncate mt-0.5 px-1">
-                                {c.product.title}
-                              </p>
-                            </div>
-
-                            {/* Bottom Row: Verification Code & Status */}
-                            <div className="relative z-10 flex items-center justify-between pt-1.5 border-t border-white/[0.08] text-[9px] text-[#c2c4cc]/60 tabular-nums">
-                              <span>ID: CERT-{c.product.slug.slice(0, 6).toUpperCase()}</span>
-                              <span className="text-emerald-400 font-medium">SIGNED</span>
-                            </div>
-                          </div>
-
-                          {/* Credential Details & Actions */}
-                          <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
-                            <div>
-                              {/* Title with mobile status badge and desktop right padding */}
-                              <div className="flex items-start justify-between gap-3 md:pr-20">
-                                <h2 className="text-[18px] sm:text-[20px] font-medium text-white tracking-[-0.015em] leading-snug">
-                                  <Link
-                                    href={`/learn/${c.product.slug}`}
-                                    className="hover:text-white/80 transition-colors"
-                                  >
-                                    {c.product.title}
-                                  </Link>
-                                </h2>
-                                <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none">
-                                  VERIFIED
-                                </span>
-                              </div>
-
-                              {/* Credential Specifications */}
-                              <div className="mt-2.5 space-y-1.5 text-[13px] sm:text-[13.5px] text-[#c2c4cc]">
-                                <p className="flex items-center gap-2">
-                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">
-                                    Credential:
-                                  </span>
-                                  <span className="text-white font-medium truncate">
-                                    Verified Certificate of Completion
-                                  </span>
-                                </p>
-                                <p className="flex items-center gap-2">
-                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">
-                                    Instructor:
-                                  </span>
-                                  <span className="text-white font-medium">
-                                    {siteConfig.instructor.name}
-                                  </span>
-                                </p>
-                                <p className="flex items-center gap-2">
-                                  <span className="text-[#c2c4cc]/60 w-20 shrink-0">Status:</span>
-                                  <span className="text-emerald-400 font-medium flex items-center gap-1">
-                                    <CheckCircle2
-                                      className="w-3.5 h-3.5 shrink-0"
+                            {/* Swiss White Miniature Certificate Preview Graphic */}
+                            <div className="relative w-full aspect-[1.414/1] md:w-[196px] md:h-[138px] shrink-0 self-start rounded-[6px] overflow-hidden bg-white border border-white/20 p-2 shadow-sm">
+                              <div className="w-full h-full border border-[#0A0A0A] p-[3px]">
+                                <div className="w-full h-full border border-[#D4D4D8] px-2.5 py-2 flex flex-col justify-between text-[#0A0A0A]">
+                                  {/* Mini Top Row */}
+                                  <div className="flex items-center justify-between border-b border-black/10 pb-1">
+                                    <span className="font-reddit font-extrabold text-[7px] leading-[0.9] tracking-[-0.02em]">
+                                      HYDRO
+                                      <br />
+                                      BASICS
+                                    </span>
+                                    <ShieldCheck
+                                      className="w-3 h-3 text-[#0033FF]"
                                       strokeWidth={1.75}
                                     />
-                                    100% Curriculum Completed
-                                  </span>
-                                </p>
+                                  </div>
+
+                                  {/* Mini Center Body */}
+                                  <div className="py-1 text-left">
+                                    <p className="text-[6px] uppercase tracking-[0.14em] text-[#0033FF] font-semibold">
+                                      CERTIFICATE OF COMPLETION
+                                    </p>
+                                    <p className="text-[10px] font-bold text-[#0A0A0A] truncate mt-0.5 leading-tight">
+                                      {cert.recipientName}
+                                    </p>
+                                    <p className="text-[7.5px] text-[#52525B] truncate mt-0.5">
+                                      {cert.courseTitle}
+                                    </p>
+                                  </div>
+
+                                  {/* Mini Bottom Row */}
+                                  <div className="flex items-center justify-between pt-1 border-t border-black/10 text-[6.5px] text-[#71717A] tabular-nums">
+                                    <span className="truncate">{cert.certificateNumber}</span>
+                                    <span className="text-emerald-700 font-semibold shrink-0">
+                                      QR VERIFIED
+                                    </span>
+                                  </div>
+                                </div>
                               </div>
                             </div>
 
-                            {/* Action Buttons */}
-                            <div className="mt-4 pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5 sm:gap-3">
-                              <Link
-                                href={`/learn/${c.product.slug}`}
-                                className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
-                              >
-                                <span>Download Certificate</span>
-                                <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                              </Link>
-                              <Link
-                                href={`/learn/${c.product.slug}`}
-                                className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center transition-colors select-none"
-                              >
-                                <span>Review Lessons</span>
-                              </Link>
+                            {/* Credential Details & Actions */}
+                            <div className="flex-1 flex flex-col justify-between min-w-0 py-0.5">
+                              <div>
+                                {/* Title with mobile status badge and desktop right padding */}
+                                <div className="flex items-start justify-between gap-3 md:pr-20">
+                                  <h2 className="text-[18px] sm:text-[20px] font-medium text-white tracking-[-0.015em] leading-snug">
+                                    <Link
+                                      href={`/learn/${cert.courseSlug}`}
+                                      className="hover:text-white/80 transition-colors"
+                                    >
+                                      {cert.courseTitle}
+                                    </Link>
+                                  </h2>
+                                  <span className="md:hidden px-2.5 py-0.5 text-[11px] font-medium tracking-[0.06em] uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-[4px] shrink-0 select-none">
+                                    VERIFIED
+                                  </span>
+                                </div>
+
+                                {/* Credential Specifications */}
+                                <div className="mt-2.5 space-y-1.5 text-[13px] sm:text-[13.5px] text-[#c2c4cc]">
+                                  <p className="flex items-center gap-2">
+                                    <span className="text-[#c2c4cc]/60 w-24 shrink-0">
+                                      Certificate ID:
+                                    </span>
+                                    <span className="text-white font-mono text-[12.5px] select-text">
+                                      {cert.certificateNumber}
+                                    </span>
+                                  </p>
+                                  <p className="flex items-center gap-2">
+                                    <span className="text-[#c2c4cc]/60 w-24 shrink-0">
+                                      Instructor:
+                                    </span>
+                                    <span className="text-white font-medium">
+                                      {cert.instructorName}
+                                    </span>
+                                  </p>
+                                  <p className="flex items-center gap-2">
+                                    <span className="text-[#c2c4cc]/60 w-24 shrink-0">
+                                      Issued On:
+                                    </span>
+                                    <span className="text-emerald-400 font-medium flex items-center gap-1">
+                                      <CheckCircle2
+                                        className="w-3.5 h-3.5 shrink-0"
+                                        strokeWidth={1.75}
+                                      />
+                                      {issuedDateFormatted}
+                                    </span>
+                                  </p>
+                                </div>
+                              </div>
+
+                              {/* Action Buttons */}
+                              <div className="mt-4 pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-2.5 sm:gap-3">
+                                <button
+                                  type="button"
+                                  disabled={isDownloading}
+                                  onClick={() =>
+                                    handleDownloadCertificate(cert.id, cert.certificateNumber)
+                                  }
+                                  className="h-9 sm:h-10 px-4 sm:px-5 bg-white text-black hover:bg-neutral-200 active:bg-neutral-300 disabled:opacity-60 font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer select-none"
+                                >
+                                  {isDownloading ? (
+                                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                                  ) : (
+                                    <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                                  )}
+                                  <span>
+                                    {isDownloading ? 'Generating PDF...' : 'Download Certificate'}
+                                  </span>
+                                </button>
+                                {!cert.id.startsWith('demo-') && (
+                                  <Link
+                                    href={cert.verifyPath}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="h-9 sm:h-10 px-4 sm:px-5 bg-[#1b1c20] hover:bg-[#22242a] active:bg-[#282b32] text-[#c2c4cc] hover:text-white border border-white/[0.08] hover:border-white/[0.16] font-medium text-[13px] sm:text-[13.5px] rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors select-none"
+                                  >
+                                    <span>Verify Link</span>
+                                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                                  </Link>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
