@@ -26,7 +26,7 @@ const cdnHostname =
   process.env.BUNNY_STREAM_CDN_HOSTNAME ||
   'video.hydrobasics.com';
 
-function buildContentSecurityPolicy() {
+function buildContentSecurityPolicy({ allowPaymentFrames = false } = {}) {
   const defaultSrc = ["'self'"];
   const scriptSrc = ["'self'", "'unsafe-inline'", 'https://checkout.razorpay.com', 'https://*.razorpay.com'];
   
@@ -78,14 +78,19 @@ function buildContentSecurityPolicy() {
     `https://${cdnHostname}`,
   ];
 
-  const frameSrc = [
-    "'self'",
-    'https://api.razorpay.com',
-    'https://*.razorpay.com',
-    'https://player.mediadelivery.net',
-    'https://*.mediadelivery.net',
-    'https://iframe.mediadelivery.net',
-  ];
+  // On /checkout, Razorpay's modal iframe redirects to issuing bank 3DS/OTP, Netbanking,
+  // and Wallet domains (e.g. HDFC, PayZapp, Visa/Mastercard ACS). Restricting frame-src
+  // to only *.razorpay.com causes Chrome to block those redirects with a gray sad-face screen.
+  const frameSrc = allowPaymentFrames
+    ? ["'self'", 'https:']
+    : [
+        "'self'",
+        'https://api.razorpay.com',
+        'https://*.razorpay.com',
+        'https://player.mediadelivery.net',
+        'https://*.mediadelivery.net',
+        'https://iframe.mediadelivery.net',
+      ];
 
   // In non-production only, allow localhost and loopback interfaces
   if (!isProd) {
@@ -204,10 +209,25 @@ const nextConfig = {
   },
   allowedDevOrigins: ['*.trycloudflare.com'],
   async headers() {
+    const checkoutCspHeaders = [
+      {
+        key: 'Content-Security-Policy',
+        value: buildContentSecurityPolicy({ allowPaymentFrames: true }),
+      },
+    ];
+
     return [
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      {
+        source: '/checkout',
+        headers: checkoutCspHeaders,
+      },
+      {
+        source: '/checkout/:path*',
+        headers: checkoutCspHeaders,
       },
     ];
   },
